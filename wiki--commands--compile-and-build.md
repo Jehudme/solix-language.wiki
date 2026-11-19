@@ -1,0 +1,95 @@
+> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+
+# CLI Reference: `compile` & `build`
+
+---
+
+## 1. `solix compile`
+
+Compiles one or more Solix source files (`*.slx`) into an executable `.slxb` container:
+
+```bash
+solix compile <sources...> [options]
+```
+
+### Key Options & Flags
+* `-o, --output <path>`: Specifies destination `.slxb` output file path [default: `<name>.slxb`].
+* `-d, --deps <spec>`: External package dependency requirement formatted as `<name>[:<profile>][@<version>]` (can be repeated).
+* `-l, --deps-file <path>`: External library binary (`.slxb`) or archive (`.slxarc`) to link against (visible alias `--lib`, can be repeated).
+* `-n, --name <name>`: Package or module identifier name.
+* `-V, --version <semver>`: Semantic version embedded into binary metadata [default: `0.1.0`].
+* `--description <desc>`: Package description string.
+* `--profile <debug|release|test>`: Compilation profile [default: `release`].
+* `-e, --entry <symbol>`: Overrides default entry point symbol (e.g. `Main::main`).
+* `--emit-api <file.slx>`: Synthesizes and writes public external API signatures to a `.slx` file.
+* `--check`: Performs syntax and semantic binder verification without emitting bytecode.
+* `--time`: Prints wall-clock duration for each compiler pipeline phase.
+* `--metrics [<format>]`: Prints compiler throughput metrics and phase duration breakdown (`text` or `json`).
+* `--inline-threshold <N>`: Inlining statement threshold limit for `AstInlinerPhase` [default: `8`].
+* `--link <dynamic|static>`: Linking mode for dependencies and emission [default: `dynamic`].
+* `--static`: Shorthand flag for static linking mode (`--link static`), bundling all dependencies into one binary.
+* `--no-verify`: Bypasses dependency cryptographic SHA-256 checksum verification (visible alias `--ignore-checksum`).
+* `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
+* `--install`: Automatically installs compiled binary into package store (visible alias `--sync`).
+* `-f, --force-install`: Force overwrites existing packages in store when `--install` is active.
+
+### Practical Examples
+```bash
+# Compile a single source file into an executable binary
+solix compile src/main.slx -o bin/app.slxb
+
+# Multi-file compilation with external dependencies
+solix compile src/main.slx src/utils.slx -d raylib@1.0.0 -o bin/game.slxb
+
+# Check syntax and semantics without emitting bytecode
+solix compile src/main.slx --check
+
+# Compile with static dependency linking and metrics
+solix compile src/main.slx -d math_utils@0.2.0 --static --metrics
+```
+
+### Upward Manifest Auto-Discovery
+If `solix compile` is executed on files inside a project tree without explicit `--deps`, `--entry`, or `--name` parameters, it automatically traverses parent directories (up to 12 levels) to discover `manifest.yaml` (or legacy `manifest.toml`). Dependencies and entry points from `profiles`, and project metadata from `configuration` are inherited automatically.
+
+---
+
+## 2. `solix build`
+
+Orchestrates multi-file, multi-language projects governed by `manifest.yaml` (pure Rust build pipeline):
+
+```bash
+solix build [path] [options]
+```
+
+### Key Options & Flags
+* `[path]`: Project root directory containing `manifest.yaml` (or legacy `manifest.toml`) [default: `.`].
+* `--profile <name>`: Target self-contained build profile (e.g., `release`, `debug`, `test`, or custom declared profile) [default: `release`].
+* `--debug`: Shorthand for `--profile debug`.
+* `--release`: Shorthand for `--profile release` (optimizations enabled).
+* `--test`: Shorthand for `--profile test` (includes `tests/` sources and fixtures).
+* `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
+* `--install`: Automatically installs the built `.slxarc` into `~/.solix/packages`.
+* `--force`: Overwrites existing installed package when paired with `--install`.
+* `--check-env` / `--verify-only`: Runs only Phase 0 pre-flight environment & toolchain verification without compiling.
+* `--target <triple>`: Compiles native subprojects for a single target triple or `"host"`.
+
+### Practical Examples
+```bash
+# Build the project in the current directory with debug profile
+solix build
+
+# Build optimized release archive container (build/release/<name>.slxarc)
+solix build --release
+
+# Build test package including test suite fixtures (build/test/<name>.slxarc)
+solix build --test
+
+# Build a project located in another directory with static linking
+solix build ../my_game --release --static
+```
+
+---
+
+## Related Specifications
+* Formal Spec: [`docs/spec/tools/cli/compile.md`](spec--tools--cli--compile)
+* Formal Spec: [`docs/spec/tools/cli/build.md`](spec--tools--cli--build)

@@ -1,0 +1,119 @@
+> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/architecture/pipeline.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+
+# Solix Compilation Pipeline Architecture
+
+## 1. Overview
+
+The Solix compilation pipeline transforms human-readable Solix source files (`.slx`) into compact, high-performance virtual machine bytecode containers (`.slxb` standalone binaries or `.slxarc` multi-module project archives). The emitted bytecode is executed directly by the Solix Register Virtual Machine.
+
+The pipeline operates across discrete compiler phases with strict diagnostic halting boundaries:
+
+```mermaid
+flowchart TD
+    SourceFiles["Source Code (.slx)"] --> LexerPhase["1. Lexer Phase\nToken Stream Generation"]
+    LexerPhase --> ParserPhase["2. Parser Phase\nAbstract Syntax Tree Construction"]
+    ParserPhase --> BinderPhase["3. Binder Phase\nSymbol Discovery, Type Checking, ARC Hooks"]
+    BinderPhase --> OptimizerPhase["4. Optimizer Phase\nAST Inlining & Bytecode Peep-Hole"]
+    OptimizerPhase --> EmitterPhase["5. Emitter Phase\nRegister Allocation & Bytecode Assembly"]
+    EmitterPhase --> ContainerSerialization["6. Container Serialization\n.slxb / .slxarc Packaging"]
+    ContainerSerialization --> RuntimeVM["7. Runtime Engine\n64-bit Register VM Execution"]
+```
+
+If any phase encounters one or more diagnostic errors, subsequent phases halt immediately to prevent corrupted bytecode generation or unsafe execution.
+
+---
+
+## 2. Stage Breakdown
+
+### 2.1. Lexical Analysis (`Lexer`)
+- **Source Module**: [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/lexing/lexer.rs)
+- **Input**: UTF-8 source string buffer (`CompilationContext::sources`).
+- **Output**: Linear stream of strongly typed tokens (`Vec<Token>`).
+- **Responsibilities**:
+  - Strips single-line (`//`) and multi-line (`/* ... */`) comments.
+  - Recognizes language keywords (`class`, `interface`, `while`, `extern`, `weak`, etc.).
+  - Distinguishes numeric literals with radices (`0x` hexadecimal, `0b` binary) and suffixes (`L` for `int64`, `f` for `float32`).
+  - Distinguishes unicode character literals (`'a'`) from escaped double-quoted string literals (`"message\n"`).
+  - Accurately tracks 1-based line and column spans for rich diagnostics.
+
+### 2.2. Syntactic Analysis (`Parser`)
+- **Input**: Token stream (`Vec<Token>`).
+- **Source Module**: [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/parser/parser.rs)
+- **Output**: Typed Abstract Syntax Tree (`Program` structure containing top-level declarations).
+- **Responsibilities**:
+  - Employs recursive descent parsing with operator-precedence climbing for nested binary expressions.
+  - Constructs discrete AST declaration nodes (classes, interfaces, enums, fields, constructors, methods).
+  - Parses structured control flow statements (`while`, `for`, `if`, `switch`, `try-catch-finally`).
+  - Supports module statements (`package`, `import`, `extern import`, `alias`).
+  - Halts with diagnostic parsing errors (`Diagnostic::Parser`) if syntax is malformed.
+
+### 2.3. Semantic Analysis & Type Binding (`Binder`)
+- **Input**: Raw parsed AST.
+- **Source Module**: [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/binder/binder.rs)
+- **Output**: Fully bound and validated AST with symbol tables, resolved types, and ARC hooks.
+- **Responsibilities**:
+  - Executes sequential semantic passes:
+    - **Pass 1a**: Discovers packages, classes, interfaces, enums, and module imports across all source files.
+    - **Pass 1b**: Establishes inheritance graphs, verifies cycle freedom, records field offsets, and builds class VTable slot tables.
+    - **Pass 2**: Performs exhaustive type checking, validates variable scoping, resolves function overloads, and synthesizes ARC decrement hooks.
+    - **Pass 3**: Monomorphizes generic class and interface blueprints into specialized concrete AST nodes.
+
+### 2.4. Optimization Phase (`Optimizer`)
+- **Input**: Semantically validated AST.
+- **Source Module**: [`crates/solix-compilation/src/phases/optimizer/mod.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/optimizer/mod.rs)
+- **Output**: Optimized AST, pruned call graphs, escape-analyzed bytecode, and fused instruction streams.
+- **Responsibilities**:
+  - **AST Inlining & Simplification**: Performs AST-level small function inlining (`ast_inliner.rs`) while preserving `binding_artifacts.node_types` across synthetic alpha-renamed identifier and declaration spans, dead code elimination after unconditionally terminating statements (`return`, `throw`), and compile-time constant folding.
+  - **Escape Analysis, SRA Pruning & ARC Elision**: Classifies heap allocations (`escape_analysis.rs`), tracks `UnpackCaptures` windows, performs Scalar Replacement of Aggregates (SRA) for function-local and single-iteration loop-scoped allocations, prunes non-escaping scalars and fixed-point `always_immortal_regs` (`LoadNull`/`LoadConst`/0-capture `PackClosure`) plus un-owned borrowed aliases from `function.reference_registers` and `handler.try_ref_regs`, forwards pure getters, and elides redundant `IncRef`/`DecRef` pairs (`apply_arc_elision`, `elide_borrowed_local_arc_ops`).
+  - **Convergent Liveness Peephole, CSE, Specialization & Loop Rotation**: Runs fixed-point CFG-liveness-backed peephole passes (`bytecode_optimizer.rs`) performing extended-basic-block Local CSE (invalidated at sliding call windows), single-definition constant propagation into ALU/branch opcodes (`LoadI32` -> `JumpIfI32Imm`, `AddI32Imm`, `MulI32Imm`, `ModI32Imm`), branch-diamond 0-capture `PackClosure` specialization (`CallDirect`), small leaf function inlining, dead `PackClosure + DecRef` elimination, loop-invariant expression/constant hoisting, post-hoist peephole convergence, tail-call lowering (`TailCallDirect`), `FLAG_MOVE` store fusion (`SetField`/`SetArray`), `ForLoopI32` (including tight array-fill loop tagging), `AddBandI32`, `MulAddF64`, `GetArrayJumpIfFalse` superinstruction fusion, and bottom-tested loop rotation (`rotate_bottom_tested_loops`).
+
+### 2.5. Bytecode Emission (`Emitter`)
+- **Input**: Bound and optimized AST.
+- **Source Module**: [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/emitter/emitter.rs)
+- **Output**: `CompiledProgram` containing function bytecode streams, constant pool, and VTable definitions.
+- **Responsibilities**:
+  - Allocates virtual registers via liveness-aware scratch reuse and register allocation (`register_allocator.rs`).
+  - Emits statement expressions and loop updates directly into target/discarded registers when values are unused (`control_flow.rs`), avoiding redundant trailing `Mov` instructions.
+  - Devirtualizes non-overridden concrete instance method calls directly to `OpCode::CallDirect` via class hierarchy analysis, while keeping `CallVirtual` for `virtual` and `override` dispatch.
+  - Generates 64-bit fixed-width register instructions (`Format A`, `Format B`, `Format C`, `Format Call`).
+  - Generates zero-cost exception tables (`ExceptionHandlerEntry`) recording PC ranges and `try_ref_regs`.
+  - Constructs constant tables for strings, 64-bit floats, and large integers.
+  - Performs whole-program reachability analysis and static linking (`--link static`): relocates constant pool references (`LoadConst`, `LoadF64`, `CallExtern`, `CallSymbol`, `AllocObjectExtern`, `GetStaticGlobal`, `SetStaticGlobal`), remaps `CallDirect` / `TailCallDirect` / `PackClosure`, imports dependency classes with collision-free vtable IDs and arity-matched constructor overloads, merges dependency static spaces and `@init` initializers, and preserves exported library functions when compiling library containers without an executable entrypoint.
+
+### 2.6. Binary Packaging & Serialization
+- **Input**: `CompiledProgram` and manifest configuration (`manifest.toml`).
+- **Output**: Binary file on disk (`.slxb` or `.slxarc`).
+- **Responsibilities**:
+  - Serializes magic headers (`SLXB` / `SLXC`), schema versions, and dependency manifests.
+  - Bundles compiled bytecode, metadata symbol exports, and native bridge declarations.
+
+### 2.7. Runtime Engine Execution (`solix-vm`)
+- **Input**: Serialized bytecode buffer.
+- **Source Module**: [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-runtime/src/vm/engine.rs)
+- **Output**: Execution output, exit status, and memory telemetry.
+- **Responsibilities**:
+  - Dispatches register instructions via direct loop matching.
+  - Manages call frame activation records with sliding register windows.
+  - Operates byte-addressed heap memory with segregated free-list allocation.
+  - Enforces deterministic ARC reclamation with zero memory leaks.
+
+---
+
+## 3. Strict Diagnostic Halting Boundaries
+
+The Solix compilation pipeline enforces zero tolerance for cascading compiler failures:
+
+| Boundary | Trigger Condition | Consequence |
+|---|---|---|
+| **Lexing $\to$ Parsing** | Unrecognized token, unterminated literal, or invalid escape | Compiler halts; parser never instantiated |
+| **Parsing $\to$ Binding** | Syntax grammar violation, missing semicolon, unmatched bracket | Compiler halts; binder never instantiated |
+| **Binding $\to$ Emitting** | Type mismatch, unknown identifier, cyclic inheritance, invalid cast | Compiler halts; emitter never instantiated |
+| **Emitting $\to$ Packaging** | Register exhaustion (> 65,535 registers) or jump offset overflow | Packaging aborted; no binary emitted |
+
+---
+
+## 4. Verification & Testing
+
+The compilation pipeline is verified via exhaustive automated test suites:
+- End-to-end integration tests: [`crates/solix-tests/tests/`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-tests/tests)
+- Conformance test suites covering all compilation phases and runtime execution modes.
