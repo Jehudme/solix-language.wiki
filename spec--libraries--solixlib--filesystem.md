@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/libraries/solixlib/filesystem.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/libraries/solixlib/filesystem.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Filesystem (`solix.io.filesystem`)
 
@@ -8,7 +8,7 @@ The `solix.io.filesystem` module provides cross-platform filesystem paths, file 
 1. `Path`: Cross-platform path string manipulation, delimiter normalization, extraction of directories, file names, extensions, and `res://` virtual URI detection.
 2. `File`: Static helpers for synchronous file I/O, text reading/writing, line-by-line streaming into collections, copying, moving, deleting files, dual-location (`is_resource`) selection, and `res://` resolution.
 3. `Directory`: Directory management, hierarchical path creation, enumeration of directory contents (files and subdirectories), and recursive/non-recursive deletion.
-4. `Resource`: Application resource access for bundled assets within `.slxarc` packages or development directories. See [Resource Specification](spec--libraries--solixlib--resource).
+4. `Resource`: Application resource access for bundled assets within `.slxp` packages or development directories. See [Resource Specification](spec--libraries--solixlib--resource).
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/wiki/primitives/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/wiki/primitives/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Built-in Primitive Types Reference
 
@@ -84,17 +84,17 @@ bool has_completed = false;
 
 ---
 
-## 5. Unicode Characters
+## 5. ASCII Characters
 
-The `char` type represents a single 32-bit Unicode scalar value (U+0000 to U+10FFFF):
-* **Storage Width:** 32 bits (4 bytes).
+The `char` type represents a single 8-bit ASCII character value (`0x00` to `0x7F`, 0–127):
+* **Storage Width:** 8 bits (1 byte, 1-byte alignment).
 * **Enclosure:** Single quotes `'...'`.
 * **Default Value:** `'\0'` (Null character).
 
 ```solix
 char latin_letter = 'A';
-char greek_symbol = 'λ';
-char section_mark = '§';
+char digit_symbol = '9';
+char hash_mark    = '#';
 char newline_char = '\n';
 ```
 

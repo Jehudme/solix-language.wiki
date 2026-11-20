@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix new` — Project & Native Subproject Scaffolding
 
@@ -9,13 +9,13 @@ The `new` subcommand initializes Solix project workspaces configured with `manif
 ## Synopsis
 
 ```bash
-solix new <path> [options]
+solix new package <path> [options]
 solix new native <name> [options]
 ```
 
 ---
 
-## Subcommand 1: `solix new <path>` (Project Scaffolding)
+## Subcommand 1: `solix new package <path>` (Project Scaffolding)
 
 ### Positional Arguments
 
@@ -84,7 +84,7 @@ Executing `solix new my_app`:
 ```text
 my_app/
 ├── manifest.yaml             # Declarative configuration, profiles, and natives
-├── .gitignore                # Ignores /build/, *.slxb, *.slxarc
+├── .gitignore                # Ignores /build/, *.slxb, *.slxp
 ├── src/
 │   └── main.slx              # Starter application source
 ├── tests/
@@ -104,6 +104,8 @@ vars:
   project_version: &proj_version "0.1.0"
   default_platforms: &host_platform
     - host
+  release_platforms: &release_platforms
+    - all
 
 configuration:
   name: my_app
@@ -121,7 +123,7 @@ profiles:
     static: true
     sources:
       - src
-    platforms: *host_platform
+    platforms: *release_platforms
     natives:
       my_app_bridge:
         profile: release

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Package Solver, SemVer & Dual-Mode Linking
 
@@ -8,7 +8,7 @@
 * **Scope:** Package Manager, Dependency Resolution & SemVer Laws (`crates/solix-common/src/solver.rs`)
 * **Status:** Final Normative Standard
 * **Governing Guideline:** `docs/guidelines/authoring-specs.md` (GL-0005)
-* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-common/src/solver.rs)
+* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-common/src/solver.rs)
 
 ---
 
@@ -29,7 +29,7 @@ A candidate version $V_{c}$ is compatible with a required minimum version $V_{r}
 
 ## 2. Pluggable `ModuleSolver` Architecture
 
-The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
+The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
 
 ```rust
 pub trait ModuleSolver: Send + Sync + std::fmt::Debug {
@@ -69,12 +69,12 @@ The local package store organizes artifacts using strict versioned directory pat
 ~/.solix/packages/
 ├── solix/
 │   ├── 1.0.0/
-│   │   └── solix.slxarc
+│   │   └── solix.slxp
 │   └── 2.0.0/
-│       └── solix.slxarc
+│       └── solix.slxp
 └── raylib/
     └── 5.0.0/
-        └── raylib.slxarc
+        └── raylib.slxp
 ```
 
 Resolution Priority:
@@ -109,9 +109,22 @@ Solix supports two complementary binary linking strategies:
 
 1. **Dynamic Linking (`--link dynamic`, default):**
    * Dependencies are resolved at runtime via the local package store (`~/.solix/packages`).
-   * Compiled `.slxb` and `.slxarc` archives only bundle project-local bytecode and native extensions.
+   * Compiled `.slxb` and `.slxp` packages only bundle project-local bytecode and native extensions.
 
 2. **Static Linking (`--link static`):**
    * Transitive bytecode dependencies are merged into a single consolidated binary payload.
    * Controlled via the `SOLIX_LINK_MODE=static` environment variable or the `--link static` CLI compilation flag.
    * `solix_build.py` checks `os.environ.get("SOLIX_LINK_MODE")` during project build scripts and forwards the flag to `solix compile`.
+
+---
+
+## 6. Containerized Native Cross-Compilation (`strategy: docker`)
+
+When cross-compiling native modules across disparate operating systems and architectures, dependencies that require host-provided system C libraries (such as X11, Wayland, or ALSA) can declare `strategy: docker` (or `docker: true`) in `manifest.yaml`:
+
+* **Rust Dependencies (`Cargo.toml`):** Solix dispatches through `cross` if installed, or runs the container image `ghcr.io/cross-rs/<triple>:edge` directly via Docker.
+* **CMake Dependencies (`CMakeLists.txt`):** Solix dispatches through official `dockcross/<target>` images (e.g. `dockcross/linux-arm64`, `dockcross/windows-static-x64`).
+* **Custom Containers:** Projects can override default images by declaring `docker_image: <custom_image>` in the native target configuration.
+
+> [!NOTE]
+> Containerized compilation is not the most optimal or lightweight mechanism for cross-compilation compared to hermetic native Zigbuild and targeted sysroots, but it is practical and sufficient for complex native dependencies with extensive system library requirements.

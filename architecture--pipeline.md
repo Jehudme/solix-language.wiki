@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/architecture/pipeline.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/architecture/pipeline.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Compilation Pipeline Architecture
 
 ## 1. Overview
 
-The Solix compilation pipeline transforms human-readable Solix source files (`.slx`) into compact, high-performance virtual machine bytecode containers (`.slxb` standalone binaries or `.slxarc` multi-module project archives). The emitted bytecode is executed directly by the Solix Register Virtual Machine.
+The Solix compilation pipeline transforms human-readable Solix source files (`.slx`) into compact, high-performance virtual machine bytecode containers (`.slxb` standalone binaries or `.slxp` multi-module packages). The emitted bytecode is executed directly by the Solix Register Virtual Machine.
 
 The pipeline operates across discrete compiler phases with strict diagnostic halting boundaries:
 
@@ -15,7 +15,7 @@ flowchart TD
     ParserPhase --> BinderPhase["3. Binder Phase\nSymbol Discovery, Type Checking, ARC Hooks"]
     BinderPhase --> OptimizerPhase["4. Optimizer Phase\nAST Inlining & Bytecode Peep-Hole"]
     OptimizerPhase --> EmitterPhase["5. Emitter Phase\nRegister Allocation & Bytecode Assembly"]
-    EmitterPhase --> ContainerSerialization["6. Container Serialization\n.slxb / .slxarc Packaging"]
+    EmitterPhase --> ContainerSerialization["6. Container Serialization\n.slxb / .slxp Packaging"]
     ContainerSerialization --> RuntimeVM["7. Runtime Engine\n64-bit Register VM Execution"]
 ```
 
@@ -26,7 +26,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 ## 2. Stage Breakdown
 
 ### 2.1. Lexical Analysis (`Lexer`)
-- **Source Module**: [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/lexing/lexer.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/lexing/lexer.rs)
 - **Input**: UTF-8 source string buffer (`CompilationContext::sources`).
 - **Output**: Linear stream of strongly typed tokens (`Vec<Token>`).
 - **Responsibilities**:
@@ -38,7 +38,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.2. Syntactic Analysis (`Parser`)
 - **Input**: Token stream (`Vec<Token>`).
-- **Source Module**: [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/parser/parser.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/parser/parser.rs)
 - **Output**: Typed Abstract Syntax Tree (`Program` structure containing top-level declarations).
 - **Responsibilities**:
   - Employs recursive descent parsing with operator-precedence climbing for nested binary expressions.
@@ -49,7 +49,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.3. Semantic Analysis & Type Binding (`Binder`)
 - **Input**: Raw parsed AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/binder/binder.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/binder/binder.rs)
 - **Output**: Fully bound and validated AST with symbol tables, resolved types, and ARC hooks.
 - **Responsibilities**:
   - Executes sequential semantic passes:
@@ -60,36 +60,37 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.4. Optimization Phase (`Optimizer`)
 - **Input**: Semantically validated AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/optimizer/mod.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/optimizer/mod.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/optimizer/mod.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/optimizer/mod.rs)
 - **Output**: Optimized AST, pruned call graphs, escape-analyzed bytecode, and fused instruction streams.
 - **Responsibilities**:
-  - **AST Inlining & Simplification**: Performs AST-level small function inlining (`ast_inliner.rs`) while preserving `binding_artifacts.node_types` across synthetic alpha-renamed identifier and declaration spans, dead code elimination after unconditionally terminating statements (`return`, `throw`), and compile-time constant folding.
-  - **Escape Analysis, SRA Pruning & ARC Elision**: Classifies heap allocations (`escape_analysis.rs`), tracks `UnpackCaptures` windows, performs Scalar Replacement of Aggregates (SRA) for function-local and single-iteration loop-scoped allocations, prunes non-escaping scalars and fixed-point `always_immortal_regs` (`LoadNull`/`LoadConst`/0-capture `PackClosure`) plus un-owned borrowed aliases from `function.reference_registers` and `handler.try_ref_regs`, forwards pure getters, and elides redundant `IncRef`/`DecRef` pairs (`apply_arc_elision`, `elide_borrowed_local_arc_ops`).
-  - **Convergent Liveness Peephole, CSE, Specialization & Loop Rotation**: Runs fixed-point CFG-liveness-backed peephole passes (`bytecode_optimizer.rs`) performing extended-basic-block Local CSE (invalidated at sliding call windows), single-definition constant propagation into ALU/branch opcodes (`LoadI32` -> `JumpIfI32Imm`, `AddI32Imm`, `MulI32Imm`, `ModI32Imm`), branch-diamond 0-capture `PackClosure` specialization (`CallDirect`), small leaf function inlining, dead `PackClosure + DecRef` elimination, loop-invariant expression/constant hoisting, post-hoist peephole convergence, tail-call lowering (`TailCallDirect`), `FLAG_MOVE` store fusion (`SetField`/`SetArray`), `ForLoopI32` (including tight array-fill loop tagging), `AddBandI32`, `MulAddF64`, `GetArrayJumpIfFalse` superinstruction fusion, and bottom-tested loop rotation (`rotate_bottom_tested_loops`).
+  - **AST Inlining & Simplification**: Performs AST-level small function inlining (`ast_inliner.rs`) while preserving `binding_artifacts.node_types` across synthetic alpha-renamed identifier and declaration spans, dead code elimination after unconditionally terminating statements (`return`, `throw`), and compile-time constant folding. Disambiguates method inlining candidates by fully qualified class names and symbol identifiers, ensuring classes sharing identical simple names in distinct namespaces never inline conflicting bodies.
+  - **Escape Analysis, SRA Pruning & ARC Elision**: Classifies heap allocations (`escape_analysis.rs`), tracks `UnpackCaptures` windows, performs Scalar Replacement of Aggregates (SRA) for function-local and single-iteration loop-scoped allocations, prunes non-escaping scalars and fixed-point `always_immortal_regs` (`LoadNull`/`LoadConst`/0-capture `PackClosure`) plus un-owned borrowed aliases from `function.reference_registers` and `handler.try_ref_regs` (while strictly preserving runtime-populated exception `catch_reg` entries from premature elision), forwards pure getters, and elides redundant `IncRef`/`DecRef` pairs (`apply_arc_elision`, `elide_borrowed_local_arc_ops`).
+  - **Convergent Liveness Peephole, CSE, Specialization & Loop Rotation**: Runs fixed-point CFG-liveness-backed peephole passes (`bytecode_optimizer.rs`) performing extended-basic-block Local CSE (invalidated at sliding call windows), single-definition constant propagation into ALU/branch opcodes (`LoadI32` -> `JumpIfI32Imm`, `AddI32Imm`, `MulI32Imm`, `ModI32Imm`), constant-pool float arithmetic fusion (`AddF64Imm`, `SubF64Imm`, `MulF64Imm`), 64-bit integer immediate fusion (`AddI64Imm`), comparison branch fusion (`JumpIfLtF64`, `JumpIfLteF64`, `JumpIfLtI64`, `JumpIfLteI64`), predicate array branch fusion (`GetArrayJumpIfFalse`, `GetArrayJumpIfTrue`), primitive field access specialization (`GetFieldI32`, `GetFieldF64`, `SetFieldI32`, `SetFieldF64`), branch-diamond 0-capture `PackClosure` specialization (`CallDirect`), small leaf function inlining, dead `PackClosure + DecRef` elimination, loop-invariant expression/constant hoisting, post-hoist peephole convergence, tail-call lowering (`TailCallDirect`), `FLAG_MOVE` store fusion (`SetField`/`SetArray`), `ForLoopI32` (including tight array-fill loop tagging), `AddBandI32`, `MulAddF64`, and bottom-tested loop rotation (`rotate_bottom_tested_loops`).
 
 ### 2.5. Bytecode Emission (`Emitter`)
 - **Input**: Bound and optimized AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/emitter/emitter.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/emitter/emitter.rs)
 - **Output**: `CompiledProgram` containing function bytecode streams, constant pool, and VTable definitions.
 - **Responsibilities**:
-  - Allocates virtual registers via liveness-aware scratch reuse and register allocation (`register_allocator.rs`).
+  - Allocates virtual registers via liveness-aware scratch reuse and register allocation (`register_allocator.rs`), strictly guarding parameter indices (`0..param_count`) against recycled temporary reuse to guarantee zero argument overlap under register pressure.
   - Emits statement expressions and loop updates directly into target/discarded registers when values are unused (`control_flow.rs`), avoiding redundant trailing `Mov` instructions.
   - Devirtualizes non-overridden concrete instance method calls directly to `OpCode::CallDirect` via class hierarchy analysis, while keeping `CallVirtual` for `virtual` and `override` dispatch.
   - Generates 64-bit fixed-width register instructions (`Format A`, `Format B`, `Format C`, `Format Call`).
   - Generates zero-cost exception tables (`ExceptionHandlerEntry`) recording PC ranges and `try_ref_regs`.
   - Constructs constant tables for strings, 64-bit floats, and large integers.
   - Performs whole-program reachability analysis and static linking (`--link static`): relocates constant pool references (`LoadConst`, `LoadF64`, `CallExtern`, `CallSymbol`, `AllocObjectExtern`, `GetStaticGlobal`, `SetStaticGlobal`), remaps `CallDirect` / `TailCallDirect` / `PackClosure`, imports dependency classes with collision-free vtable IDs and arity-matched constructor overloads, merges dependency static spaces and `@init` initializers, and preserves exported library functions when compiling library containers without an executable entrypoint.
+  - Preserves namespace-qualified class identifiers during method and constructor emission: extracts enclosing class paths using reverse delimiter splitting (`rsplit_once("::")`) rather than truncating to root package segments, ensuring precise class layout resolution, field offset binding, and conflict-free overload registration.
 
 ### 2.6. Binary Packaging & Serialization
 - **Input**: `CompiledProgram` and manifest configuration (`manifest.toml`).
-- **Output**: Binary file on disk (`.slxb` or `.slxarc`).
+- **Output**: Binary file on disk (`.slxb` or `.slxp`).
 - **Responsibilities**:
   - Serializes magic headers (`SLXB` / `SLXC`), schema versions, and dependency manifests.
   - Bundles compiled bytecode, metadata symbol exports, and native bridge declarations.
 
 ### 2.7. Runtime Engine Execution (`solix-vm`)
 - **Input**: Serialized bytecode buffer.
-- **Source Module**: [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-runtime/src/vm/engine.rs)
+- **Source Module**: [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/vm/engine.rs)
 - **Output**: Execution output, exit status, and memory telemetry.
 - **Responsibilities**:
   - Dispatches register instructions via direct loop matching.
@@ -115,5 +116,5 @@ The Solix compilation pipeline enforces zero tolerance for cascading compiler fa
 ## 4. Verification & Testing
 
 The compilation pipeline is verified via exhaustive automated test suites:
-- End-to-end integration tests: [`crates/solix-tests/tests/`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-tests/tests)
+- End-to-end integration tests: [`crates/solix-tests/tests/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-tests/tests)
 - Conformance test suites covering all compilation phases and runtime execution modes.

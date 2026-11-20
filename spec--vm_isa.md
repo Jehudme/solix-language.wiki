@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Virtual Machine Instruction Set Architecture (Register VM)
 
@@ -7,7 +7,7 @@
 * **Specification ID:** SPEC-0006
 * **Scope:** 64-Bit Register Virtual Machine Architecture (`crates/solix-runtime/src/`, `crates/solix-common/src/bytecode/`)
 * **Status:** Final Normative Standard
-* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-runtime/src/vm/engine.rs)
+* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/vm/engine.rs)
 
 ---
 
@@ -164,7 +164,7 @@ Used for static, direct, and virtual function dispatch:
 - `GetArray`: Retrieves array element by index using single-qword header validation and typed inline fast paths for `bool` (`(elem_size == 1, type_tag == 11)`), `int32` (`(elem_size == 4, type_tag == 3)`), `float64` (`(elem_size == 8, type_tag == 10)`), and 8-byte reference/`string` arrays (`elem_size == 8` with reference/string tags), delegating `float32`, `Tuple`, and cold fallback variants out of line.
 - `SetArray`: Writes array element at specified index with specialized inline stores for `bool`, `int32`, `float32` (32-bit float conversion), `float64`, and reference arrays (including `FLAG_MOVE` `0x80` ownership transfer without extra `IncRef`/`DecRef`), delegating remaining variants to `execute_set_array_slow`.
 
-### 3.8. Superinstructions (`0xD0` .. `0xDF`)
+### 3.8. Superinstructions (`0xD0` .. `0xEF`)
 | Opcode Hex | Name | Format | Operands | Description |
 |---|---|---|---|---|
 | `0xD0` | `AddI32Imm` | A | `dst, src1, imm16` | Fused signed 32-bit immediate add: `dst = src1 + sign_extend(imm16)`. |
@@ -183,6 +183,20 @@ Used for static, direct, and virtual function dispatch:
 | `0xDD` | `TailCallDirect` | Call | `dst, fn_id, arg_base, arg_count` | Tail-call replacement reusing the current caller `CallFrame` and register window directly when caller and callee hold no reference registers or exception handlers. |
 | `0xDE` | `MulAddF64` | A | `dst, src1, src2` (`flags`: `addend`) | Fused IEEE-754 float64 multiply-add step: `reg[dst] = reg[src1] * reg[src2] + reg[addend]`. |
 | `0xDF` | `GetArrayJumpIfFalse` | A | `arr, idx, offset` (`flags`: invert) | Loads primitive array element `reg[arr][reg[idx]]` and branches immediately on falsy (`flags == 0`) or truthy (`flags != 0`) without materializing an intermediate boolean register. |
+| `0xE0` | `GetArrayJumpIfTrue` | A | `arr, idx, offset` (`flags`: invert) | Loads primitive array element `reg[arr][reg[idx]]` and branches immediately on truthy (`flags == 0`) or falsy (`flags != 0`) without materializing an intermediate boolean register. |
+| `0xE1` | `AddF64Imm` | A | `dst, src1, const_idx` | Fuses float64 register addition with a constant pool immediate operand: `dst = reg[src1] + const_pool[const_idx]`. |
+| `0xE2` | `SubF64Imm` | A | `dst, src1, const_idx` | Fuses float64 register subtraction with a constant pool immediate operand: `dst = reg[src1] - const_pool[const_idx]`. |
+| `0xE3` | `MulF64Imm` | A | `dst, src1, const_idx` | Fuses float64 register multiplication with a constant pool immediate operand: `dst = reg[src1] * const_pool[const_idx]`. |
+| `0xE4` | `JumpIfLtF64` | A | `lhs, rhs, offset` | Jumps by signed `offset` if `lhs < rhs` (`float64`). |
+| `0xE5` | `JumpIfLteF64` | A | `lhs, rhs, offset` | Jumps by signed `offset` if `lhs <= rhs` (`float64`). |
+| `0xE6` | `AddI64Imm` | A | `dst, src1, imm16` | Fused signed 64-bit immediate addition: `dst = src1 + sign_extend(imm16)`. |
+| `0xE7` | `JumpIfLtI64` | A | `lhs, rhs, offset` | Jumps by signed `offset` if `lhs < rhs` (`int64`). |
+| `0xE8` | `JumpIfLteI64` | A | `lhs, rhs, offset` | Jumps by signed `offset` if `lhs <= rhs` (`int64`). |
+| `0xE9` | `GetFieldI32` | A | `dst, obj, offset` | Direct 32-bit integer field load from heap object payload: reads `int32` from `obj + offset` bypassing tag validation. |
+| `0xEA` | `GetFieldF64` | A | `dst, obj, offset` | Direct 64-bit float field load from heap object payload: reads `float64` from `obj + offset` bypassing tag validation. |
+| `0xEB` | `SetFieldI32` | A | `val, obj, offset` | Direct 32-bit integer field store into heap object payload: writes `int32` to `obj + offset` bypassing reference counting. |
+| `0xEC` | `SetFieldF64` | A | `val, obj, offset` | Direct 64-bit float field store into heap object payload: writes `float64` to `obj + offset` bypassing reference counting. |
+| `0xED` | `CallVirtualDirect` | Call | `dst, target_fn, arg_base, arg_count` | Monomorphic quickened virtual call: invokes direct function target `target_fn` if vtable ID matches cached monomorphic call site; on class miss, unquickens to `CallVirtual` with the polymorphic bit (0x8000) set in target slot to avoid repeated quickening overhead. |
 
 ---
 
@@ -190,6 +204,7 @@ Used for static, direct, and virtual function dispatch:
 
 When a function executes, its activation record occupies a `CallFrame`:
 - **Sliding Register Base**: When calling `CallDirect(dst, fn_id, arg_base, arg_count)`, registers `r[arg_base .. arg_base + arg_count]` become `r[0 .. arg_count]` in the callee frame.
+- **Direct Dispatch Pointer Caching**: In `run_fast_trap`, `current_binary_id` and `current_static_base` are cached in local execution stack variables across frame transitions, enabling constant pool loads (`LoadF64`, `LoadConst`, `AddF64Imm`, `SubF64Imm`, `MulF64Imm`) and static slot offsets (`GetStatic`, `SetStatic`) to execute with zero vector indirection or frame lookup overhead.
 - **Max Call Stack Depth**: The virtual machine limits recursion to `65,536` frames, raising `RuntimeError::StackOverflow` if exceeded.
 
 ---
@@ -247,13 +262,24 @@ The production interpreter loop (`run_fast_trap::<false, TRACK_METRICS>`) implem
 
 For host embeddings, game engines, and long-running interactive processes, the Solix Virtual Machine supports a reusable multi-entrypoint lifecycle:
 
-1. **Construction & One-Time Static Initialization (`VirtualMachine::new_initialized`):**
-   - Allocates interned string constants on the `VirtualHeap` and executes all module `@init` initializers once (`statics_initialized = true`), populating global/static slots without invoking `main()`.
+1. **Construction & One-Time Static Initialization (`VirtualMachine::new_initialized` / `VirtualMachine::try_new`):**
+   - Allocates interned string constants on the `VirtualHeap`, propagating `RuntimeError::OutOfMemory` or memory-write failures immediately rather than substituting null pointers, and executes all module `@init` initializers once (`statics_initialized = true`), populating global/static slots without invoking `main()`.
 2. **Successive Entrypoint Invocations (`invoke_entry`):**
    - Validates that the target entrypoint is `public` and uses primitive, `string`, or 1D primitive array parameter/return types, executing the entrypoint while preserving `static_slots` and `VirtualHeap` state across calls.
 3. **Deterministic Shutdown & Cleanup (`shutdown` & `Drop`):**
    - Nullifies static reference slots, invokes class destructors (`~ClassName()`) on global singletons, and reclaims interned constant strings cleanly.
 4. **Load-Time Duplicate Symbol Rejection (`R0024`):**
    - When loading multiple `BinaryProgram` modules into `RuntimeContext::new`, duplicate non-generic function, class, or static global symbols immediately raise `RuntimeError::DuplicateSymbolDefinition` (`R0024`).
+
+---
+
+## 10. Container Binary Serialization & Declared Dynamic Libraries
+
+The bytecode serialization format preserves project-level dynamic library dependencies to support automated FFI linkage:
+
+* **`BinaryProgram` Manifest Metadata:** Encodes `dynamic_libraries: Vec<String>` alongside exported functions, classes, and native checksum tables.
+* **`ExportManifest` Integration:** Stores declared shared library identifiers into Section 6 (`Metadata & ExportManifest`), allowing standalone packages and container runners to verify and quicken external native symbols deterministically without external manifest lookups.
+
+---
 
 See [`.slxasm` Disassembly Format Specification](spec--disassembly-format-slxasm) for reading emitted bytecode listings.

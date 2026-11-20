@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Visual Studio Code Extension Guide
 
@@ -47,8 +47,8 @@ The official Solix Visual Studio Code extension (`editors/vscode`) provides firs
 | `solix.runTest` | `Run Test Suite (solix run --test)` | Runs test suite via `solix build --test && solix run --test`. Wired to `▶ Run Test` CodeLens. |
 | `solix.debugTest` | `Debug Test Suite (solix dap --test)` | Starts interactive debugging of test runner. Wired to `Debug Test` CodeLens. |
 | `solix.showReferences` | `Show References` | Opens VS Code reference peek view for symbol references at target location. |
-| `solix.buildProject` | `Build Project (solix build)` | Builds the active workspace project into `.slxarc`. |
-| `solix.syncPackages` | `Reinstall Packages (solix reinstall --all)` | Runs `solix reinstall --all` and refreshes language server indexes. |
+| `solix.buildProject` | `Build Project (solix build)` | Builds the active workspace project into `.slxp`. |
+| `solix.syncPackages` | `Refresh Packages` | Refreshes local package inventory and language server indexes. |
 | `solix.showDisassembly` | `Inspect 64-Bit Register VM Disassembly` | Opens a side-by-side virtual read-only tab (`solix-disasm://...`) showing disassembled 64-bit VM bytecode. |
 | `solix.showSynthesizedApi` | `Inspect Exported Public API (.slx)` | Opens a side-by-side virtual read-only tab (`solix-api://...`) showing public `.slx` API headers. |
 | `solix.restartServer` | `Restart Language Server` | Cleanly restarts the LanguageClient and re-analyzes all buffers. |

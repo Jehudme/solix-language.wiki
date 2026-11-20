@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Formal Specifications Index
 
 This directory contains the authoritative, normative technical specifications for the Solix language compiler, 64-bit register-based virtual machine, memory runtime, standard library, and package toolchain.
 
-Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guidelines/authoring-features-and-wiki.md), specifications serve as the normative source of truth for systems engineers and toolchain contributors.
+Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/guidelines/authoring-features-and-wiki.md), specifications serve as the normative source of truth for systems engineers and toolchain contributors.
 
 ---
 
@@ -16,7 +16,7 @@ Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guide
 * [**64-Bit Register VM ISA & Opcode Matrix**](spec--vm_isa): Register execution model, Instruction Formats A/B/C/Call, sliding register window ABI, opcode taxonomy, and modular multi-entrypoint lifecycle.
 * [**Disassembly Format (`.slxasm` / `.slxdasm`)**](spec--disassembly-format-slxasm): Constant pools, vtables, `.function` headers, operand syntax, instruction flags, and exception tables.
 * [**Optimizer & AST Inliner**](spec--optimizer-and-inliner): Dead-code elimination, leaf function inlining, LICM constant hoisting, and peephole superinstruction fusion.
-* [**Binary Formats (`.slxb` & `.slxarc`)**](spec--binary-formats-slxb-and-slxarc): On-disk bytecode binary containers and cross-platform archive packaging layouts.
+* [**Binary Formats (`.slxb` & `.slxp`)**](spec--binary-formats-slxb-and-slxp): On-disk bytecode binary containers and cross-platform package layouts.
 * [**Package Solver & Dual-Mode Linking**](spec--package-solver-and-linking): SemVer dependency resolution, profile fallback, dynamic quickening, and static linking.
 * [**Native Interoperability & C-FFI ABI**](spec--native_interop): C-ABI bridge, `solix-ffi` SDK, plugin loader, data layout conversions, and dynamic shared library integration.
 

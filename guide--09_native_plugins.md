@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native Rust & C Extensions (`native`)
 
@@ -29,7 +29,7 @@ int32 result = MathBridge::fast_add(15, 27);
 
 ## 2. Stable C-ABI: `SolixCValue`
 
-Values are passed across the native boundary using the 16-byte aligned `SolixCValue` structure (defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v1.6.3/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.6.3/ffi/c/include/solix_ffi.h)):
+Values are passed across the native boundary using the `SolixCValue` structure (exact size 16 bytes, 8-byte alignment, defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/c/include/solix_ffi.h)):
 
 ```rust
 #[repr(C)]
@@ -215,13 +215,36 @@ Then run a single build command:
 solix build --profile release
 ```
 
-During `solix build`, the pure-Rust build orchestrator executes `pre_compile` hooks, compiles every native subproject under `natives/` across all expanded target triples (`lib/<target_triple>/*`), embeds SHA-256 checksums in `manifest.yaml`, compiles Solix sources, packages the `.slxarc` container, and executes `post_compile` hooks.
+During `solix build`, the pure-Rust build orchestrator executes `pre_compile` hooks, compiles every native subproject under `natives/` across all expanded target triples (`bin/<target_triple>/native_*`), embeds SHA-256 checksums in `manifest.yaml`, compiles Solix sources, packages the `.slxp` container with root `binaries.slxb`, and executes `post_compile` hooks.
 
 > [!NOTE]
-> Native libraries are hermetically packaged inside `.slxarc` binaries. When executing or distributing your application, the Solix runtime automatically extracts and loads matching native shared libraries for the host operating system and CPU architecture.
+> Native libraries are hermetically packaged inside `.slxp` packages. When executing or distributing your application, the Solix runtime automatically extracts and loads matching native shared libraries starting with `native_` for the host operating system and CPU architecture without searching host system PATH.
 
 > [!IMPORTANT]
 > All native symbols declared with `native` must be exported and registered via `solix_register_natives`. Unresolved native symbols produce link errors during VM initialization.
+
+---
+
+### 4.1 Containerized Cross-Compilation (`strategy: docker`)
+
+For native projects that require external host development libraries (such as X11, Wayland, ALSA, or Mesa OpenGL) that are unavailable in minimal cross-compilation toolchains, Solix supports containerized compilation via Docker:
+
+```yaml
+profiles:
+  release:
+    platforms:
+      - all
+    natives:
+      heavy_native_module:
+        profile: release
+        strategy: docker # Compiles via cross (Rust) or dockcross (CMake)
+```
+
+* **Rust Natives (`Cargo.toml`):** Solix compiles via `cross` or official images (`ghcr.io/cross-rs/<target>:edge`).
+* **CMake Natives (`CMakeLists.txt`):** Solix compiles via `dockcross/<target>` images (e.g. `dockcross/linux-arm64`).
+
+> [!NOTE]
+> Containerized compilation is not the most optimal or lightweight mechanism for cross-compilation compared to hermetic native Zigbuild and targeted sysroots, but it is practical and sufficient for complex dependencies with extensive system libraries.
 
 ---
 
@@ -231,11 +254,11 @@ During `solix build`, the pure-Rust build orchestrator executes `pre_compile` ho
   - [FFI Wiki Overview](wiki--ffi--README)
   - [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
   - [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
-- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.6.3/examples/ffi_dual_backend/README.md)
+- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.7.0/examples/ffi_dual_backend/README.md)
 - **Next Guide**: Learn how to bundle embedded assets and resources in [Packaging & Resources](guide--packaging_and_resources).
 - **Tooling Guide**: Configure your development environment in [VS Code Extension Setup](guide--editors_vscode).
 - **Previous Guide**: Review generics and monomorphization in [08 - Generics & Templates](guide--08_generics_and_templates).
 - **Further Reading**:
   - [Native FFI & ABI Specification](spec--native_interop)
   - [native Keyword Modifier Reference](wiki--keywords--modifiers--native)
-  - [Binary Packaging Specification](spec--binary-formats-slxb-and-slxarc)
+  - [Binary Packaging Specification](spec--binary-formats-slxb-and-slxp)

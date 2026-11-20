@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Developer Guides — Index
 
@@ -19,7 +19,7 @@ Welcome to the Solix developer guides. These documents are written for developer
 | 7 | [`07_functions_and_lambdas.md`](guide--07_functions_and_lambdas) | Static methods, function pointers `ret(*)(params)`, lambdas `=>`, closures, ARC captures |
 | 8 | [`08_generics_and_templates.md`](guide--08_generics_and_templates) | Generic classes, multiple type parameters, deduction, monomorphization pipeline |
 | 9 | [`09_native_plugins.md`](guide--09_native_plugins) | Dual-mode C, C++ (`solix::ffi`), and Rust (`solix-ffi`) extensions, ABI conventions, dynamic loader (`.so`/`.dll`/`.dylib`) |
-| 10 | [`packaging_and_resources.md`](guide--packaging_and_resources) | Single-file `.slxarc` project archives, manifest specification, native discovery, `Resource` API |
+| 10 | [`packaging_and_resources.md`](guide--packaging_and_resources) | Single-file `.slxp` package containers, manifest specification, native discovery, `Resource` API |
 | 11 | [`editors_vscode.md`](guide--editors_vscode) | Visual Studio Code syntax highlighting, Language Server Protocol (`solix-lsp`), configuration |
 | 12 | [`release.md`](guide--release) | Automated build pipelines, cross-compilation, packaging, and release automation |
 | 13 | [`build_system.md`](guide--build_system) | Pure-Rust `solix build` architecture, `manifest.yaml` profiles/hooks/natives, and cross-compilation |

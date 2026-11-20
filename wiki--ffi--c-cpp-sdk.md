@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/wiki/ffi/c-cpp-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/wiki/ffi/c-cpp-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # C & C++ FFI SDK Reference (`ffi/c`, `solix::ffi`)
 
-The C and C++ FFI SDK lives at [`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v1.6.3/ffi/c) and exposes the `solix::ffi` CMake `INTERFACE` target alongside the single-header [`include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.6.3/ffi/c/include/solix_ffi.h) header compatible with **C11** (`-std=c11`) and **C++17** (`-std=c++17`).
+The C and C++ FFI SDK lives at [`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/c) and exposes the `solix::ffi` CMake `INTERFACE` target alongside the single-header [`include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/c/include/solix_ffi.h) header compatible with **C11** (`-std=c11`) and **C++17** (`-std=c++17`).
 
 ---
 
@@ -233,5 +233,5 @@ SOLIX_EXPORT_NATIVES_END()
 ## Related Documentation
 * [FFI Wiki Overview](wiki--ffi--README)
 * [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
-* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.6.3/examples/ffi_dual_backend/README.md)
+* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.7.0/examples/ffi_dual_backend/README.md)
 * [Normative Native FFI & ABI Specification](spec--native_interop)

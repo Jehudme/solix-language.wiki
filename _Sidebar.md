@@ -1,4 +1,4 @@
-## Solix v1.6.3
+## Solix v1.7.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**
@@ -14,6 +14,7 @@
 * [08 generics and templates](guide--08_generics_and_templates)
 * [09 native plugins](guide--09_native_plugins)
 * [README](guide--README)
+* [benchmarks](guide--benchmarks)
 * [build system](guide--build_system)
 * [editors vscode](guide--editors_vscode)
 * [packaging and resources](guide--packaging_and_resources)
@@ -91,7 +92,7 @@
   * [tuples](wiki--primitives--tuples)
   * [void](wiki--primitives--void)
 * [README](spec--README)
-* [binary formats slxb and slxarc](spec--binary-formats-slxb-and-slxarc)
+* [binary formats slxb and slxp](spec--binary-formats-slxb-and-slxp)
 * [diagnostics](spec--diagnostics)
 * [disassembly format slxasm](spec--disassembly-format-slxasm)
 * [lexical](spec--lexical)
@@ -175,12 +176,12 @@
     * [clean](spec--tools--cli--clean)
     * [compile](spec--tools--cli--compile)
     * [doc](spec--tools--cli--doc)
+    * [export](spec--tools--cli--export)
     * [info](spec--tools--cli--info)
     * [install](spec--tools--cli--install)
     * [list](spec--tools--cli--list)
     * [manifest](spec--tools--cli--manifest)
     * [new](spec--tools--cli--new)
-    * [reinstall](spec--tools--cli--reinstall)
     * [run](spec--tools--cli--run)
     * [uninstall](spec--tools--cli--uninstall)
     * [wiki](spec--tools--cli--wiki)

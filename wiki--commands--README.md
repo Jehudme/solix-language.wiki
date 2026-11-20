@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix CLI Commands Reference
 
@@ -12,11 +12,11 @@ The Solix toolchain provides a unified command-line executable (`solix`) for pro
 |---|---|---|---|
 | `new` | Scaffolds application or library project workspaces | [Package Commands](wiki--commands--package-commands#1-solix-new) | [`docs/spec/tools/cli/new.md`](spec--tools--cli--new) |
 | `compile` | Compiles `.slx` files into `.slxb` containers | [Compile & Build](wiki--commands--compile-and-build#1-solix-compile) | [`docs/spec/tools/cli/compile.md`](spec--tools--cli--compile) |
-| `build` | Builds multi-file projects into `.slxarc` archives | [Compile & Build](wiki--commands--compile-and-build#2-solix-build) | [`docs/spec/tools/cli/build.md`](spec--tools--cli--build) |
-| `run` | Executes `.slxb`, `.slxarc`, or `.slx` source files | [Run & Info](wiki--commands--run-and-info#1-solix-run) | [`docs/spec/tools/cli/run.md`](spec--tools--cli--run) |
+| `build` | Builds multi-file projects into `.slxp` packages | [Compile & Build](wiki--commands--compile-and-build#2-solix-build) | [`docs/spec/tools/cli/build.md`](spec--tools--cli--build) |
+| `run` | Executes `.slxb`, `.slxp`, or `.slx` source files | [Run & Info](wiki--commands--run-and-info#1-solix-run) | [`docs/spec/tools/cli/run.md`](spec--tools--cli--run) |
 | `info` | Inspects container metadata, disassembly, or APIs | [Run & Info](wiki--commands--run-and-info#2-solix-info) | [`docs/spec/tools/cli/info.md`](spec--tools--cli--info) |
-| `install` | Installs `.slxb` or `.slxarc` into local store | [Package Commands](wiki--commands--package-commands#2-solix-install) | [`docs/spec/tools/cli/install.md`](spec--tools--cli--install) |
-| `reinstall` | Reinstalls packages from recorded source directories | [Package Commands](wiki--commands--package-commands) | [`docs/spec/tools/cli/reinstall.md`](spec--tools--cli--reinstall) |
+| `install` | Installs `.slxb` or `.slxp` into local store | [Package Commands](wiki--commands--package-commands#2-solix-install) | [`docs/spec/tools/cli/install.md`](spec--tools--cli--install) |
+| `export` | Exports packages or compiled binaries for distribution | [Package Commands](wiki--commands--package-commands) | [`docs/spec/tools/cli/export.md`](spec--tools--cli--export) |
 | `uninstall` | Removes packages or versions from local store | [Package Commands](wiki--commands--package-commands#3-solix-uninstall) | [`docs/spec/tools/cli/uninstall.md`](spec--tools--cli--uninstall) |
 | `list` | Lists installed packages and versions | [Package Commands](wiki--commands--package-commands#4-solix-list) | [`docs/spec/tools/cli/list.md`](spec--tools--cli--list) |
 | `clean` | Removes project build artifacts and intermediate caches | [Clean Command](spec--tools--cli--clean) | [`docs/spec/tools/cli/clean.md`](spec--tools--cli--clean) |

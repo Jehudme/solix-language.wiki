@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/statements/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/statements/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Language Reference: Statements & Constructs
 
-This directory contains the practical, code-first language reference for all 37 statements, declarations, and expressions in Solix.
+This directory contains the practical, code-first language reference for all 43 specification documents (representing 44 language constructs, including `assert` and `exit` intrinsics) in Solix.
 
 Each document focuses strictly on the architecture and mechanics of the construct:
 1. **Overview & Purpose**: Direct, plain-English explanation of what the construct does, why it exists, and its core language rules.

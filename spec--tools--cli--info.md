@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# `solix info` — Binary & Archive Container Inspection
+# `solix info` — Binary & Package Container Inspection
 
-The `info` subcommand inspects compiled binary containers (`.slxb`), archive packages (`.slxarc`), or installed packages by name (`solix info <pkg_name>`), dumping container summaries, SHA-256 checksums, cache status, reconstructed Solix API interfaces, 64-bit Register VM disassemblies, or machine-readable JSON metadata.
+The `info` subcommand inspects compiled binary containers (`.slxb`), package containers (`.slxp`), or installed packages by name (`solix info <pkg_name>`), dumping container summaries, SHA-256 checksums, cache status, reconstructed Solix API interfaces, 64-bit Register VM disassemblies, or machine-readable JSON metadata.
 
 ---
 
@@ -18,7 +18,7 @@ solix info <target> [options]
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
-| `<target>` | Path or String | **Yes** | Path to target compiled binary (`*.slxb`), archive (`*.slxarc`), or registered package specification (`<name>[:<profile>][@<version>]`). |
+| `<target>` | Path or String | **Yes** | Path to target compiled binary (`*.slxb`), package (`*.slxp`), or registered package specification (`<name>[:<profile>][@<version>]`). |
 
 ---
 
@@ -50,8 +50,8 @@ solix info solix
 
 Output:
 ```text
-=== Solix Archive Container Inspection (.slxarc) ===
-Archive:          /home/user/.solix/packages/solix-release@2.0.0/solix.slxarc
+=== Solix Package Container Inspection (.slxp) ===
+Package:          /home/user/.solix/packages/solix-release@2.0.0/solix.slxp
 File Size:        1.5 MB (1572864 bytes)
 SHA-256:          46747ea15ac6f2f15d462438a63fb9ef71581361ab5facca844c97a488d24812
 Build Profile:    release

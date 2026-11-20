@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/libraries/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/libraries/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library Specification (`solixlib`)
 
@@ -19,7 +19,7 @@ The standard library specifications cover every module family shipped inside `so
 - [`linear_collections.md`](spec--libraries--solixlib--linear_collections) — Stack, Queue, Deque, and linear buffers
 - [`collections_core.md`](spec--libraries--solixlib--collections_core) — Collection interfaces, iterators, and enumeration contracts
 - [`primitives.md`](spec--libraries--solixlib--primitives) — Primitive boxing wrappers, parsing, and bit-level inspection
-- [`resource.md`](spec--libraries--solixlib--resource) — Embedded asset extraction from `.slxarc` containers
+- [`resource.md`](spec--libraries--solixlib--resource) — Embedded asset extraction from `.slxp` containers
 - [`scaffolding.md`](spec--libraries--solixlib--scaffolding) — Project templates, boilerplate scaffolding, and test harnesses
 - [`json.md`](spec--libraries--solixlib--json) — Structured JSON parsing and JSON pointer queries
 - [`net.md`](spec--libraries--solixlib--net) — Cross-platform TCP/UDP sockets and HTTP client

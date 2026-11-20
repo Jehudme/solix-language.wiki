@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/tools/cli/uninstall.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/tools/cli/uninstall.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix uninstall` — Package Removal
 
@@ -9,6 +9,8 @@ The `uninstall` subcommand removes an installed package or a specific package ve
 ## Synopsis
 
 ```bash
+solix uninstall package <name> [options]
+solix uninstall binaries <name> [options]
 solix uninstall <spec> [options]
 ```
 
@@ -18,7 +20,8 @@ solix uninstall <spec> [options]
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
-| `<spec>` | String | **Yes** | Target specification formatted as `<name>[:<profile>][@<version>]` (e.g. `raylib`, `raylib@1.0.0`, `raylib:debug@1.0.0`, or `raylib:debug`). |
+| `<name>` | String | **Yes** (for `package`/`binaries`) | Identifier of the package or binary container to remove. |
+| `<spec>` | String | **Yes** (for direct uninstallation) | Target specification formatted as `<name>[:<profile>][@<version>]` (e.g. `raylib`, `raylib@1.0.0`, `raylib:debug@1.0.0`, or `raylib:debug`). |
 
 ---
 
@@ -36,7 +39,7 @@ solix uninstall <spec> [options]
 
 When specifying `<name>@<version>`:
 1. Solix locates the target version directory: `<pkg_dir>/<name>/<version>/`.
-2. Deletes the version directory and its contents (`.slxb`, `.slxarc`, unpacked headers).
+2. Deletes the version directory and its contents (`.slxb`, `.slxp`, unpacked headers).
 3. If no other versions remain inside `<pkg_dir>/<name>/`, the empty parent package directory is cleaned up.
 
 ```bash
@@ -47,13 +50,22 @@ solix uninstall raylib@1.0.0
 ### 2. Removing All Installed Versions
 
 When specifying only `<name>`:
-1. Solix locates the package directory: `<pkg_dir>/<name>/`.
-2. Recursively removes the entire directory tree across all installed versions.
+1. Solix locates the package directory: `<pkg_dir>/<name>/` and all profile installations matching `<name>-<profile>@<version>`.
+2. Recursively removes the entire directory tree across all installed versions for that exact package name.
 
 ```bash
 # Remove all versions of a package
 solix uninstall raylib
 ```
+
+### 3. Exact Canonical Name Matching Guarantee
+
+Uninstallation resolves candidate directories using strict package name equality:
+* `<name>-<profile>@<version>`
+* `<name>@<version>`
+* `<name>/<version>/`
+
+Sibling packages sharing a prefix (e.g. `raylib-extras` or `raylib-utils` when uninstalling `raylib`) are protected and are never removed. Native extraction cache directories under `~/.solix/cache/natives/` are similarly cleaned using exact matching.
 
 ---
 

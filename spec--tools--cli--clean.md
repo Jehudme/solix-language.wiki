@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix clean` — Project Build Artifact & Cache Cleanup
 
@@ -47,7 +47,7 @@ Cleaned '/path/to/project/build': Reclaimed 14.2 MB across 48 file(s).
 
 ### 2. Cache-Only Cleanup (`--cache-only`)
 
-Passing `--cache-only` removes strictly the `build/.cache/` directory while preserving final distribution packages (such as `build/release/<name>.slxarc`):
+Passing `--cache-only` removes strictly the `build/.cache/` directory while preserving final distribution packages (such as `build/release/<name>.slxp`):
 
 ```bash
 solix clean --cache-only

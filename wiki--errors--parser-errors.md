@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Parser Error Codes (`E0101` – `E0200`)
 
-This section documents the syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-compilation/src/phases/parser).
+This section documents the syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/parser).
 
 ---
 
@@ -92,4 +92,19 @@ This section documents the syntax diagnostics emitted by [`crates/solix-compilat
   ```solix
   import solix.io.Console;
   public class Application { }
+  ```
+
+---
+
+### `E0153`: Multi-Character Character Literal
+* **Cause:** A character literal contains more than a single character or has extra trailing characters after an escape sequence.
+* **Bad Code:**
+  ```solix
+  char invalid_letter = 'ab';
+  char invalid_escape = '\nabc';
+  ```
+* **Fixed Code:**
+  ```solix
+  char valid_letter = 'a';
+  char valid_escape = '\n';
   ```

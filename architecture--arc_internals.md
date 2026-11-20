@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/architecture/arc_internals.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/architecture/arc_internals.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Automatic Reference Counting (ARC) Internals
 
@@ -28,7 +28,7 @@ Whenever an object reference is duplicated:
 - Storing a reference into an instance field of another heap object.
 - Appending a reference to a dynamic collection or array.
 
-The VM increments the 28-bit counter via [`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.6.3/crates/solix-runtime/src/memory/layout.rs#L122):
+The VM increments the 28-bit counter via [`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/memory/layout.rs#L122):
 ```rust
 pub fn inc_ref(&mut self) -> Result<u32, RuntimeError> {
     if self.ref_count == MAX_REF_COUNT {
@@ -100,7 +100,7 @@ When assigning an element into a reference array (`ArrayRef`):
 - **Iterative Worklist `release_reference`**: Reference teardown drains child references through a reusable `release_worklist` vector rather than recursive Rust stack frames, preventing host stack overflow on deep object graphs (verified across 50,000-node linked chains).
 - **`HashSet` & Cycle-Collector Bypasses**: `release_reference` skips `active_destructors` `HashSet` insert/remove tracking when `destructor_id.is_none()`, and classes statically proven acyclic skip cycle-collector purple-buffer buffering on positive-ref decrement.
 - **Owned-Local Return & `FLAG_MOVE` Field/Array Store Ownership Transfer**: Returning an owned reference-counted local from `emit_return_statement` omits the extra `IncRef`/`DecRef` pair, and `SetField`/`SetArray` fused with a trailing dead `DecRef` encode `FLAG_MOVE` (`0x80`) to move the address into the heap slot, zero the source register (`Value::Null`), and skip unnecessary reference-count churn and `purple_buffer` sweeps.
-- **Exception-Safe Borrow Pruning & Capture Write Tracking**: When `elide_borrowed_local_arc_ops` removes borrow pairs, un-owned alias registers are pruned from `function.reference_registers` and `ExceptionHandlerEntry::try_ref_regs` to prevent double-frees during stack unwinding; closure `UnpackCaptures` register windows are tracked across ARC elision so reassigned captured references retain necessary cleanup decrements.
+- **Exception-Safe Borrow Pruning & Catch Register Tracking**: When `elide_borrowed_local_arc_ops` removes borrow pairs, un-owned alias registers are pruned from `function.reference_registers` and `ExceptionHandlerEntry::try_ref_regs` to prevent double-frees during stack unwinding; catch registers (`handler.catch_reg`) are strictly protected from immortal register elision and reference register pruning, guaranteeing that caught exception objects are cleanly decremented and reclaimed without memory leaks. Closure `UnpackCaptures` register windows are tracked across ARC elision so reassigned captured references retain necessary cleanup decrements.
 
 ---
 

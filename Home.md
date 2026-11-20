@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.6.3** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Language Documentation Hub
 
@@ -14,9 +14,9 @@ Solix documentation is organized into four user-facing pillars plus contributor 
 | :--- | :--- | :--- | :--- |
 | **User Guides** | Tutorials covering syntax, OOP, ARC, native FFI, build system, packaging, and editor integration | Application & library developers | [Guides Overview](guide--README) |
 | **Reference Wiki** | Fast dictionary lookups for all keywords, primitive types, CLI commands, and error codes (`E0000`–`R0024`) | Everyday Solix developers & IDE users | [Wiki Overview](wiki--README) |
-| **Formal Specifications** | Normative lexical, type, ISA, `.slxasm` disassembly, `.slxb`/`.slxarc` container, statement, stdlib, and CLI/LSP contracts | Compiler/VM engineers & tool authors | [Specs Overview](spec--README) |
+| **Formal Specifications** | Normative lexical, type, ISA, `.slxasm` disassembly, `.slxb`/`.slxp` container, statement, stdlib, and CLI/LSP contracts | Compiler/VM engineers & tool authors | [Specs Overview](spec--README) |
 | **Architecture Deep Dives** | Internal compiler pipeline phases, binder layout/VTable passes, VirtualHeap allocator, ARC cycle collection, and zero-cost unwinding | Runtime & systems contributors | [Architecture Overview](architecture--README) |
-| **Engineering Guidelines** | Contributor governance, Rust safety (`GL-0011`), testing matrices, branching, and release automation | Repository maintainers & contributors | [Guidelines Overview](https://github.com/Jehudme/solix-language/blob/v1.6.3/docs/guidelines/README.md) |
+| **Engineering Guidelines** | Contributor governance, Rust safety (`GL-0011`), testing matrices, branching, and release automation | Repository maintainers & contributors | [Guidelines Overview](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/guidelines/README.md) |
 
 ---
 
@@ -24,5 +24,5 @@ Solix documentation is organized into four user-facing pillars plus contributor 
 
 - **Deterministic Memory Safety Without GC Pauses:** Compile-time ARC tracking, immediate segregated free-list recycling, RAII destructors (`~ClassName()`), `weak` cycle breaking, and a synchronous Bacon & Rajan cycle collector.
 - **64-Bit Register Virtual Machine:** Fixed-width 8-byte instructions with sliding register windows, superinstructions, dynamic quickening, and zero-cost table-driven exception unwinding.
-- **Native C/C++ & Rust Interoperability:** Safe C-ABI FFI SDKs (`ffi/c` `solix::ffi` and `ffi/rust` `solix-ffi`) with dual-mode CMake/Cargo builds packaged cleanly inside multi-platform `.slxarc` archives ([FFI Wiki](wiki--ffi--README)).
+- **Native C/C++ & Rust Interoperability:** Safe C-ABI FFI SDKs (`ffi/c` `solix::ffi` and `ffi/rust` `solix-ffi`) with dual-mode CMake/Cargo builds packaged cleanly inside multi-platform `.slxp` packages ([FFI Wiki](wiki--ffi--README)).
 - **Integrated Toolchain:** A single `solix` CLI handles project scaffolding (`solix new`, `solix new native`), pure-Rust declarative builds (`manifest.yaml`), execution, packaging, LSP 3.17 IDE intelligence, DAP debugging, and this offline documentation portal (`solix wiki`).
