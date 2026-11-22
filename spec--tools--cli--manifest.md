@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/tools/cli/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/spec/tools/cli/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Project Manifest (`manifest.yaml`) Specification
 
@@ -183,6 +183,7 @@ Under `profiles.<name>.natives.<key>`, each native entry omits any explicit `typ
 > [!NOTE]
 > **Containerized Cross-Compilation (`strategy: docker`):**
 > Containerized compilation executes native builds inside `cross-rs` or `dockcross` containers. While containerized compilation is not the most optimal or lightweight mechanism for cross-compilation compared to hermetic native Zigbuild, it is practical and sufficient for complex native libraries with extensive system library requirements (such as X11, Wayland, or audio drivers).
+> Containerized toolchain caches (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) are isolated from host compilation directories to prevent host-compiled build scripts from leaking into container environments.
 
 ---
 

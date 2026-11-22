@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/wiki/ffi/rust-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/wiki/ffi/rust-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Rust FFI SDK Reference (`ffi/rust`, `solix-ffi`)
 
-The Rust FFI SDK crate lives at [`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/rust) (package name `solix-ffi`, library target `solix_ffi`). It provides safe `SolixCValue` conversions, `SolixVmContext` validation and heap helpers, and the declarative `solix_export!` registration macro.
+The Rust FFI SDK crate lives at [`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v1.8.0/ffi/rust) (package name `solix-ffi`, library target `solix_ffi`). It provides safe `SolixCValue` conversions, `SolixVmContext` validation and heap helpers, and the declarative `solix_export!` registration macro.
 
 ---
 
@@ -168,5 +168,5 @@ mod solix_bridge {
 ## Related Documentation
 * [FFI Wiki Overview](wiki--ffi--README)
 * [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
-* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.7.0/examples/ffi_dual_backend/README.md)
+* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.8.0/examples/ffi_dual_backend/README.md)
 * [Normative Native FFI & ABI Specification](spec--native_interop)

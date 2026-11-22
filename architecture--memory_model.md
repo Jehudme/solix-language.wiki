@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/architecture/memory_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/architecture/memory_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Byte-Addressed Memory Model & Alignment Architecture
 
 ## 1. Overview
 
-The Solix Virtual Machine operates on a high-performance, byte-addressed virtual memory space (`VirtualHeap` implemented in [`crates/solix-runtime/src/memory/heap.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/memory/heap.rs)). Virtual memory is partitioned into:
+The Solix Virtual Machine operates on a high-performance, byte-addressed virtual memory space (`VirtualHeap` implemented in [`crates/solix-runtime/src/memory/heap.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-runtime/src/memory/heap.rs)). Virtual memory is partitioned into:
 1. **Static Address Space**: Contiguous byte segment at the base of virtual memory storing global and static class variables.
 2. **Dynamic Heap Space**: Byte-addressed region governed by Automatic Reference Counting (ARC) and a segregated free-list manager (`FreeListManager`).
 
@@ -26,7 +26,7 @@ Every dynamically allocated heap block (objects, primitive arrays, reference arr
 ```
 
 ### 2.1. Header Packing Specification
-The 8-byte header ([`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/memory/layout.rs#L80-L150)) packs:
+The 8-byte header ([`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-runtime/src/memory/layout.rs#L80-L150)) packs:
 - **`size` (Bytes 0..4)**: 32-bit unsigned integer holding the allocated byte size or array element count.
 - **`tag_and_ref` (Bytes 4..8)**:
   - **Upper 4 bits (`bits [31:28]`)**: Strongly typed `BlockTag` indicating the runtime representation.
@@ -52,7 +52,7 @@ The 8-byte header ([`crates/solix-runtime/src/memory/layout.rs`](https://github.
 
 ## 3. Natural Field Alignment in Class Instances
 
-During class layout computation ([`crates/solix-compilation/src/phases/binder/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-compilation/src/phases/binder/layout.rs)), fields are packed contiguously while adhering to standard natural alignment rules:
+During class layout computation ([`crates/solix-compilation/src/phases/binder/layout.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-compilation/src/phases/binder/layout.rs)), fields are packed contiguously while adhering to standard natural alignment rules:
 
 | Type Category | Primitive Types | Width in Bytes | Alignment Boundary |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Opcodes accessing arrays compute offset via `effective_address = base_address + 
 When an object's reference counter drops to zero, the runtime does not leak memory or require compaction sweeps. Instead:
 1. Destructors and child reference decrements are triggered immediately.
 2. The deallocated memory block is coalesced with adjacent free blocks in physical memory.
-3. The coalesced block is returned to segregated size buckets within `FreeListManager` ([`crates/solix-runtime/src/memory/deallocator.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/memory/deallocator.rs)).
+3. The coalesced block is returned to segregated size buckets within `FreeListManager` ([`crates/solix-runtime/src/memory/deallocator.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-runtime/src/memory/deallocator.rs)).
 4. Subsequent allocations match against these buckets for $O(1)$ memory reuse.
 
 ---

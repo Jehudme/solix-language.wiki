@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Package Solver, SemVer & Dual-Mode Linking
 
@@ -8,7 +8,7 @@
 * **Scope:** Package Manager, Dependency Resolution & SemVer Laws (`crates/solix-common/src/solver.rs`)
 * **Status:** Final Normative Standard
 * **Governing Guideline:** `docs/guidelines/authoring-specs.md` (GL-0005)
-* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-common/src/solver.rs)
+* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-common/src/solver.rs)
 
 ---
 
@@ -29,7 +29,7 @@ A candidate version $V_{c}$ is compatible with a required minimum version $V_{r}
 
 ## 2. Pluggable `ModuleSolver` Architecture
 
-The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
+The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
 
 ```rust
 pub trait ModuleSolver: Send + Sync + std::fmt::Debug {
@@ -125,6 +125,8 @@ When cross-compiling native modules across disparate operating systems and archi
 * **Rust Dependencies (`Cargo.toml`):** Solix dispatches through `cross` if installed, or runs the container image `ghcr.io/cross-rs/<triple>:edge` directly via Docker.
 * **CMake Dependencies (`CMakeLists.txt`):** Solix dispatches through official `dockcross/<target>` images (e.g. `dockcross/linux-arm64`, `dockcross/windows-static-x64`).
 * **Custom Containers:** Projects can override default images by declaring `docker_image: <custom_image>` in the native target configuration.
+* **Target Cache Isolation:** Solix segregates container compilation target directories (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) from host build caches, preventing host-compiled build scripts from being executed under container dynamic linkers.
+* **Native Target Platform Scoping:** Individual native subprojects can restrict their compiled targets with `platforms: [host, windows-x86_64]` under `profiles.<name>.natives.<key>` while retaining universal pure-Solix packaging.
 
 > [!NOTE]
 > Containerized compilation is not the most optimal or lightweight mechanism for cross-compilation compared to hermetic native Zigbuild and targeted sysroots, but it is practical and sufficient for complex native dependencies with extensive system library requirements.

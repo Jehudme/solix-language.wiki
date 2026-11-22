@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.7.0/docs/spec/native_interop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/spec/native_interop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Native Interoperability & C-FFI ABI
 
@@ -7,7 +7,7 @@
 * **Specification ID:** SPEC-0011
 * **Scope:** Native Interoperability, FFI SDKs (`ffi/c`, `ffi/rust`), ABI & Dynamic Shared Libraries (`crates/solix-runtime/src/native/`)
 * **Status:** Final Normative Standard (SDK Release `1.6.0`+)
-* **Implementation Source:** [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/native/ffi.rs)
+* **Implementation Source:** [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-runtime/src/native/ffi.rs)
 
 ---
 
@@ -75,7 +75,7 @@ pub type NativeCFunctionPtr = unsafe extern "C" fn(
 4. **`out_error`**: Error output slot. If set to non-zero `tag`, the runtime raises `RuntimeError::NativeFunctionError`.
 
 ### 3.2. Batch Registration Hook & Registry Representation
-`NativeRegistry` stores dynamic C callbacks under `NativeCallback::CAbi(NativeCFunctionPtr)` alongside host `NativeCallback::Rust(NativeFunction)` builtins, resolving `*mut c_void` runtime contexts safely through checked helpers in [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v1.7.0/crates/solix-runtime/src/native/ffi.rs).
+`NativeRegistry` stores dynamic C callbacks under `NativeCallback::CAbi(NativeCFunctionPtr)` alongside host `NativeCallback::Rust(NativeFunction)` builtins, resolving `*mut c_void` runtime contexts safely through checked helpers in [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v1.8.0/crates/solix-runtime/src/native/ffi.rs).
 
 Shared libraries export an optional batch registration entry point:
 
@@ -88,8 +88,8 @@ pub unsafe extern "C" fn solix_register_natives(
 ```
 
 ### 3.3. `ffi/rust` (`solix-ffi`) & `ffi/c` (`solix::ffi`) Native Extension SDKs
-- **Rust SDK ([`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/rust/src/lib.rs)):** The `solix-ffi` crate provides typed wrappers over `SolixCValue`, full `SolixVmContext` accessors (`alloc_string`, `alloc_chars`, `alloc_byte_array`, `alloc_array`, `alloc_object`, `read_field_u64`/`write_field_u64`, `get_vm_metric`, `collect_cycles`), and registration macros (`solix_export!`).
-- **C11 / C++17 CMake SDK ([`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/c/include/solix_ffi.h)):** Exports interface target `solix::ffi` (`CMakeLists.txt` with `SOURCE_SUBDIR ffi/c`) and [`solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.7.0/ffi/c/include/solix_ffi.h) providing exact ABI-matched `SolixCValue`, `SolixVmContext` (verified with `SOLIX_VM_CONTEXT_MAGIC == 0x534F4C4958564D43`), inline value constructors/unwrappers, `solix_vm_*` host heap helpers, `solix_vm_set_error`, and cross-platform export macros (`SOLIX_REGISTER_MODULE` / `SOLIX_EXPORT_NATIVES_BEGIN`).
+- **Rust SDK ([`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v1.8.0/ffi/rust/src/lib.rs)):** The `solix-ffi` crate provides typed wrappers over `SolixCValue`, full `SolixVmContext` accessors (`alloc_string`, `alloc_chars`, `alloc_byte_array`, `alloc_array`, `alloc_object`, `read_field_u64`/`write_field_u64`, `get_vm_metric`, `collect_cycles`), and registration macros (`solix_export!`).
+- **C11 / C++17 CMake SDK ([`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v1.8.0/ffi/c/include/solix_ffi.h)):** Exports interface target `solix::ffi` (`CMakeLists.txt` with `SOURCE_SUBDIR ffi/c`) and [`solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v1.8.0/ffi/c/include/solix_ffi.h) providing exact ABI-matched `SolixCValue`, `SolixVmContext` (verified with `SOLIX_VM_CONTEXT_MAGIC == 0x534F4C4958564D43`), inline value constructors/unwrappers, `solix_vm_*` host heap helpers, `solix_vm_set_error`, and cross-platform export macros (`SOLIX_REGISTER_MODULE` / `SOLIX_EXPORT_NATIVES_BEGIN`).
 
 ---
 
@@ -142,4 +142,4 @@ To eliminate security risks and unpredictable host environment pollution, the So
 * [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
 * [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
 * [Native Plugins Developer Guide](guide--09_native_plugins)
-* [Dual-Backend FFI Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.7.0/examples/ffi_dual_backend/README.md)
+* [Dual-Backend FFI Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v1.8.0/examples/ffi_dual_backend/README.md)
