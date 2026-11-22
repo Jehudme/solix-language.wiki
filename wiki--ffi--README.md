@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/wiki/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Foreign Function Interface (FFI) Wiki
 
 The Solix Virtual Machine provides a stable C-ABI Foreign Function Interface allowing Solix programs to invoke compiled native libraries authored in **C (C11)**, **C++ (C++17)**, or **Rust**.
 
-First-party FFI SDKs live at the repository root under [`ffi/`](https://github.com/Jehudme/solix-language/blob/v1.8.0/ffi):
+First-party FFI SDKs live at the repository root under [`ffi/`](https://github.com/Jehudme/solix-language/blob/v1.9.0/ffi):
 * **`ffi/c/` (`solix::ffi`)**: Header-only C11/C++17 CMake SDK ([C & C++ SDK Reference](wiki--ffi--c-cpp-sdk)).
 * **`ffi/rust/` (`solix-ffi`)**: Safe Rust wrapper crate and macro DSL ([Rust SDK Reference](wiki--ffi--rust-sdk)).
 
@@ -99,7 +99,7 @@ Native subdirectories under `natives/` support compiling in two independent mode
 
 ## Complete Reference Example
 
-See [`examples/ffi_dual_backend/`](https://github.com/Jehudme/solix-language/blob/v1.8.0/examples/ffi_dual_backend/README.md) for a side-by-side verified implementation sharing one Solix test matrix (`tests/test_ffi_matrix.slx`) across both a **C11/C++17 CMake backend** and a **Rust backend** (including standalone CTest and Cargo tests).
+See [`examples/ffi_dual_backend/`](https://github.com/Jehudme/solix-language/blob/v1.9.0/examples/ffi_dual_backend/README.md) for a side-by-side verified implementation sharing one Solix test matrix (`tests/test_ffi_matrix.slx`) across both a **C11/C++17 CMake backend** and a **Rust backend** (including standalone CTest and Cargo tests).
 
 ---
 

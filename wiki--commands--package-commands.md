@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/wiki/commands/package-commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/commands/package-commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: Package Management Commands
 
@@ -147,7 +147,7 @@ solix export binaries <path> --output <destination.slxb>
 
 ## 5. `solix list`
 
-Lists all packages and versions installed in the local package store, displaying kind as `package` or `binaries`:
+Lists all packages and versions installed in the local package store, displaying kind as `package` or `binaries`, along with platform compatibility (`universal`, `linux-x86_64, windows-x86_64`, etc.):
 
 ```bash
 solix list [options]

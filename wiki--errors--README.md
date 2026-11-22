@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v1.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/wiki/errors/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/errors/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Diagnostic Error Code Encyclopedia
 
 This encyclopedia catalogs all diagnostic error codes emitted by the Solix compiler (`E0000`–`E0350`) and runtime execution faults (`R0001`–`R0024`).
 
-Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v1.8.0/docs/guidelines/authoring-features-and-wiki.md), each entry specifies the exact root cause, invariant violated, bad code example, and corrected code example.
+Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/guidelines/authoring-features-and-wiki.md), each entry specifies the exact root cause, invariant violated, bad code example, and corrected code example.
 
 ---
 
