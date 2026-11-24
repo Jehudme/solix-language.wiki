@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/libraries/solixlib/string.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/string.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: String & StringBuilder (`solix.core`)
 
@@ -32,6 +32,7 @@ Any class implementing `IStringable` can be passed seamlessly to standard input/
 ### Constructors
 - `new String()`: Constructs an empty string.
 - `new String(char[] characters)`: Constructs a string by copying characters from the provided array.
+- `new String(char[] characters, int32 offset, int32 count)`: Constructs a string from an array slice. Validates `offset` and `count` using overflow-safe bounds checks (`count > characters.length - offset`), throwing `IndexOutOfBoundsException` on out-of-bounds or wrapping indices.
 - `new String(int32 value)`: Constructs a string representing the specified 32-bit integer.
 - `new String(int64 value)`: Constructs a string representing the specified 64-bit integer.
 - `new String(float64 value)`: Constructs a string representing the specified 64-bit floating point number.
@@ -54,8 +55,8 @@ Any class implementing `IStringable` can be passed seamlessly to standard input/
 - `ends_with(String suffix) -> bool`: Returns `true` if the string ends with `suffix`.
 
 ### Substring & Transformations
-- `substring(int32 start, int32 end) -> String`: Returns substring `[start, end)`. Throws `IndexOutOfBoundsException` on invalid indices.
-- `substring(int32 start) -> String`: Returns substring from `start` to `length()`.
+- `substring(int32 start_index, int32 count_length) -> String`: Returns substring of length `count_length` starting at `start_index`. Validates indices using overflow-safe bounds checks (`count_length > length() - start_index`), throwing `IndexOutOfBoundsException` on out-of-bounds or wrapping ranges.
+- `substring(int32 start_index) -> String`: Returns substring from `start_index` to `length()`.
 - `concat(String other) -> String`: Returns newly allocated string combining both.
 - `to_upper_case() -> String`: Returns uppercase version via native ASCII/UTF-8 transformation.
 - `to_lower_case() -> String`: Returns lowercase version.
@@ -70,7 +71,7 @@ Any class implementing `IStringable` can be passed seamlessly to standard input/
 - `static value_of(float64 val) -> String`: Converts floating-point value to string.
 - `static value_of(bool val) -> String`: Returns `"true"` or `"false"`.
 - `static value_of(char val) -> String`: Converts single character to `String`.
-- `static parse_int(String s) -> int32`: Parses decimal integer. Throws `FormatException` on error.
+- `static parse_int(String text_string) -> int32`: Parses decimal integer, enforcing signed 32-bit limits. Throws `NumberFormatException` on syntax error or out-of-range overflow.
 - `static parse_double(String s) -> float64`: Parses floating-point number. Throws `FormatException` on error.
 - `static parse_bool(String s) -> bool`: Parses boolean (`"true"` / `"false"`). Throws `FormatException` on error.
 
@@ -87,16 +88,16 @@ A mutable character buffer designed for efficient concatenation.
 
 ### Methods
 - `length() -> int32`: Current number of characters stored.
-- `capacity() -> int32`: Current allocated capacity.
-- `append(String s) -> StringBuilder`: Appends string content; returns `this` for chaining.
-- `append(char ch) -> StringBuilder`: Appends single character.
-- `append(int32 val) -> StringBuilder`: Appends decimal integer.
-- `append(float64 val) -> StringBuilder`: Appends floating-point value.
-- `append(bool val) -> StringBuilder`: Appends `"true"` or `"false"`.
-- `append_line(String s) -> StringBuilder`: Appends string followed by newline `\n`.
-- `insert(int32 index, String s) -> StringBuilder`: Inserts string at specified index.
-- `insert(int32 index, char ch) -> StringBuilder`: Inserts character at index.
-- `delete(int32 start, int32 end) -> StringBuilder`: Deletes range `[start, end)`.
+- `capacity() -> int32`: Current allocated capacity (clamped to a safe upper bound of 1,073,741,824 characters with overflow protection).
+- `append(String target_text) -> StringBuilder`: Appends string content; returns `this` for chaining.
+- `append(char character) -> StringBuilder`: Appends single character.
+- `append(int32 numeric_value) -> StringBuilder`: Appends decimal integer.
+- `append(float64 numeric_value) -> StringBuilder`: Appends floating-point value.
+- `append(bool boolean_value) -> StringBuilder`: Appends `"true"` or `"false"`.
+- `append_line(String target_text) -> StringBuilder`: Appends string followed by newline `\n`.
+- `insert(int32 index, String target_text) -> StringBuilder`: Inserts string at specified index.
+- `insert(int32 index, char character) -> StringBuilder`: Inserts character at index.
+- `delete(int32 start_index, int32 end_index) -> StringBuilder`: Deletes range `[start_index, end_index)`.
 - `delete_char_at(int32 index) -> StringBuilder`: Deletes character at index.
 - `reverse() -> StringBuilder`: Inverts buffer in-place.
 - `clear() -> StringBuilder`: Clears buffer (resets length to 0).

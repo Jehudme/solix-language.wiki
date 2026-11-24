@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/errors/runtime-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/wiki/errors/runtime-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# Runtime Execution Errors (`R0001` – `R0024`)
+# Runtime Execution Errors (`R0001` – `R0027`)
 
-This section documents runtime trap codes and execution faults emitted by the Solix Virtual Machine ([`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v1.9.0/crates/solix-runtime/src/exceptions/errors.rs)).
+This section documents runtime trap codes and execution faults emitted by the Solix Virtual Machine ([`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-runtime/src/exceptions/errors.rs)).
 
 ---
 
@@ -10,9 +10,9 @@ This section documents runtime trap codes and execution faults emitted by the So
 | :---: | :---: | :--- | :--- |
 | **`R0001`** | 1 | `OutOfMemory` | `VirtualHeap` exhausted available memory during dynamic allocation |
 | **`R0002`** | 2 | `StackOverflow` | Call frame depth exceeded maximum recursion ceiling (default: 10,000 frames) |
-| **`R0003`** | 3 | `DivideByZero` | Integer division or modulo by zero (`x / 0` or `x % 0`) |
+| **`R0003`** | 3 | `DivideByZero` | Integer division or modulo by zero (`numerator / 0` or `numerator % 0`) |
 | **`R0004`** | 4 | `IndexOutOfBounds` | Array, string, or collection indexed with negative or out-of-range index |
-| **`R0005`** | 5 | `NullReferenceAccess`| Attempted field read, write, or method call on a `null` reference object |
+| **`R0005`** | 5 | `NullReferenceAccess`| Attempted field read, write, method invocation on null, or throw of a null reference |
 | **`R0006`** | 6 | `InvalidCast` | Object reference downcast failed dynamic type check at runtime |
 | **`R0007`** | 7 | `FunctionNotFound` | Dynamic linker failed to resolve target function index |
 | **`R0008`** | 8 | `EntryPointNotFound` | Compiled `.slxb` container does not define a valid entry point (`main()`) |
@@ -32,3 +32,6 @@ This section documents runtime trap codes and execution faults emitted by the So
 | **`R0022`** | 22 | `SharedLibraryError`| `dlopen` or `LoadLibrary` failed to link native extension in `natives/` |
 | **`R0023`** | 23 | `DependencyError` | Runtime dependency resolution or pinned SHA-256 verification failure |
 | **`R0024`** | 24 | `DuplicateSymbolDefinition` | Duplicate function, class, or static variable symbol collision across loaded modules |
+| **`R0025`** | 25 | `NativeLibraryChecksumMismatch` | SHA-256 verification of native shared library failed |
+| **`R0026`** | 26 | `InvalidOperand` | Invalid operand for operation (e.g., negative bitwise shift count) |
+| **`R0027`** | 27 | `ArrayStoreMismatch` | Attempted to store an incompatible object instance into a covariant reference array |

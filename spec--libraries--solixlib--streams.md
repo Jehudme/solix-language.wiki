@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/libraries/solixlib/streams.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/streams.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Streams & Object-Oriented Path (`solix.io`)
 
@@ -61,7 +61,7 @@ File-backed stream implementation implementing `IStream`.
 - `public FileStream(String path, int32 mode)`: Opens the file at `path` using the specified `FileMode`.
 
 ### Methods
-- Implements all methods of `IStream` (`read`, `read_byte`, `write`, `write_byte`, `seek`, `flush`, `close`, `length`, `position`).
+- Implements all methods of `IStream` (`read`, `read_byte`, `write`, `write_byte`, `seek`, `flush`, `close`, `length`, `position`). Validates non-null destination and source buffers and non-negative offsets and counts within buffer bounds, throwing `ArgumentNullException` and `ArgumentOutOfRangeException` on invalid arguments.
 
 ---
 

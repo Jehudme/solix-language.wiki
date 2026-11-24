@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Virtual Machine Instruction Set Architecture (Register VM)
 
@@ -7,7 +7,7 @@
 * **Specification ID:** SPEC-0006
 * **Scope:** 64-Bit Register Virtual Machine Architecture (`crates/solix-runtime/src/`, `crates/solix-common/src/bytecode/`)
 * **Status:** Final Normative Standard
-* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v1.9.0/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v1.9.0/crates/solix-runtime/src/vm/engine.rs)
+* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-runtime/src/vm/engine.rs)
 
 ---
 
@@ -35,6 +35,10 @@ The runtime enforces `#![forbid(unsafe_code)]` across all virtual machine execut
 ## 2. Instruction Formats (Fixed 64-Bit Words)
 
 Every instruction in the bytecode stream occupies exactly 8 bytes (`u64`), encoded in little-endian byte order:
+
+### Arithmetic & Logic Operations
+
+Arithmetic operations execute on Format A registers. Bitwise shift operations (`Shl`, `Shr`, `Lshr`) require non-negative shift counts; negative shift operands trap immediately with `RuntimeErrorCode::InvalidOperand` (exit code 26). Module static field initializers in `@init` evaluate in topological dependency order.
 
 ### Format A (Three Registers — Arithmetic & Logic)
 Used for binary operations, comparisons, and register moves:
@@ -118,8 +122,13 @@ Used for static, direct, and virtual function dispatch:
 | `0x24` | `Bnot` | A | `dst, src1` | Bitwise NOT (preserves `I32` when input is `I32`). |
 | `0x25` | `Shl` | A | `dst, src1, src2` | Bitwise left shift (preserves `I32` when inputs are `I32`). |
 | `0x26` | `Shr` | A | `dst, src1, src2` | Arithmetic right shift (preserves `I32` when inputs are `I32`). |
+| `0x27` | `DivU32` | A | `dst, src1, src2` | Unsigned 32-bit division (traps on divide by zero). |
+| `0x28` | `DivU64` | A | `dst, src1, src2` | Unsigned 64-bit division (traps on divide by zero). |
+| `0x29` | `ModU32` | A | `dst, src1, src2` | Unsigned 32-bit modulo remainder (traps on divide by zero). |
+| `0x2A` | `ModU64` | A | `dst, src1, src2` | Unsigned 64-bit modulo remainder (traps on divide by zero). |
+| `0x2B` | `Lshr` | A | `dst, src1, src2` | Logical right shift (zero-fill right shift). |
 
-### 3.4. Relational & Equality Comparisons (`0x30` .. `0x47`)
+### 3.4. Relational & Equality Comparisons (`0x30` .. `0x4F`, `0xEE`)
 | Opcode Hex | Name | Format | Operands | Description |
 |---|---|---|---|---|
 | `0x30` | `EqI32` | A | `dst, src1, src2` | `dst = (src1 == src2)`. |
@@ -135,6 +144,14 @@ Used for static, direct, and virtual function dispatch:
 | `0x3F` | `LteI32`| A | `dst, src1, src2` | `dst = (src1 <= src2)`. |
 | `0x42` | `GtI32` | A | `dst, src1, src2` | `dst = (src1 > src2)`. |
 | `0x45` | `GteI32`| A | `dst, src1, src2` | `dst = (src1 >= src2)`. |
+| `0x49` | `LtU32` | A | `dst, src1, src2` | `dst = (src1 < src2)` unsigned 32-bit. |
+| `0x4A` | `LteU32`| A | `dst, src1, src2` | `dst = (src1 <= src2)` unsigned 32-bit. |
+| `0x4B` | `GtU32` | A | `dst, src1, src2` | `dst = (src1 > src2)` unsigned 32-bit. |
+| `0x4C` | `GteU32`| A | `dst, src1, src2` | `dst = (src1 >= src2)` unsigned 32-bit. |
+| `0x4D` | `LtU64` | A | `dst, src1, src2` | `dst = (src1 < src2)` unsigned 64-bit. |
+| `0x4E` | `LteU64`| A | `dst, src1, src2` | `dst = (src1 <= src2)` unsigned 64-bit. |
+| `0x4F` | `GtU64` | A | `dst, src1, src2` | `dst = (src1 > src2)` unsigned 64-bit. |
+| `0xEE` | `GteU64`| A | `dst, src1, src2` | `dst = (src1 >= src2)` unsigned 64-bit. |
 
 ### 3.5. Memory & Object Allocation (`0x60` .. `0x6F`)
 | Opcode Hex | Name | Format | Operands | Description |
@@ -161,7 +178,7 @@ Used for static, direct, and virtual function dispatch:
 
 ### 3.7. Array Operations & Element Tagging
 - `AllocArray`: Allocates typed `ArrayRef` on the heap with element count capacity, exact storage byte stride (`1` byte for `int8`/`uint8`/`bool`/`char`, `2` bytes for `int16`/`uint16`, `4` bytes for `int32`/`uint32`/`float32`, and `8` bytes for 64-bit scalars and object references), and element type tag.
-- `GetArray`: Retrieves array element by index using single-qword header validation and typed inline fast paths for `bool` (`(elem_size == 1, type_tag == 11)`), `int32` (`(elem_size == 4, type_tag == 3)`), `float64` (`(elem_size == 8, type_tag == 10)`), and 8-byte reference/`string` arrays (`elem_size == 8` with reference/string tags), delegating `float32`, `Tuple`, and cold fallback variants out of line.
+- `GetArray`: Retrieves array element by index using single-qword header validation and typed inline fast paths for `bool` (`(elem_size == 1, type_tag == 11)`), `int32` (`(elem_size == 4, type_tag == 3)`), `float64` (`(elem_size == 8, type_tag == 10)`), and 8-byte reference/`string` arrays (`elem_size == 8` with reference/string tags), delegating `float32`, `Tuple`, and cold fallback variants out of line. All tuple and array indexing operations utilize checked arithmetic (`checked_mul`, `checked_add`), ensuring out-of-bounds or overflowing indices cleanly trigger `IndexOutOfBounds` (`R0004`) or `NullReferenceAccess` (`R0005`) traps rather than unhandled host panics.
 - `SetArray`: Writes array element at specified index with specialized inline stores for `bool`, `int32`, `float32` (32-bit float conversion), `float64`, and reference arrays (including `FLAG_MOVE` `0x80` ownership transfer without extra `IncRef`/`DecRef`), delegating remaining variants to `execute_set_array_slow`.
 
 ### 3.8. Superinstructions (`0xD0` .. `0xEF`)
@@ -225,7 +242,7 @@ Bytes 4..8 (32 bits): [ BlockTag (4 bits) | ref_count (28 bits)   ]
 
 ## 6. Zero-Cost Table-Driven Exception Handling
 
-Exceptions use static metadata tables (`ExceptionHandlerEntry`) rather than inline setup instructions. When `Throw(reg)` executes, ownership of owned/temp reference exceptions transfers cleanly into the unwinder (while borrowed parameter throws retain an in-flight reference) without double-running `finally` blocks when `catch` handles or rethrows. The runtime selects the innermost (narrowest `try_start_pc..try_end_pc` span) matching handler first (preferring explicit typed `catch` handlers over `<any>` `finally` unwinders within the same span), cleans intermediate reference registers, and jumps directly to `handler_pc`. Both `.slxb` deserialization (`ByteReader::checked_capacity`) and the AOT bytecode verifier (`verify_program`) enforce strict container, register, jump, constant pool, call target, exception-table, and vtable/interface table limits prior to execution.
+Exceptions use static metadata tables (`ExceptionHandlerEntry`) rather than inline setup instructions. When `Throw(reg)` executes, ownership of owned/temp reference exceptions transfers cleanly into the unwinder (while borrowed parameter throws retain an in-flight reference) without double-running `finally` blocks when `catch` handles or rethrows. The runtime selects the innermost (narrowest `try_start_pc..try_end_pc` span) matching handler first (preferring explicit typed `catch` handlers over `<any>` `finally` unwinders within the same span), cleans intermediate reference registers, and jumps directly to `handler_pc`. If an exception escapes the call stack entirely, `format_exception_message` resolves the object class symbol and string payload rather than emitting raw heap address tokens. Both `.slxb` deserialization (`ByteReader::checked_capacity`) and the AOT bytecode verifier (`verify_program`) enforce strict container, register, jump, constant pool, call target, exception-table, and vtable/interface table limits prior to execution.
 
 ---
 

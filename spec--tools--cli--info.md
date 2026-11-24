@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix info` — Binary & Package Container Inspection
 
@@ -67,12 +67,12 @@ License:          Apache-2.0
   • test: TestRunner::test
 
 --- Native Shared Libraries (1) ---
-  • lib/libsolixlib_native.so [SHA-256: af5f19f16fac4342322dc64262fc55e49b4119122e690957773c78aa25405a44]
+  • bin/x86_64-unknown-linux-gnu/libsolixlib_native.so [SHA-256: af5f19f16fac4342322dc64262fc55e49b4119122e690957773c78aa25405a44]
 
 --- Contained Files (3) ---
-  • manifest.toml (size: 335B, compressed: 238B)
+  • manifest.yaml (size: 335B, compressed: 238B)
   • bin/solix.slxb (size: 1568252B, compressed: 346873B)
-  • lib/libsolixlib_native.so (size: 936336B, compressed: 350746B)
+  • bin/x86_64-unknown-linux-gnu/libsolixlib_native.so (size: 936336B, compressed: 350746B)
 
 --- Compiled Binaries (1) ---
   • bin/solix.slxb (profile: release, functions: 1872, classes: 134, static: 25B, SHA-256: 7251b9e23dfbb39087b5e6e8f4f37e9715b697e2f1d8cc395ac67cff6acd2b92)
@@ -97,6 +97,9 @@ When `<target>` points to a Solix project root containing `manifest.yaml` (or `m
 - Displays resolved target platforms (`universal`, `all`, `host`, or explicit architectures), entry points, optimization levels, inline thresholds, declared dependencies, and native bindings for each profile.
 - Scans `build/<profile>/` directories and enumerates any built artifacts (`.slxp`, `.slxarc`, `.slxb`), showing file sizes and platform capabilities.
 - `--json`: Emits complete structured JSON containing project manifest configuration and built artifact metadata.
+
+> [!IMPORTANT]
+> `solix info` cannot be run directly on `build/` or staging directories (`build/<profile>/stage`). It must be executed on the project root directory or on a compiled package container (`.slxp`, `.slxarc`, `.slxb`). Passing a directory named `build` or `stage` produces an immediate rejection error, while projects situated within ancestor paths containing `build` or `stage` are cleanly accepted.
 
 ```bash
 solix info ./libraries/raylib/

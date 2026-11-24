@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/libraries/solixlib/primitives.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/primitives.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Primitives & Types (`solix.core`)
 
@@ -60,6 +60,7 @@ Class `solix.core.Primitives` provides native bit manipulation, floating-point q
 - `static count_trailing_zeros(int32 val) -> int32`: Fast native trailing zero count (`ctz`).
 - `static bit_count(int32 val) -> int32`: Population count (`popcount`).
 - `static reverse_bytes(int32 val) -> int32`: Byte reversal (`bswap32`).
+- `static next_power_of_two32(int32 value) -> int32`: Smallest power of two greater than or equal to `value`, clamping at `1073741824` for values `>= 1073741824` to prevent signed overflow.
 - `MIN_INT`: `-2147483648`
 - `MAX_INT`: `2147483647`
 

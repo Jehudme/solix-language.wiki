@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/libraries/solixlib/map.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/map.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Maps & Associative Dictionaries (`solix.collections`)
 
@@ -33,9 +33,12 @@ Hash table implementation using bucket chaining. Implements `IMap<K, V>` and `IS
 
 ### Constructors
 - `HashMap()`: Initializes empty hash map with default capacity of 16 and default load factor threshold.
-- `HashMap(int32 initial_capacity)`: Initializes empty hash map with specified bucket count.
+- `HashMap(int32 initial_capacity)`: Initializes empty hash map with specified bucket count. Throws `IllegalArgumentException` if `initial_capacity < 0` or exceeds `1073741824`.
 - `HashMap(int32(*)(K) hasher)`: Initializes hash map with custom key hasher function pointer.
 - `HashMap(int32 initial_capacity, int32(*)(K) hasher)`: Initializes hash map with initial capacity and custom hasher.
+
+### Capacity & Overflow Safeguards
+Capacity expansion doubles internal bucket allocation while below `1073741824`. Attempting to expand beyond `1073741824` throws `OutOfMemoryException`.
 
 ### Methods
 - `size() -> int32`: Returns number of key-value pairs stored.

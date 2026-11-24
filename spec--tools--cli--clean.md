@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix clean` — Project Build Artifact & Cache Cleanup
 
@@ -65,3 +65,7 @@ If no `build/` directory or `build/.cache/` directory exists, `solix clean` comp
 ```text
 No build directory found at '/path/to/project/build'. Nothing to clean.
 ```
+
+### 4. Symlink Traversal Safety
+
+When calculating the file count and byte footprint of the cleanup target, `solix clean` inspects filesystem metadata without following directory symlinks. This prevents infinite recursive descent or stack exhaustion when projects contain cyclic directory links.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/guide/01_getting_started.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/guide/01_getting_started.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Getting Started with Solix
 
@@ -125,7 +125,7 @@ hello_solix/
 ├── tests/
 │   └── test_main.slx         # Automated test suite
 ├── resources/                # Static application assets
-├── lib/                      # Directory for precompiled native shared objects
+├── bin/                      # Directory for precompiled native shared objects across target architectures
 └── natives/
     └── hello_solix_bridge/   # Dual-mode Rust (`solix-ffi`) or C/C++ (`solix::ffi`) bridge
         ├── Cargo.toml        # (or CMakeLists.txt when using `--native c` / `--native cpp`)

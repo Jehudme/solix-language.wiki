@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/libraries/solixlib/math.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/math.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Math & Random (`solix.math`)
 
@@ -22,7 +22,7 @@ A static utility class providing mathematical constants and functions.
 - `abs<T>(T v) -> T`: Generic template returning absolute value for any numeric type `T`.
 - `min<T>(T a, T b) -> T`: Generic template returning the lesser of two values.
 - `max<T>(T a, T b) -> T`: Generic template returning the greater of two values.
-- `clamp<T>(T val, T min_val, T max_val) -> T`: Generic template constraining `val` within `[min_val, max_val]`.
+- `clamp<T>(T val, T min_val, T max_val) -> T`: Generic template constraining `val` within `[min_val, max_val]`. Throws `ArgumentOutOfRangeException` if `min_val > max_val`.
 - `sign<T>(T v) -> int32`: Returns `-1`, `0`, or `1` depending on value sign.
 - `copy_sign<T>(T magnitude, T sign_val) -> T`: Composes magnitude of first with sign of second for type `T`.
 
@@ -50,6 +50,9 @@ A static utility class providing mathematical constants and functions.
 - `round(float64 v) -> float64`: Rounds to nearest integer.
 - `trunc(float64 v) -> float64`: Truncates towards zero.
 
+### Combinatorics & Discrete
+- `factorial(int32 target_number) -> int64`: Computes $n!$ for $n \in [0, 20]$. Throws `ArgumentOutOfRangeException` if `target_number < 0` or if `target_number > 20` (64-bit integer overflow protection).
+
 ---
 
 ## 2. Class: `solix.math.Random`
@@ -63,7 +66,7 @@ Deterministic pseudo-random number generator backed by 64-bit Mersenne Twister e
 ### Methods
 - `next_int() -> int32`: Generates non-negative 32-bit random integer.
 - `next_int(int32 max) -> int32`: Generates integer in `[0, max)`. Throws `IllegalArgumentException` if `max <= 0`.
-- `next_int(int32 min, int32 max) -> int32`: Generates integer in `[min, max)`. Throws `IllegalArgumentException` if `min >= max`.
+- `next_int(int32 min, int32 max) -> int32`: Generates integer in `[min, max)`. Throws `IllegalArgumentException` if `min >= max`. Safely computes span with 64-bit arithmetic to prevent 32-bit signed overflow when spans exceed `2147483647`.
 - `next_int64() -> int64`: Generates full 64-bit random integer.
 - `next_double() -> float64`: Generates uniform floating-point value in `[0.0, 1.0)`.
 - `next_bool() -> bool`: Generates pseudo-random boolean.

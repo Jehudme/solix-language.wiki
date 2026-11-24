@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/statements/declarations/method_declaration.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/statements/declarations/method_declaration.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # MethodDeclaration
 
@@ -18,6 +18,8 @@ A `MethodDeclaration` defines a callable member function or package-level free f
 
 ### 2.2 Class Member Methods
 - Functions declared inside a class may be instance methods or marked with `static` to denote static member functions.
+- Methods marked `virtual` can be overridden by subclasses using the `override` keyword.
+- Methods marked `final` cannot be overridden in derived classes; attempting to override a `final` method triggers compiler diagnostic `E0267` (`FinalMethodOverridden`).
 - When an entry point function is defined inside a class, it must be declared `public static`.
 
 ### 2.3 Entry Point Resolution & Ambiguity Detection

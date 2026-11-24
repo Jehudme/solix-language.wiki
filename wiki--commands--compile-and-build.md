@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `compile` & `build`
 
@@ -71,11 +71,16 @@ solix build [path] [options]
 * `--release`: Shorthand for `--profile release` (optimizations enabled).
 * `--test`: Shorthand for `--profile test` (includes `tests/` sources and fixtures).
 * `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
-* `--install`: Automatically installs the built `.slxp` into `~/.solix/packages`.
-* `--force`: Overwrites existing installed package when paired with `--install`.
+* `-i, --install`: Automatically installs the built `.slxp` into `~/.solix/packages`.
+* `-f, --force`: Overwrites existing installed package when paired with `--install`.
 * `--check-env` / `--verify-only`: Runs only Phase 0 pre-flight environment & toolchain verification without compiling.
 * `--target <triple>`: Compiles native subprojects for a single target triple or `"host"`.
 * `--platform <name>`: Builds all target architectures for the specified platform (`linux`, `windows`, `macos`, or `all`).
+
+### Project Binary Directory Layout & Native Naming
+* All pre-compiled and built native shared libraries reside under `bin/<target_triple>/`. The legacy `lib/` directory is deprecated and eliminated.
+* Solix runtime autoloading automatically discovers modules whose library filenames match `__native_<name>.<extension>` (or `lib__native_<name>.<extension>`).
+* Profiles can specify external pre-compiled shared libraries with `libraries: [lib01, lib02]`, which are verified across all active profile targets under `bin/<target_triple>/` before compilation.
 
 ### Practical Examples
 ```bash
@@ -91,8 +96,8 @@ solix build --test
 # Build all targets for Linux
 solix build --platform linux
 
-# Build a project located in another directory with static linking
-solix build ../my_game --release --static
+# Build and auto-install into local package store, overwriting any previous version
+solix build --release --install --force
 ```
 
 ---

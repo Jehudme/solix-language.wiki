@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/spec/statements/declarations/class_declaration.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/statements/declarations/class_declaration.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # ClassDeclaration
 
@@ -40,9 +40,20 @@ a.speak();
 ALLOC_DYNAMIC 16            // Allocates header + fields
 SET_VTABLE <Dog_vtable_id>  // Sets vtable pointer
 CALL Dog.init()             // Runs constructor (ref_count = 1)
-Mov r1, r7                 // Stored into 'a'
+Mov r1, r7                 // Stored into 'dog_instance'
 
 // 2. Virtual Method Dispatch
-// (Register r1 holds local variable)                 // Load 'a'
+// (Register r1 holds local variable)                 // Load 'dog_instance'
 CALL_VIRTUAL <speak_slot_id>// Dynamic dispatch queries Dog VTable!
 ```
+
+---
+
+## 4. Class Modifiers & Inheritance Constraints
+
+Classes support the following declaration modifiers:
+- `public`: Class is visible across all packages and compilation units.
+- `internal`: Class is accessible only within the current compilation package.
+- `abstract`: Class cannot be directly instantiated and may contain abstract method declarations.
+- `final`: Class is closed and cannot be extended. Subclassing a `final` class emits diagnostic `E0235` (`CannotInheritFromFinalClass`).
+- `extern`: Dynamic library external class boundary.

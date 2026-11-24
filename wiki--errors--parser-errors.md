@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v1.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v1.9.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Parser Error Codes (`E0101` – `E0200`)
 
-This section documents the syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v1.9.0/crates/solix-compilation/src/phases/parser).
+This section documents the syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/parser).
 
 ---
 
@@ -92,6 +92,37 @@ This section documents the syntax diagnostics emitted by [`crates/solix-compilat
   ```solix
   import solix.io.Console;
   public class Application { }
+  ```
+
+---
+
+### `E0148`: Expression Nesting Depth Exceeded
+* **Cause:** An expression exceeds the maximum parser recursion depth ceiling (32 levels of nested sub-expressions or parenthesized clauses).
+* **Bad Code:**
+  ```solix
+  int32 result = (((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))));
+  ```
+* **Fixed Code:**
+  ```solix
+  int32 intermediate_value = 1;
+  int32 result = intermediate_value;
+  ```
+
+---
+
+### `E0149`: Required Parameter After Default Parameter
+* **Cause:** A required formal parameter follows an optional parameter with a default initializer in a function or method signature.
+* **Bad Code:**
+  ```solix
+  public static int32 compute(int32 base_multiplier = 2, int32 value_operand) {
+      return base_multiplier * value_operand;
+  }
+  ```
+* **Fixed Code:**
+  ```solix
+  public static int32 compute(int32 value_operand, int32 base_multiplier = 2) {
+      return value_operand * base_multiplier;
+  }
   ```
 
 ---
