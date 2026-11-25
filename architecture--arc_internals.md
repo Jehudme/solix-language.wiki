@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/architecture/arc_internals.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/architecture/arc_internals.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Automatic Reference Counting (ARC) Internals
 
@@ -28,7 +28,7 @@ Whenever an object reference is duplicated:
 - Storing a reference into an instance field of another heap object.
 - Appending a reference to a dynamic collection or array.
 
-The VM increments the 28-bit counter via [`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-runtime/src/memory/layout.rs#L122):
+The VM increments the 28-bit counter via [`crates/solix-runtime/src/memory/layout.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-runtime/src/memory/layout.rs#L122):
 ```rust
 pub fn inc_ref(&mut self) -> Result<u32, RuntimeError> {
     if self.ref_count == MAX_REF_COUNT {

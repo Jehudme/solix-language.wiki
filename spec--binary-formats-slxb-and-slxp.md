@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/binary-formats-slxb-and-slxp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/binary-formats-slxb-and-slxp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Binary Formats (`.slxb` & `.slxp`)
 
@@ -8,7 +8,7 @@
 * **Scope:** Bytecode Container & Package Container Layouts (`crates/solix-common/src/bytecode/`, `crates/solix-common/src/project.rs`)
 * **Status:** Final Normative Standard
 * **Governing Guideline:** `docs/guidelines/authoring-specs.md` (GL-0005)
-* **Rust Implementation:** [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-common/src/project.rs)
+* **Rust Implementation:** [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-common/src/project.rs)
 
 ---
 

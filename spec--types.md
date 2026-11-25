@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/types.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/types.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Type System & Static Semantics
 
@@ -399,6 +399,10 @@ Type deduction fails if the argument types are ambiguous or do not uniquely dete
 ### Array Type as a Built-In Template
 
 `T[]` is the canonical built-in generic type representing an array parameterized over element type `T`. It follows the same subtype rules: `Dog[] <: Animal[]` if `Dog <: Animal`.
+
+### Interface Generic Parameter Substitution
+
+When a generic class implements a parameterized interface (such as `class Box<T> implements IEquatable<Box<T>>`), the type binder performs full generic parameter substitution across implemented interface hierarchies. Inherited interface method signatures substitute enclosing class type parameters systematically during symbol discovery and virtual method table synthesis.
 
 ---
 

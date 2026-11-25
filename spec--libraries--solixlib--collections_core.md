@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/libraries/solixlib/collections_core.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/libraries/solixlib/collections_core.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library: Collections Core (`solix.collections`)
 
@@ -121,6 +121,9 @@ Static utility class offering collection operations.
 
 ### Methods
 - `Collections.to_string<T>(IIterable<T> collection) -> String`: Formats any iterable collection into canonical comma-separated notation, e.g. `"[item1, item2, item3]"`. Integrates seamlessly with `IStringable` and `Console::print(IStringable)`.
+
+### Key & Element Equality Protocol
+Hash-based collection structures (`HashMap<K, V>` and `HashSet<T>`) support keys and elements implementing `IEquatable<T>` and `IHashable`. Custom object keys dynamically dispatch to their specialized `equals` method, enabling value-based map indexing and set membership without pointer identity restriction.
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/wiki/commands/fmt.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/commands/fmt.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `fmt`
 
@@ -17,6 +17,7 @@ solix fmt [files...] [options]
 ## 2. Key Options & Flags
 
 * `[files...]`: List of `.slx` source files or project directories to format. If omitted, recursively formats all `.slx` files in the current directory and its subdirectories.
+* `Directory Exclusions`: Directory-level scanning automatically ignores common build caches and VCS metadata folders (`.git`, `build`, `target`, `.cache`).
 * `--check`: Runs formatter in verification mode. Exits with status code `1` if any file requires formatting without writing changes to disk (ideal for CI pipelines).
 * `-h, --help`: Prints command help information.
 

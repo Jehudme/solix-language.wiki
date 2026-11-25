@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/architecture/pipeline.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/architecture/pipeline.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Compilation Pipeline Architecture
 
@@ -26,7 +26,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 ## 2. Stage Breakdown
 
 ### 2.1. Lexical Analysis (`Lexer`)
-- **Source Module**: [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/lexing/lexer.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/lexing/lexer.rs)
 - **Input**: UTF-8 source string buffer (`CompilationContext::sources`).
 - **Output**: Linear stream of strongly typed tokens (`Vec<Token>`).
 - **Responsibilities**:
@@ -38,7 +38,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.2. Syntactic Analysis (`Parser`)
 - **Input**: Token stream (`Vec<Token>`).
-- **Source Module**: [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/parser/parser.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/parser/parser.rs)
 - **Output**: Typed Abstract Syntax Tree (`Program` structure containing top-level declarations).
 - **Responsibilities**:
   - Employs recursive descent parsing with operator-precedence climbing for nested binary expressions.
@@ -49,7 +49,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.3. Semantic Analysis & Type Binding (`Binder`)
 - **Input**: Raw parsed AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/binder/binder.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/binder/binder.rs)
 - **Output**: Fully bound and validated AST with symbol tables, resolved types, and ARC hooks.
 - **Responsibilities**:
   - Executes sequential semantic passes:
@@ -60,7 +60,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.4. Optimization Phase (`Optimizer`)
 - **Input**: Semantically validated AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/optimizer/mod.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/optimizer/mod.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/optimizer/mod.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/optimizer/mod.rs)
 - **Output**: Optimized AST, pruned call graphs, escape-analyzed bytecode, and fused instruction streams.
 - **Responsibilities**:
   - **AST Inlining & Simplification**: Performs AST-level small function inlining (`ast_inliner.rs`) while preserving `binding_artifacts.node_types` across synthetic alpha-renamed identifier and declaration spans, dead code elimination after unconditionally terminating statements (`return`, `throw`), and compile-time constant folding. Disambiguates method inlining candidates by fully qualified class names and symbol identifiers, ensuring classes sharing identical simple names in distinct namespaces never inline conflicting bodies.
@@ -69,7 +69,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.5. Bytecode Emission (`Emitter`)
 - **Input**: Bound and optimized AST.
-- **Source Module**: [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-compilation/src/phases/emitter/emitter.rs)
+- **Source Module**: [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/emitter/emitter.rs)
 - **Output**: `CompiledProgram` containing function bytecode streams, constant pool, and VTable definitions.
 - **Responsibilities**:
   - Allocates virtual registers via liveness-aware scratch reuse and register allocation (`register_allocator.rs`), strictly guarding parameter indices (`0..param_count`) against recycled temporary reuse to guarantee zero argument overlap under register pressure.
@@ -92,7 +92,7 @@ If any phase encounters one or more diagnostic errors, subsequent phases halt im
 
 ### 2.7. Runtime Engine Execution (`solix-vm`)
 - **Input**: Serialized bytecode buffer.
-- **Source Module**: [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-runtime/src/vm/engine.rs)
+- **Source Module**: [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-runtime/src/vm/engine.rs)
 - **Output**: Execution output, exit status, and memory telemetry.
 - **Responsibilities**:
   - Dispatches register instructions via direct loop matching.
@@ -118,5 +118,5 @@ The Solix compilation pipeline enforces zero tolerance for cascading compiler fa
 ## 4. Verification & Testing
 
 The compilation pipeline is verified via exhaustive automated test suites:
-- End-to-end integration tests: [`crates/solix-tests/tests/`](https://github.com/Jehudme/solix-language/blob/v2.0.0/crates/solix-tests/tests)
+- End-to-end integration tests: [`crates/solix-tests/tests/`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-tests/tests)
 - Conformance test suites covering all compilation phases and runtime execution modes.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.0/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix build` — Project Manifest & Container Build
 
@@ -64,6 +64,7 @@ flowchart TD
 * **Cross-Platform Tool Invocation:** Native build toolchains (`cargo`, `cmake`, `zig`) are located respecting host executable formats and `PATHEXT` on Windows, ensuring `.cmd` and `.bat` wrappers are cleanly dispatched without error 193.
 * **Hermetic Zigbuild Toolchain Isolation:** When cross-compiling native modules via Zig (`cargo-zigbuild`), Solix generates isolated compiler wrappers (`zig-cc`, `zig-cxx`, `zig-ar`) and injects a dedicated CMake toolchain file configured with `CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY` and `CMAKE_FIND_ROOT_PATH "/__solix_no_sysroot__"`. This prevents cross-compilation targets from leaking host `/usr/include` headers (such as host glibc and X11 definitions).
 * **Containerized Target Directory Isolation:** When compiling native dependencies in containers (`strategy: docker`), Solix automatically segregates cargo and cmake build caches (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) from host build caches, avoiding dynamic linker mismatches between host and container glibc environments.
+* **Cross-rs Container Configuration (`Cross.toml`):** When cross-compiling Cargo native crates via containerized `cross-rs` execution, Solix detects crate-level `Cross.toml` configuration files and sets `CROSS_CONFIG` to target the build environment hermetically.
 
 ### Dual-Mode Native Compilation & Platform Inheritance
 * **Unified Platform Inheritance:** Native subprojects (`natives.<name>`) strictly inherit target platforms configured in `profiles.<profile>.platforms`. Separate platform overrides under `natives` are removed to guarantee unified multi-target builds.
