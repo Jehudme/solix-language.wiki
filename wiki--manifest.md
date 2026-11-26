@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `manifest.yaml` Reference Wiki
 
@@ -132,7 +132,7 @@ Every profile under `profiles.<profile_name>` is **strictly self-contained**:
 | `link` | `"dynamic"` \| `"static"` | `"dynamic"` | `"dynamic"` | `"dynamic"` | Dependency link mode override |
 | `emit_disassembly` | Boolean | `false` | `false` | `false` | Emits `.slxasm` disassembly artifacts |
 | `warnings_as_errors` | Boolean | `false` | `false` | `false` | Promotes compiler warnings to hard errors |
-| `verify_checksum` | Boolean | `true` | `true` | `true` | Enforces SHA-256 verification on dependencies |
+| `verify_checksum` | Boolean | `false` (static) / `true` (dynamic) | `false` | `false` | Enforces SHA-256 verification on dependencies (bypassed on static, debug, and test profiles for speed; enforced on dynamic release) |
 | `memory_limit_mb` | Integer | `None` | `None` | `None` | Optional runtime heap cap in MiB |
 | `sources` | List of Strings | `["src"]` | `["src"]` | `["tests"]` | Directories scanned recursively for `.slx` files |
 | `platforms` | List of Strings | `["host"]` | `["host"]` | `["host"]` | Target OS tokens, `<os>-<arch>` pairs, or Rust triples |
@@ -201,6 +201,27 @@ dependencies:
 ### 7. Generated Package Integrity Fields
 
 During `solix build`, packaged `.slxp` packages receive automatically stamped `supported_platforms` and `native_library_checksums` mappings (FIPS 180-4 SHA-256 digests keyed by `bin/<target_triple>/<library_filename>`). Companion native shared libraries must follow the `native_*` naming convention for runtime dynamic loading.
+
+---
+
+### 8. Diagnostic & Validation Errors
+
+When a manifest contains errors or missing required fields, `solix build` and `solix compile` emit compiler-grade diagnostic output with exact line numbers, column numbers, hierarchical field path context, and visual pointer snippets:
+
+```text
+Error: Failed to parse manifest.yaml: missing required field `version` for dependency 'raylib' in profile 'debug'
+  --> manifest.yaml:10:9
+   |
+ 8 |     dependencies:
+ 9 |       raylib:
+10 |         profile: debug
+   |         ^ missing field `version`
+```
+
+Common validation checks:
+* **Missing `profiles.release`**: Manifests must declare a release profile (`E0403`).
+* **Deprecated `inherits`**: Cross-profile inheritance via `inherits:` has been removed in favor of explicit YAML anchors (`E0402`).
+* **Unknown Root Fields**: Unrecognized fields at the root of `manifest.yaml` must be prefixed with `x-` or placed in `vars:` (`E0404`).
 
 ---
 

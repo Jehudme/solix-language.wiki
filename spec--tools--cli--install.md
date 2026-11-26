@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/tools/cli/install.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/install.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix install` — Package Installation
 
@@ -103,6 +103,8 @@ When invoked with `--vscode`, Solix locates the bundled `.vsix` extension archiv
 ```bash
 solix install --vscode
 ```
+
+Pass `--force` (`solix install --vscode --force`) to force overwrite an existing extension installation or allow downgrading.
 
 On Windows, editor CLI commands such as `code` or `cursor` are frequently installed as batch scripts (`code.cmd`) alongside extensionless POSIX shell wrappers. Solix automatically inspects `PATHEXT` to prioritize Windows executable extensions (`.exe`, `.cmd`, `.bat`) over extensionless files, and executes batch scripts via `cmd.exe /c` to prevent Win32 error 193 execution defects.
 

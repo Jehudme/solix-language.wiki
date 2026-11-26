@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Binder & Semantic Error Codes (`E0201` – `E0298`)
 
-This section documents semantic binding diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v2.0.1/crates/solix-compilation/src/phases/binder).
+This section documents semantic binding diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v3.0.1/crates/solix-compilation/src/phases/binder).
 
 ---
 
@@ -517,3 +517,30 @@ This section documents semantic binding diagnostics emitted by [`crates/solix-co
       }
   }
   ```
+
+---
+
+### `E0212`: Non-Void Method Must Return A Value
+* **Cause:** A non-void method execution path does not terminate with an explicit `return` statement or `throw` expression. When syntax or parse errors occur within the method body, this diagnostic is suppressed to avoid false cascading errors.
+* **Bad Code:**
+  ```solix
+  class Calculator {
+      public static int32 compute(int32 operand) {
+          if (operand > 0) {
+              return operand * 2;
+          }
+      }
+  }
+  ```
+* **Fixed Code:**
+  ```solix
+  class Calculator {
+      public static int32 compute(int32 operand) {
+          if (operand > 0) {
+              return operand * 2;
+          }
+          return 0;
+      }
+  }
+  ```
+

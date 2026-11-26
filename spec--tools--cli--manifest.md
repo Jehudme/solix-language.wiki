@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/tools/cli/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Project Manifest (`manifest.yaml`) Specification
 
@@ -14,16 +14,9 @@ The `manifest.yaml` file is the declarative configuration descriptor for Solix p
 A complete `manifest.yaml` document structure:
 
 ```yaml
-vars:
-  project_version: &app_version "0.1.0"
-  default_platforms: &all_desktop
-    - linux
-    - macos
-    - windows
-
 configuration:
   name: my_project
-  version: *app_version
+  version: "0.1.0"
   description: High-performance Solix application with native bindings
   license: Apache-2.0
   authors:
@@ -37,9 +30,10 @@ profiles:
     inline_threshold: 16
     debug_symbols: false
     static: true
+    platforms:
+      - all
     sources:
       - src
-    platforms: *all_desktop
     pre_compile:
       - cmake --version
     post_compile: []
@@ -48,10 +42,10 @@ profiles:
         profile: release
     dependencies:
       solix:
-        version: "2.0.0"
+        version: "2.1.1"
         profile: release
       raylib:
-        version: "5.5.0"
+        version: "5.6.1"
         profile: release
 
   debug:
@@ -136,7 +130,7 @@ Profiles govern compiler optimization, AST function inlining, debug symbol emiss
 | `link` | String | `"dynamic"` | Linking mode for dependencies: `"dynamic"` or `"static"`. |
 | `emit_disassembly` | Boolean | `false` | Emits human-readable register VM disassembly files during compilation. |
 | `warnings_as_errors` | Boolean | `false` | Treats compiler warnings as fatal errors. |
-| `verify_checksum` | Boolean | `true` | Validates dependency cryptographic SHA-256 hashes against pinned manifests. |
+| `verify_checksum` | Boolean | `false` (static) / `true` (dynamic release) / `false` (`debug`/`test`) | Validates dependency cryptographic SHA-256 hashes against pinned manifests (bypassed on static, debug, and test profiles for speed). |
 | `memory_limit_mb` | Integer | `None` | Maximum virtual heap allocation limit in megabytes. |
 | `sources` | List of Strings | `["src"]` (`["tests"]` for `test`) | Recursive directory paths to discover `.slx` source files. |
 | `platforms` | List of Strings | `["host"]` | OS names or architecture targets (see Platform Expansion below). |
@@ -178,8 +172,8 @@ Native subprojects strictly inherit the parent profile's `platforms` setting. Al
 | `path` | String | `natives/<key>` | Relative path from project root to the native Cargo or CMake directory. |
 | `profile` | String | Parent Solix profile | Native optimization profile (`debug` or `release`). |
 | `flags` | List of Strings | `[]` | Extra CMake (`-D...`) or Cargo (`--features ...`) flags. |
-| `strategy` | String | Auto-detected | Compilation strategy (`"host"`, `"zigbuild"`, `"docker"` / `"container"`). |
-| `docker` | Boolean | `false` | Shorthand to force containerized cross-compilation (`cross` for Rust, `dockcross` for CMake). |
+| `strategy` | String | `"docker"` | Mandated compilation strategy (`"docker"` / `"container"`). |
+| `docker` | Boolean | `true` | Containerized cross-compilation default (`cross` for Rust, `dockcross` for CMake). |
 | `docker_image` | String | Standard image | Custom Docker container image override. |
 
 > [!NOTE]
@@ -187,15 +181,15 @@ Native subprojects strictly inherit the parent profile's `platforms` setting. Al
 > Solix automatically registers native FFI modules whose library filenames begin with `__native_<name>.<extension>` (or `lib__native_<name>.<extension>`). Auxiliary shared libraries packaged in `bin/<target_triple>/` that do not follow this prefix are copied for dynamic linking but are not registered as Solix FFI modules.
 
 > [!NOTE]
-> **Containerized Cross-Compilation (`strategy: docker`):**
-> Containerized compilation executes native builds inside `cross-rs` or `dockcross` containers. While containerized compilation is not the most optimal or lightweight mechanism for cross-compilation compared to hermetic native Zigbuild, it is practical and sufficient for complex native libraries with extensive system library requirements (such as X11, Wayland, or audio drivers).
+> **Mandatory Containerized Cross-Compilation (`docker: true`):**
+> Containerized compilation executes all native subproject builds inside standardized containers (`ghcr.io/cross-rs/*` and `dockcross/*` for Linux/Windows, plus the auto-provisioned OSXCross image `solix/apple-darwin-cross:15.5-ubuntu` for `x86_64-apple-darwin` and `aarch64-apple-darwin`). Containerized execution is mandated for all native subprojects to eliminate host cross-compiler prerequisites (`cmake`, `zig`, `mingw-w64`, Xcode) and prevent microarchitecture instruction set leaks (such as unconstrained AVX2/AVX-512).
 > Containerized toolchain caches (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) are isolated from host compilation directories to prevent host-compiled build scripts from leaking into container environments.
 
 ---
 
 ### 5. `supported_platforms` & `native_library_checksums` Metadata (Generated)
 
-During `.slxp` packaging, `solix build` and `scripts/release/merge_bundled_packages.py` embed top-level `supported_platforms` and cryptographic FIPS 180-4 SHA-256 digests (`native_library_checksums`) inside the packaged `manifest.yaml` across host and cross-compiled target directories (`bin/<target_triple>/`):
+During `.slxp` packaging, `solix build` embeds top-level `supported_platforms` and cryptographic FIPS 180-4 SHA-256 digests (`native_library_checksums`) inside the packaged `manifest.yaml` across host and cross-compiled target directories (`bin/<target_triple>/`):
 
 ```yaml
 supported_platforms:
@@ -210,3 +204,29 @@ native_library_checksums:
 ```
 
 When installing or loading an `.slxp` (`solix install`, `ClientModuleSolver`, `RuntimeContext::new`, or `SlxpPackage::extract_and_load`), Solix verifies both that the host `<os>-<arch>` is included in `supported_platforms` (or `"universal"`) and that extracted native libraries match their SHA-256 digests (checksum verification can be bypassed with `--no-verify` / `--ignore-checksum`). Companion native shared libraries must follow the `native_*` naming convention for dynamic loading into the VM FFI table.
+
+---
+
+### 6. Diagnostics & Validation Error Reporting
+
+Solix provides compiler-grade diagnostic reporting for all `manifest.yaml` syntax and schema validation errors. Diagnostics include:
+1. **Precise Source Locations:** 1-indexed line and column numbers pointing directly to the offending key or value.
+2. **Hierarchical Breadcrumbs:** Schema evaluation breadcrumb paths (e.g., `profiles.<profile>.dependencies.<dependency>` or `profiles.<profile>.natives.<target>`) enriching standard Serde validation messages.
+3. **Formatted Source Snippets:** Visual terminal snippets showing line gutters and pointer carets highlighting the exact syntax error or missing field.
+
+```text
+Error: Failed to parse manifest.yaml: missing required field `version` for dependency 'raylib' in profile 'debug'
+  --> manifest.yaml:10:9
+   |
+ 8 |     dependencies:
+ 9 |       raylib:
+10 |         profile: debug
+   |         ^ missing field `version`
+```
+
+#### Validation Rules:
+* **Mandatory Profiles:** Every `manifest.yaml` must define at least a `profiles.release` profile (`E0403`).
+* **Profile Inheritance Deprecation:** The `inherits:` keyword has been removed; configuring profiles with `inherits` produces a formatted deprecation diagnostic pointing to the offending profile (`E0402`). Use YAML anchors and aliases instead.
+* **Root-Level Unknown Field Protection:** Top-level fields outside `configuration`, `profiles`, `supported_platforms`, `native_library_checksums`, and `dynamic_libraries` are rejected unless prefixed with `x-` or declared in `vars:` (`E0404`).
+* **Dependency Version Enforcement:** Every dependency under `profiles.<name>.dependencies.<dep>` must declare an explicit `version` string (`E0401`).
+

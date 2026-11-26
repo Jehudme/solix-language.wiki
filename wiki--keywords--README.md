@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/keywords/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/keywords/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Keyword Reference
 
@@ -63,7 +63,7 @@ Solix keywords are divided into four categories:
 
 ## Category Navigation
 
-- 📁 [Control Flow](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/keywords/control_flow) — `if`, `else`, `while`, `do`, `for`, `switch`, `case`, `default`, `break`, `continue`, `return`, `try`, `catch`, `finally`, `throw`
-- 📁 [Declarations](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/keywords/declarations) — `class`, `interface`, `enum`, `package`, `import`, `alias`
-- 📁 [Modifiers](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/keywords/modifiers) — `public`, `private`, `protected`, `internal`, `static`, `inline`, `native`, `const`, `virtual`, `override`, `weak`, `abstract`
-- 📁 [Expressions](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/wiki/keywords/expressions) — `new`, `super`, `this`, `instanceof`, `sizeof`, `operator`, `extends`, `implements`
+- 📁 [Control Flow](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/keywords/control_flow) — `if`, `else`, `while`, `do`, `for`, `switch`, `case`, `default`, `break`, `continue`, `return`, `try`, `catch`, `finally`, `throw`
+- 📁 [Declarations](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/keywords/declarations) — `class`, `interface`, `enum`, `package`, `import`, `alias`
+- 📁 [Modifiers](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/keywords/modifiers) — `public`, `private`, `protected`, `internal`, `static`, `inline`, `native`, `const`, `virtual`, `override`, `weak`, `abstract`
+- 📁 [Expressions](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/keywords/expressions) — `new`, `super`, `this`, `instanceof`, `sizeof`, `operator`, `extends`, `implements`

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Visual Studio Code Extension Guide
 
@@ -85,6 +85,12 @@ The simplest and recommended method to install the official extension into Visua
 
 ```bash
 solix install --vscode
+```
+
+To force reinstallation or overwrite an existing installation (e.g. when reinstalling or downgrading), pass the `--force` flag:
+
+```bash
+solix install --vscode --force
 ```
 
 This command inspects your environment, detects any installed editor command-line tools (`code`, `codium`, `cursor`), and automatically installs the bundled extension archive with zero external downloads required.

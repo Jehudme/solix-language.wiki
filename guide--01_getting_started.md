@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/guide/01_getting_started.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/guide/01_getting_started.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Getting Started with Solix
 
@@ -147,14 +147,9 @@ In Solix, executable programs define a `main` method (by default `Main::main`). 
 #### The Project Manifest (`manifest.yaml`)
 
 ```yaml
-vars:
-  project_version: &app_version "0.1.0"
-  default_sources: &src_dirs
-    - src
-
 configuration:
   name: hello_solix
-  version: *app_version
+  version: "0.1.0"
   description: A Solix project
   license: Apache-2.0
   authors: []
@@ -166,11 +161,16 @@ profiles:
     inline_threshold: 16
     debug_symbols: false
     static: true
-    sources: *src_dirs
     platforms:
-      - host
+      - all
+    sources:
+      - src
     natives:
       hello_solix_bridge:
+        profile: release
+    dependencies:
+      solix:
+        version: "2.1.1"
         profile: release
 
   debug:
@@ -179,12 +179,17 @@ profiles:
     inline_threshold: 8
     debug_symbols: true
     static: false
-    sources: *src_dirs
     platforms:
       - host
+    sources:
+      - src
     natives:
       hello_solix_bridge:
         profile: debug
+    dependencies:
+      solix:
+        version: "2.1.1"
+        profile: release
 
   test:
     entrypoint: TestRunner::test
@@ -192,12 +197,22 @@ profiles:
     inline_threshold: 8
     debug_symbols: true
     static: false
+    platforms:
+      - host
     sources:
       - src
       - tests
-    platforms:
-      - host
+    natives:
+      hello_solix_bridge:
+        profile: debug
+    dependencies:
+      solix:
+        version: "2.1.1"
+        profile: release
 ```
+
+> [!NOTE]
+> The default `solix` standard library dependency pinned in newly generated manifests tracks the active bundled `solix` library version in `bundled_manifest.json` (which releases independently from the `solix` toolchain crate SemVer). Pass `--no-std` to omit the default `solix` dependency, or `-d solix@<version>` to pin an explicit version.
 
 > [!TIP]
 > Pass `--native c` or `--native cpp` to `solix new` to generate a dual-mode CMake project instead of Rust, or add a native library to an existing project later using `solix new native <name> --project . --lang <rust|c|cpp>`. See the [`manifest.yaml` Wiki](wiki--manifest).

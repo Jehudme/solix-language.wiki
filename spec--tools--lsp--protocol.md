@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/tools/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Language Server Protocol (LSP) Specification
 
@@ -195,7 +195,7 @@ Semantic tokens (`textDocument/semanticTokens/full`) utilize LSP 3.17 relative d
 ### 7.4 Formal Parameter Preservation for Inlay Hints & Signatures
 Parameter names and types are preserved across all compiler passes (`SymbolEntry::parameter_names`).
 1. **Inlay Hints**: Inlay hints (`textDocument/inlayHint`) query live editor document snapshots (`get_live_snapshot`), resolve callee method declarations via direct AST `resolved_symbols` binding, and display true declared parameter names (`brick_rect:`, `active_color:`) rather than synthesized `arg{index}:` placeholders, accompanied by hover tooltips providing full type annotations (`Rectangle rec`, `Color color`).
-2. **Signature Help Resilience**: Active typing of unclosed invocations (e.g. `Raylib::DrawRectangleRounded(brick_rect, `) invokes a backward lexical scanner that extracts the callee symbol and active parameter index even when resilient AST generation produces empty call nodes.
+2. **Signature Help Resilience**: Active typing of unclosed invocations (e.g. `DrawRectangleRounded(brick_rect, `) invokes a backward lexical scanner that extracts the callee symbol and active parameter index even when resilient AST generation produces empty call nodes.
 3. **Completion Label Details**: In autocompletion lists (`textDocument/completion`), method and function entries utilize LSP 3.17 `CompletionItemLabelDetails` to render parameter signatures in `detail` (`(Rectangle rec, float32 roundness, int32 segments, Color color)`) and return types in `description` (`void`), while field/variable entries display their evaluated type.
 4. **Chained Call and Indexing Receiver Resolution**: In autocompletion lists (`textDocument/completion`), receiver expressions containing chained method invocations followed by array index brackets (e.g. `receiver.getItems()[0].`) correctly resolve the underlying element type and present accurate member completions without identifier truncation.
 5. **UTF-8 Character Boundary Validation**: All string slicing operations throughout AST symbol extraction, hover, completion, and signature help validate UTF-8 codepoint boundaries (`is_char_boundary`), preventing server panics when documents contain multi-byte Unicode characters.
@@ -218,5 +218,8 @@ The `solix-lsp` crate operates as an internal daemon embedded into the single `s
 The Language Server extracts doc comments (`///` and `/** ... */`) directly into LSP metadata:
 1. **Completion Item Documentation**: Declarations in `textDocument/completion` results attach their doc comment string directly in `CompletionItem.documentation` upfront, allowing code completions in VS Code to immediately display formatted markdown descriptions without requiring a secondary `completionItem/resolve` round-trip.
 2. **Signature Help Parameter Documentation**: When signature help triggers on active parameter typing (`textDocument/signatureHelp`), structured `@param <name> <description>` tags are extracted from the callee's doc comments and attached to the corresponding `ParameterInformation.documentation`. Editors render the active parameter's description alongside its type in the signature tooltip.
+
+### 7.9 Multi-File Workspace Path Normalization & Windows Verbatim Prefix Stripping
+When discovering and analyzing project source files across workspace directories (`analyze_document`), file paths and document URIs are normalized using `solix_common::strip_windows_verbatim_prefix`. On Windows environments where path canonicalization injects `\\?\` prefixes (e.g. `\\?\C:\project\...`), stripping verbatim prefixes guarantees that target file comparisons and document dictionary keys align consistently between `Url::from_file_path` conversions and disk paths, preventing duplicate document registration and spurious duplicate symbol diagnostics.
 
 

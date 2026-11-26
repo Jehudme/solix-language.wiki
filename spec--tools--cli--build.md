@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v2.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v2.0.1/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix build` — Project Manifest & Container Build
 
@@ -30,12 +30,12 @@ solix build [path] [options]
 | `--debug` | | Flag | `false` | Shorthand for `--profile debug`. |
 | `--release` | | Flag | `false` | Shorthand for `--profile release`. |
 | `--test` | | Flag | `false` | Shorthand for `--profile test`. |
-| `--platform <platform>` | | String | None | Filters build and native compilation to a designated target platform or OS family (e.g. `linux`, `windows`, `macos`). |
+| `--platform <platform>` | | String | None | Filters build and native compilation to one or more comma-separated platforms or OS families (e.g. `linux,windows`, `macos`). |
 | `--pkg-dir <dir>` | | Path | `~/.solix/packages` | Root directory override for resolving package dependencies. |
 | `--install` | `-i` | Flag | `false` | Automatically installs the built `.slxp` package into the package store. |
 | `--force` | `-f` | Flag | `false` | Overwrites existing installed package when paired with `--install`. |
 | `--check-env` | `--verify-only` | Flag | `false` | Runs Phase 0 pre-flight environment and toolchain verification without compiling or packaging. |
-| `--target <triple>` | | String | `None` | Compiles native projects for a single target triple or `"host"` (also reads `SOLIX_TARGET_TRIPLE`). |
+| `--target <triple>` | | String | `None` | Compiles native projects for one or more comma-separated target triples or `"host"` (also reads `SOLIX_TARGET_TRIPLE`). |
 
 ---
 
@@ -62,9 +62,13 @@ flowchart TD
 * **Modern Container Emission:** Emits standard `.slxp` (Solix Package) format containing root `binaries.slxb` and target-tripled `bin/<target>/` native shared libraries.
 * **Optimized Container Manifest Metadata:** Embedded `manifest.yaml` inside package archives retains pure declarative metadata for active profiles while stripping developer-only hooks (`pre_compile`, `post_compile`) and transient compiler internals.
 * **Cross-Platform Tool Invocation:** Native build toolchains (`cargo`, `cmake`, `zig`) are located respecting host executable formats and `PATHEXT` on Windows, ensuring `.cmd` and `.bat` wrappers are cleanly dispatched without error 193.
-* **Hermetic Zigbuild Toolchain Isolation:** When cross-compiling native modules via Zig (`cargo-zigbuild`), Solix generates isolated compiler wrappers (`zig-cc`, `zig-cxx`, `zig-ar`) and injects a dedicated CMake toolchain file configured with `CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY` and `CMAKE_FIND_ROOT_PATH "/__solix_no_sysroot__"`. This prevents cross-compilation targets from leaking host `/usr/include` headers (such as host glibc and X11 definitions).
-* **Containerized Target Directory Isolation:** When compiling native dependencies in containers (`strategy: docker`), Solix automatically segregates cargo and cmake build caches (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) from host build caches, avoiding dynamic linker mismatches between host and container glibc environments.
-* **Cross-rs Container Configuration (`Cross.toml`):** When cross-compiling Cargo native crates via containerized `cross-rs` execution, Solix detects crate-level `Cross.toml` configuration files and sets `CROSS_CONFIG` to target the build environment hermetically.
+* **Containerized Docker Native Compilation Across All 5 Desktop Targets:** All native library subprojects (Cargo and CMake backends across Linux, Windows, and Apple Darwin) mandate Docker containerization using standardized cross container images, eliminating host cross-compiler toolchain installation requirements (`mingw-w64`, `aarch64-linux-gnu-gcc`, `zig`, Xcode) and preventing host instruction set leaks (such as AVX2). Container runs automatically propagate host user and group permissions (`-u <uid>:<gid>`) on Unix to ensure all created artifacts match host filesystem ownership.
+* **Target Container Image Mapping:** When cross-compiling, Solix maps target triples cleanly:
+  - Linux (`x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`): `ghcr.io/cross-rs/<triple>:edge` (Cargo) / `dockcross/linux-x64`, `dockcross/linux-arm64` (CMake).
+  - Windows (`x86_64-pc-windows-gnu`, `x86_64-pc-windows-msvc`): `ghcr.io/cross-rs/x86_64-pc-windows-gnu:edge` (Cargo) / `dockcross/windows-static-x64` (CMake).
+  - Apple Darwin (`x86_64-apple-darwin`, `aarch64-apple-darwin`): canonical `solix/apple-darwin-cross:15.5-ubuntu` container built automatically on demand from `ghcr.io/crazy-max/osxcross:15.5-ubuntu` (MacOSX 15.5 SDK) + `ghcr.io/cross-rs/x86_64-unknown-linux-gnu:edge`, supporting both Cargo (`cross`) and CMake (`/osxcross/toolchain.cmake`).
+* **Cargo Native Cross-Runner & Automatic `Cross.toml` Injection:** When compiling Cargo native crates, Solix invokes `cross` inside the target container environment and automatically generates/merges container target config + OSXCross compiler env vars via `CROSS_CONFIG`, so projects with zero manual `Cross.toml` work out-of-the-box while respecting custom `docker_image` or `Cross.toml` overrides.
+* **Containerized Target Directory Isolation:** When compiling native dependencies in containers, Solix automatically segregates cargo and cmake build caches (`build/.cache/cargo-docker` and `build/.cache/cmake-docker`) from host build caches, avoiding dynamic linker mismatches between host and container glibc environments.
 
 ### Dual-Mode Native Compilation & Platform Inheritance
 * **Unified Platform Inheritance:** Native subprojects (`natives.<name>`) strictly inherit target platforms configured in `profiles.<profile>.platforms`. Separate platform overrides under `natives` are removed to guarantee unified multi-target builds.
