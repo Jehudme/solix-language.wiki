@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/commands/package-commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/wiki/commands/package-commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: Package Management Commands
 
@@ -28,6 +28,7 @@ solix new package <path> [options]
 * `--lib`: Generates a library package (`src/lib.slx`) instead of an application.
 * `--native [LANG]`: Scaffolds a dual-mode native subproject in `natives/` (`rust` [default], `c`, or `cpp`).
 * `--no-native`: Omits the native subproject in `natives/`.
+* `--no-std`: Omits the default `solix` standard library dependency (`solix`).
 * `-d, --deps <pkg@ver>`: Adds dependency in `pkg@ver` format (can be repeated).
 * `--force`: Overwrites existing `manifest.yaml` (or legacy `manifest.toml`) if present in the target directory.
 
@@ -143,6 +144,9 @@ solix export package <path> --output <destination.slxp>
 solix export binaries <path> --output <destination.slxb>
 ```
 
+> [!NOTE]
+> Package archives (`.slxp` / `.slxarc`) load the root `binaries.slxb` container as the primary program and deduplicate any byte-identical legacy `bin/<package>.slxb` alias by SHA-256 during extraction.
+
 ---
 
 ## 5. `solix list`
@@ -154,8 +158,13 @@ solix list [options]
 ```
 
 ### Key Options & Flags
-* `--json`: Emits the package inventory as machine-readable JSON.
+* `--filter <substring>`: Filters listed packages by case-insensitive substring match on name.
+* `--profile <name>`: Filters entries by build profile (`release`, `debug`, `test`).
 * `--kind <package|binaries>`: Filters by container kind.
+* `--sort <name|version|profile>`: Sorts listed rows by field [default: `name`].
+* `--reverse`: Reverses sort order.
+* `--json`: Emits the package inventory as machine-readable JSON.
+* `-o, --output <file>`: Writes inventory output to `<file>` instead of `stdout`.
 * `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
 
 ### Practical Examples
@@ -165,6 +174,17 @@ solix list
 
 # Output package inventory as JSON
 solix list --json
+```
+
+---
+
+## `solix init` & `solix add`
+
+Initialize a `manifest.yaml` (using `vars:` YAML anchors) inside an existing project directory or add a dependency:
+
+```bash
+solix init [path] [--name <name>] [--force]
+solix add <package>[@version] [--path <dir>] [--dep-profile <profile>] [--pkg-dir <dir>]
 ```
 
 ---

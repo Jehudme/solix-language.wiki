@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix new` — Project & Native Subproject Scaffolding
 
@@ -72,7 +72,7 @@ Creates a standalone and Solix-compatible native library in C (CMake C11), C++ (
 
 ### Dual-Mode CMake & Cargo Behavior
 * **C / C++ (CMake):** Generated `CMakeLists.txt` defines `option(SOLIX_NATIVE_BUILD ... OFF)`. When built directly via `cmake -B build && cmake --build build`, it produces a standalone C/C++ library with CTest unit tests (`ctest`). When built via `solix build`, Solix passes `-DSOLIX_NATIVE_BUILD=ON`, which fetches `solix::ffi` via `FetchContent` (`GIT_TAG dev` or release tag `vX.Y.Z`, or `SOLIX_FFI_SOURCE_DIR` locally) and compiles the `SHARED` Solix plugin.
-* **Rust (Cargo):** Generated `Cargo.toml` uses `crate-type = ["cdylib", "rlib"]` with an optional `solix-native = ["dep:solix-ffi"]` feature so `cargo build` / `cargo test` work standalone, while `solix build` automatically passes `--features solix-native`.
+* **Rust (Cargo):** Generated `Cargo.toml` uses `crate-type = ["cdylib", "rlib"]` with an optional `solix-native = ["dep:solix-ffi"]` feature so `cargo build` / `cargo test` work standalone, while `solix build` automatically passes `--features solix-native`. Generated native entrypoints use `extern "C-unwind"` via `solix_export!` and explicit `*_by_index` struct field accessors for layout-safe FFI interop.
 
 ---
 

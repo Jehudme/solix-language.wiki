@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/tools/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix CLI & Toolchain Specification
 
@@ -55,6 +55,9 @@ solix <subcommand> --help
 | [`clean`](spec--tools--cli--clean) | Cleans project build artifacts and intermediate caches | [clean.md](spec--tools--cli--clean) |
 | [`uninstall`](spec--tools--cli--uninstall) | Removes an installed package or specific version from the local package store | [uninstall.md](spec--tools--cli--uninstall) |
 | [`list`](spec--tools--cli--list) | Lists all installed packages and versions in the local package store | [list.md](spec--tools--cli--list) |
+| [`fmt`](spec--tools--cli--fmt) | Formats Solix source files cleanly to standardized 4-space style | [fmt.md](spec--tools--cli--fmt) |
+| [`lsp`](spec--tools--cli--lsp) | Starts the Language Server Protocol (LSP) service over `--stdio` | [lsp.md](spec--tools--cli--lsp) |
+| [`dap`](spec--tools--cli--dap) | Starts the Debug Adapter Protocol (DAP) service over `--stdio` or TCP | [dap.md](spec--tools--cli--dap) |
 | [`doc`](spec--tools--cli--doc) | Generates API documentation from source code comments in HTML or Markdown | [doc.md](spec--tools--cli--doc) |
 | [`wiki`](spec--tools--cli--wiki) | Opens the bundled versioned offline HTML documentation portal in your browser | [wiki.md](spec--tools--cli--wiki) |
 
@@ -91,6 +94,9 @@ solix <subcommand> --help
 - [**`clean` Subcommand**](spec--tools--cli--clean): Cleaning project build artifacts (`build/`) and intermediate caches (`build/.cache/`).
 - [**`uninstall` Subcommand**](spec--tools--cli--uninstall): Removing packages and versions from the local store.
 - [**`list` Subcommand**](spec--tools--cli--list): Listing installed packages with tabular and `--json` formatting.
+- [**`fmt` Subcommand**](spec--tools--cli--fmt): Formatting `.slx` source files and checking style compliance (`--check`).
+- [**`lsp` Subcommand**](spec--tools--cli--lsp): Starting the LSP 3.17 language server (`--stdio`, `--pkg-dir`).
+- [**`dap` Subcommand**](spec--tools--cli--dap): Starting the Debug Adapter Protocol server (`--stdio`, `--port`).
 - [**`doc` Subcommand**](spec--tools--cli--doc): Generating static HTML and Markdown API documentation with doc comment parsing.
 - [**`wiki` Subcommand**](spec--tools--cli--wiki): Launching or exporting the bundled versioned offline documentation portal.
 - [**Project Manifest (`manifest.yaml`) Specification**](spec--tools--cli--manifest): Complete schema documentation for project manifests.

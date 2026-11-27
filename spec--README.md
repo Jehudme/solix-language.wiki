@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Formal Specifications Index
 
 This directory contains the authoritative, normative technical specifications for the Solix language compiler, 64-bit register-based virtual machine, memory runtime, standard library, and package toolchain.
 
-Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/guidelines/authoring-features-and-wiki.md), specifications serve as the normative source of truth for systems engineers and toolchain contributors.
+Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/guidelines/authoring-features-and-wiki.md), specifications serve as the normative source of truth for systems engineers and toolchain contributors.
 
 ---
 
@@ -72,5 +72,5 @@ Normative contracts for the standard library modules live under [`libraries/soli
 
 ## 4. CLI Toolchain & Language Server Specifications ([`tools/`](spec--tools--README))
 
-* [**CLI Specifications (`tools/cli/`)**](spec--tools--cli--README): Subcommand specifications and [`manifest.toml`](spec--tools--cli--manifest) contract.
+* [**CLI Specifications (`tools/cli/`)**](spec--tools--cli--README): Subcommand specifications and [`manifest.yaml`](spec--tools--cli--manifest) contract.
 * [**Language Server Specifications (`tools/lsp/`)**](spec--tools--lsp--README): [`protocol.md`](spec--tools--lsp--protocol), [`navigation.md`](spec--tools--lsp--navigation), [`intelligence.md`](spec--tools--lsp--intelligence).

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native Rust & C Extensions (`native`)
 
@@ -29,7 +29,7 @@ int32 result = MathBridge::fast_add(15, 27);
 
 ## 2. Stable C-ABI: `SolixCValue`
 
-Values are passed across the native boundary using the `SolixCValue` structure (exact size 16 bytes, 8-byte alignment, defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v3.0.1/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.0.1/ffi/c/include/solix_ffi.h)). Both `solix-ffi` and `solix::ffi` maintain lockstep release versions synchronized by [`prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.0.1/scripts/release/prepare_release_train.py) while keeping `ffi/rust/Cargo.toml` standalone-mountable inside Docker cross containers:
+Values are passed across the native boundary using the `SolixCValue` structure (exact size 16 bytes, 8-byte alignment, defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v3.1.0/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.1.0/ffi/c/include/solix_ffi.h)). Both `solix-ffi` and `solix::ffi` maintain lockstep release versions synchronized by [`prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.1.0/scripts/release/prepare_release_train.py) while keeping `ffi/rust/Cargo.toml` standalone-mountable inside Docker cross containers:
 
 ```rust
 #[repr(C)]
@@ -108,7 +108,7 @@ mod bridge {
     use solix_ffi::{solix_export, NativeCFunctionPtr, SolixCValue};
 
     #[unsafe(no_mangle)]
-    pub unsafe extern "C" fn MathBridge_fast_add(
+    pub unsafe extern "C-unwind" fn MathBridge_fast_add(
         _vm_context: *mut std::ffi::c_void,
         arguments: *const SolixCValue,
         argument_count: u32,
@@ -257,7 +257,7 @@ profiles:
   - [FFI Wiki Overview](wiki--ffi--README)
   - [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
   - [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
-- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.0.1/examples/ffi_dual_backend/README.md)
+- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.1.0/examples/ffi_dual_backend/README.md)
 - **Next Guide**: Learn how to bundle embedded assets and resources in [Packaging & Resources](guide--packaging_and_resources).
 - **Tooling Guide**: Configure your development environment in [VS Code Extension Setup](guide--editors_vscode).
 - **Previous Guide**: Review generics and monomorphization in [08 - Generics & Templates](guide--08_generics_and_templates).

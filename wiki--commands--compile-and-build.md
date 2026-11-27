@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `compile` & `build`
 
@@ -19,6 +19,7 @@ solix compile package [path] [options]
 * `--deps-source <path>`: External source dependency file (`.slx`) to include directly.
 * `--deps-package <path>`: External package container (`.slxp`) to link against.
 * `--deps-binaries <path>`: External binary container (`.slxb`) to link against.
+* `--deps-file <path>`: External binary (`.slxb`) or package archive (`.slxp`) dependency file path (shorthand `-l`).
 * `-n, --name <name>`: Package or module identifier name.
 * `-V, --version <semver>`: Semantic version embedded into binary metadata [default: `0.1.0`].
 * `--description <desc>`: Package description string.

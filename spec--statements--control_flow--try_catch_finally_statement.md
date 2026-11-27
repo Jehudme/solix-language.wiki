@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/statements/control_flow/try_catch_finally_statement.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/statements/control_flow/try_catch_finally_statement.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # TryCatchFinallyStatement
 
@@ -39,4 +39,9 @@ DEC_REF
 Jump <try_end_ip>
 
 // --- End (<try_end_ip>) ---
+```
+
+### Nested `finally` Unwinding & Local Return Snapshot Preservation
+- When a `return` statement inside `try` (or `catch`) returns a local variable while `finally` blocks are active, the emitter snapshots the return register into a temporary register (and emits `IncRef` for reference-typed returns) before running `finally` handlers so assignments or `null` overwrites inside `finally` cannot corrupt or prematurely release the already-evaluated return value.
+- `emit_active_finally_blocks_up_to` pops one active `finally` frame per step rather than truncating all pending frames upfront, ensuring an early `return`, `break`, or `continue` inside a nested `finally` block still unwinds enclosing outer `finally` handlers cleanly.
 ```

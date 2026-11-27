@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/package-solver-and-linking.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Package Solver, SemVer & Dual-Mode Linking
 
@@ -8,7 +8,7 @@
 * **Scope:** Package Manager, Dependency Resolution & SemVer Laws (`crates/solix-common/src/solver.rs`)
 * **Status:** Final Normative Standard
 * **Governing Guideline:** `docs/guidelines/authoring-specs.md` (GL-0005)
-* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.0.1/crates/solix-common/src/solver.rs)
+* **Rust Implementation:** [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-common/src/solver.rs)
 
 ---
 
@@ -29,7 +29,7 @@ A candidate version $V_{c}$ is compatible with a required minimum version $V_{r}
 
 ## 2. Pluggable `ModuleSolver` Architecture
 
-The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v3.0.1/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
+The [`ModuleSolver`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-common/src/solver.rs) trait abstracts package discovery, version solving, and available package cataloging:
 
 ```rust
 pub trait ModuleSolver: Send + Sync + std::fmt::Debug {

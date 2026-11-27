@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/spec/tools/cli/clean.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix clean` — Project Build Artifact & Cache Cleanup
 
@@ -27,6 +27,7 @@ solix clean [path] [options]
 | Option | Shorthand | Type | Default | Description |
 |---|---|---|---|---|
 | `--cache-only` | | Flag | `false` | Removes only intermediate cache artifacts in `build/.cache/`, preserving compiled package archives in `build/<profile>/`. |
+| `--dry-run` | | Flag | `false` | Previews files and reclaimed byte count without deleting anything. |
 
 ---
 

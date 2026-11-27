@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/guide/05_memory_management_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/guide/05_memory_management_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Memory Management and ARC
 
@@ -152,7 +152,7 @@ public class Widget {
 }
 ```
 
-Internally, `weak` fields use the `WEAK_SET_PROPERTY` opcode instead of `SET_PROPERTY`. The runtime maintains a **weak reference registry**: a map from `target_address` → `set of slot addresses`. When an object is deallocated, every slot in its registry set is zeroed.
+Internally, `weak` fields emit `FLAG_WEAK` (`0x01`) on both `SetField` and `GetField` opcodes. `VirtualHeap` lazily allocates a boxed `WeakTracker` (`weak_tracker`) storing monotonic per-target allocation generation tokens (`live_targets`) alongside weak slot records (`slot_generations`). When an object is deallocated (including via `force_deallocate` or POD fast deallocation), its target generation token is invalidated; any subsequent `GetField` read validates the generation token and lazily clears stale weak fields to `null`, preventing use-after-free and type confusion even if the freed address is immediately reused.
 
 ---
 
@@ -221,9 +221,9 @@ The rule of thumb: **the "owner" holds a strong reference; the "back-pointer" or
 
 When an object's `ref_count` reaches zero:
 
-1. **User-Defined Destructor Invocation**: If the class (or any base class in its inheritance hierarchy) defines a destructor (`~ClassName()`), the runtime invokes it immediately. Subclass destructors execute first, followed automatically by parent class destructors in reverse-inheritance order.
+1. **User-Defined Destructor Invocation**: If the class (or any base class in its inheritance hierarchy) defines a destructor (`~ClassName()`), the runtime invokes it immediately (including for unreachable cyclic graphs reclaimed by synchronous Bacon & Rajan cycle collection, shielded by `active_destructors`). Subclass destructors execute first, followed automatically by parent class destructors in reverse-inheritance order.
 2. **Cascading Field Cleanup**: The runtime walks all **reference-type fields** in the object's layout and calls `DEC_REF` on each, recursively freeing nested resources.
-3. **Weak Reference Invalidation**: Any **weak reference registry** entries pointing to this address are automatically cleared (set to 0).
+3. **Weak Reference Invalidation**: Generation tokens registered in `VirtualHeap`'s `weak_tracker` (`live_targets`) for this target address (and weak slot records owned by it) are invalidated so subsequent weak reads resolve to `null`.
 4. **Header Invalidation**: The header word at `address - 1` is overwritten with a freed-block descriptor.
 5. **Memory Reclamation**: The block is added to the **free block list** for immediate reuse.
 

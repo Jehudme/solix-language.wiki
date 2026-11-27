@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.0.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.0.1/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix CLI Commands Reference
 
@@ -19,12 +19,12 @@ The Solix toolchain provides a unified command-line executable (`solix`) for pro
 | `export` | Exports packages or compiled binaries for distribution | [Package Commands](wiki--commands--package-commands) | [`docs/spec/tools/cli/export.md`](spec--tools--cli--export) |
 | `uninstall` | Removes packages or versions from local store | [Package Commands](wiki--commands--package-commands#3-solix-uninstall) | [`docs/spec/tools/cli/uninstall.md`](spec--tools--cli--uninstall) |
 | `list` | Lists installed packages and versions | [Package Commands](wiki--commands--package-commands#4-solix-list) | [`docs/spec/tools/cli/list.md`](spec--tools--cli--list) |
-| `clean` | Removes project build artifacts and intermediate caches | [Clean Command](spec--tools--cli--clean) | [`docs/spec/tools/cli/clean.md`](spec--tools--cli--clean) |
-| `lsp` | Starts the 32-feature Solix Language Server | [LSP Reference](wiki--commands--lsp) | [`docs/spec/tools/lsp/protocol.md`](spec--tools--lsp--protocol) |
-| `dap` | Starts the Solix Debug Adapter Protocol service | [DAP Reference](wiki--commands--dap) | [`docs/wiki/commands/dap.md`](wiki--commands--dap) |
-| `fmt` | Formats Solix source code to specification | [Formatter Reference](wiki--commands--fmt) | [`docs/spec/tools/lsp/protocol.md`](spec--tools--lsp--protocol) |
-| `doc` | Generates HTML or Markdown API docs from source | [Doc Generator Spec](spec--tools--cli--doc) | [`docs/spec/tools/cli/doc.md`](spec--tools--cli--doc) |
-| `wiki` | Opens the bundled versioned offline docs portal | [Offline Wiki Spec](spec--tools--cli--wiki) | [`docs/spec/tools/cli/wiki.md`](spec--tools--cli--wiki) |
+| `clean` | Removes project build artifacts and intermediate caches | [Utility Commands](wiki--commands--utility-commands#1-solix-clean) | [`docs/spec/tools/cli/clean.md`](spec--tools--cli--clean) |
+| `lsp` | Starts the 32-feature Solix Language Server | [LSP Reference](wiki--commands--lsp) | [`docs/spec/tools/cli/lsp.md`](spec--tools--cli--lsp) |
+| `dap` | Starts the Solix Debug Adapter Protocol service | [DAP Reference](wiki--commands--dap) | [`docs/spec/tools/cli/dap.md`](spec--tools--cli--dap) |
+| `fmt` | Formats Solix source code to specification | [Formatter Reference](wiki--commands--fmt) | [`docs/spec/tools/cli/fmt.md`](spec--tools--cli--fmt) |
+| `doc` | Generates HTML or Markdown API docs from source | [Utility Commands](wiki--commands--utility-commands#2-solix-doc) | [`docs/spec/tools/cli/doc.md`](spec--tools--cli--doc) |
+| `wiki` | Opens the bundled versioned offline docs portal | [Utility Commands](wiki--commands--utility-commands#3-solix-wiki) | [`docs/spec/tools/cli/wiki.md`](spec--tools--cli--wiki) |
 
 ---
 
