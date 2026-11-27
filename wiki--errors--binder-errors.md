@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Binder & Semantic Error Codes (`E0201` – `E0299`, `E0315` – `E0323`)
 
-This section documents all semantic binding and type-checking diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-compilation/src/phases/binder) and defined in [`BindingError`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-compilation/src/diagnostics/binding.rs).
+This section documents all semantic binding and type-checking diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-compilation/src/phases/binder) and defined in [`BindingError`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-compilation/src/diagnostics/binding.rs).
 
 ---
 

@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Parser Error Codes (`E0101` – `E0200`)
 
-This section documents all syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-compilation/src/phases/parser) and defined in [`ParsingError`](https://github.com/Jehudme/solix-language/blob/v3.1.0/crates/solix-compilation/src/diagnostics/parsing.rs).
+This section documents all syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-compilation/src/phases/parser) and defined in [`ParsingError`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-compilation/src/diagnostics/parsing.rs).
 
 ---
 
