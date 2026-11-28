@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/ffi/c-cpp-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/ffi/c-cpp-sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # C & C++ FFI SDK Reference (`ffi/c`, `solix::ffi`)
 
-The C and C++ FFI SDK lives at [`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v3.1.1/ffi/c) and exposes the `solix::ffi` CMake `INTERFACE` target alongside the single-header [`include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.1.1/ffi/c/include/solix_ffi.h) header compatible with **C11** (`-std=c11`) and **C++17** (`-std=c++17`).
+The C and C++ FFI SDK lives at [`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/c) and exposes the `solix::ffi` CMake `INTERFACE` target alongside the single-header [`include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/c/include/solix_ffi.h) header compatible with **C11** (`-std=c11`) and **C++17** (`-std=c++17`).
 
 ---
 
@@ -103,7 +103,7 @@ endif()
 | `SolixCValue` | `{ uint32_t tag; uint32_t flags; uint64_t payload; }` | 16-byte C-ABI value container |
 | `SolixNativeFunctionPtr` | `SolixCValue (*)(void* vm_context, const SolixCValue* args, uint32_t arg_count, SolixCValue* out_error)` | Canonical native function pointer signature |
 | `SolixRegisterCallback` | `void (*)(void* collector_context, const char* symbol_name, SolixNativeFunctionPtr fn_ptr)` | VM registration callback passed into `solix_register_natives` |
-| `SolixNativeEntry` | `{ const char* symbol_name; SolixNativeFunctionPtr fn_ptr; }` | Symbol-to-function descriptor used by `SOLIX_REGISTER_MODULE` |
+| `SolixNativeEntry` | `{ const char* symbol; SolixNativeFunctionPtr function_pointer; }` | Symbol-to-function descriptor used by `SOLIX_REGISTER_MODULE` |
 | `SolixVmContext` | `{ magic, vm_ptr, get_field_i32, set_field_i32, read_bytes, alloc_string, alloc_chars, alloc_byte_array, alloc_array, array_len, array_get_u64, array_set_u64, alloc_object, read_field_u64, write_field_u64, get_class_vtable_id, get_vm_metric, collect_cycles, set_cycle_threshold, get_field_i32_by_index, set_field_i32_by_index, get_field_i32_by_offset, set_field_i32_by_offset, read_field_u64_by_index, write_field_u64_by_index, read_field_u64_by_offset, write_field_u64_by_offset }` | Live VM callback vtable supplied by `vm_context` |
 
 ---
@@ -192,10 +192,10 @@ static SolixCValue native_greet(
         return solix_cvalue_null();
     }
 
-    uint32_t name_len = 0;
+    size_t name_len = 0;
     char* guest_name = solix_vm_read_string_alloc(ctx, solix_cvalue_as_ref(args[0]), &name_len);
     if (guest_name == NULL) {
-        solix_vm_set_error(ctx, out_error, "Failed to read guest string");
+        solix_vm_set_error(vm_context, out_error, "Failed to read guest string");
         return solix_cvalue_null();
     }
 
@@ -248,5 +248,5 @@ SOLIX_EXPORT_NATIVES_END()
 ## Related Documentation
 * [FFI Wiki Overview](wiki--ffi--README)
 * [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
-* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.1.1/examples/ffi_dual_backend/README.md)
+* [Dual-Backend Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.2.0/examples/ffi_dual_backend/README.md)
 * [Normative Native FFI & ABI Specification](spec--native_interop)

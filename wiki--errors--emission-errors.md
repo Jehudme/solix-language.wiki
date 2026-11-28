@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/errors/emission-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/errors/emission-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Emission, Manifest & Toolchain Error Codes (`E0301` – `E0314`, `E0330` – `E0341`, `E0401` – `E0405`, `E9001`)
 
-This section documents bytecode emission diagnostics ([`EmissionError`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-common/src/diagnostics/emission.rs)), manifest validation diagnostics ([`ManifestError`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-common/src/diagnostics/manifest.rs)), standard library/CLI error codes, and custom pipeline diagnostics ([`CompilationDiagnostic::Custom`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-compilation/src/diagnostics/compilation.rs)).
+This section documents bytecode emission diagnostics ([`EmissionError`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-common/src/diagnostics/emission.rs)), manifest validation diagnostics ([`ManifestError`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-common/src/diagnostics/manifest.rs)), standard library/CLI error codes, and custom pipeline diagnostics ([`CompilationDiagnostic::Custom`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-compilation/src/diagnostics/compilation.rs)).
 
 ---
 
@@ -10,10 +10,10 @@ This section documents bytecode emission diagnostics ([`EmissionError`](https://
 
 ---
 
-### `E0301`: Manifest
-* **Diagnostic Message:** `{0}`
-* **Variant:** `EmissionError::Manifest`
-* **Resolution:** 
+### `E0301`: Constant Pool Overflow
+* **Diagnostic Message:** `Constant pool limit exceeded: <count> entries exceeds u16 maximum (65,535)`
+* **Variant:** `EmissionError::ConstantPoolOverflow`
+* **Resolution:** Reduce the number of unique string/float/int64 constants in a single compilation unit or split large data tables into external resource files (`res://`). Note: `EmissionError::Manifest` delegates directly to `ManifestError::error_code()` (`E0401`–`E0405`).
 
 ---
 
@@ -144,7 +144,7 @@ This section documents bytecode emission diagnostics ([`EmissionError`](https://
 
 ### `E0341`: Invalid Cycle Collector Threshold Configuration
 * **Cause:** `--cycle-threshold` was passed as `0` on `solix run`, which would trigger cycle collection on every object allocation.
-* **Resolution:** Provide a positive integer `--cycle-threshold` greater than zero (default: `256`).
+* **Resolution:** Provide a positive integer `--cycle-threshold` greater than zero (default: `1024`).
 
 ---
 

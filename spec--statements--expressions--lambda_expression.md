@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/statements/expressions/lambda_expression.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/statements/expressions/lambda_expression.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Lambda Expressions & Closures
 
@@ -9,18 +9,18 @@ A `LambdaExpression` (`(params) => expr` or `(params) => { ... }`) defines an an
 ### Syntax
 - Expression body:
   ```solix
-  int32(*)(int32) sq = (x) => x * x;
+  int32(*)(int32) sq = (val) => val * val;
   ```
 - Block body:
   ```solix
-  int32(*)(int32, int32) add = (a, b) => {
-      return a + b;
+  int32(*)(int32, int32) add = (left, right) => {
+      return left + right;
   };
   ```
 - Capturing closure:
   ```solix
   int32 factor = 5;
-  int32(*)(int32) multiplier = (x) => x * factor;
+  int32(*)(int32) multiplier = (val) => val * factor;
   ```
 
 ---

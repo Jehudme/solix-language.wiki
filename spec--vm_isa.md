@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/vm_isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Virtual Machine Instruction Set Architecture (Register VM)
 
@@ -7,7 +7,7 @@
 * **Specification ID:** SPEC-0006
 * **Scope:** 64-Bit Register Virtual Machine Architecture (`crates/solix-runtime/src/`, `crates/solix-common/src/bytecode/`)
 * **Status:** Final Normative Standard
-* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-runtime/src/vm/engine.rs)
+* **Implementation Reference:** [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-common/src/bytecode/instruction.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-runtime/src/vm/engine.rs)
 
 ---
 
@@ -28,7 +28,7 @@ The Solix Virtual Machine operates as a high-throughput **64-bit register-based 
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-The runtime enforces `#![forbid(unsafe_code)]` across all virtual machine execution loops and memory operations.
+The bytecode crate (`solix-common`) enforces `#![forbid(unsafe_code)]`, while `solix-runtime/src/vm/` enforces `#![deny(unsafe_op_in_unsafe_fn)]` with documented `// SAFETY:` invariants on raw register/heap fast paths and JIT FFI trampolines.
 
 ---
 
@@ -139,13 +139,25 @@ Used for static, direct, and virtual function dispatch:
 | `0x33` | `EqBool`| A | `dst, src1, src2` | `dst = (src1 == src2)`. |
 | `0x34` | `EqString`| A | `dst, src1, src2` | String equality comparison. |
 | `0x35` | `EqRef` | A | `dst, src1, src2` | Object address identity comparison. |
-| `0x36` | `NeqI32`| A | `dst, src1, src2` | `dst = (src1 != src2)`. |
+| `0x36` | `NeqI32` | A | `dst, src1, src2` | `dst = (src1 != src2)`. |
+| `0x37` | `NeqI64` | A | `dst, src1, src2` | `dst = (src1 != src2)`. |
+| `0x38` | `NeqF64` | A | `dst, src1, src2` | `dst = (src1 != src2)`. |
+| `0x39` | `NeqBool` | A | `dst, src1, src2` | `dst = (src1 != src2)`. |
+| `0x3A` | `NeqString` | A | `dst, src1, src2` | String inequality comparison. |
+| `0x3B` | `NeqRef` | A | `dst, src1, src2` | Object address inequality comparison. |
 | `0x3C` | `LtI32` | A | `dst, src1, src2` | `dst = (src1 < src2)`. |
 | `0x3D` | `LtI64` | A | `dst, src1, src2` | `dst = (src1 < src2)`. |
 | `0x3E` | `LtF64` | A | `dst, src1, src2` | `dst = (src1 < src2)`. |
-| `0x3F` | `LteI32`| A | `dst, src1, src2` | `dst = (src1 <= src2)`. |
+| `0x3F` | `LteI32` | A | `dst, src1, src2` | `dst = (src1 <= src2)`. |
+| `0x40` | `LteI64` | A | `dst, src1, src2` | `dst = (src1 <= src2)`. |
+| `0x41` | `LteF64` | A | `dst, src1, src2` | `dst = (src1 <= src2)`. |
 | `0x42` | `GtI32` | A | `dst, src1, src2` | `dst = (src1 > src2)`. |
-| `0x45` | `GteI32`| A | `dst, src1, src2` | `dst = (src1 >= src2)`. |
+| `0x43` | `GtI64` | A | `dst, src1, src2` | `dst = (src1 > src2)`. |
+| `0x44` | `GtF64` | A | `dst, src1, src2` | `dst = (src1 > src2)`. |
+| `0x45` | `GteI32` | A | `dst, src1, src2` | `dst = (src1 >= src2)`. |
+| `0x46` | `GteI64` | A | `dst, src1, src2` | `dst = (src1 >= src2)`. |
+| `0x47` | `GteF64` | A | `dst, src1, src2` | `dst = (src1 >= src2)`. |
+| `0x48` | `Not` | A | `dst, src1` | Logical boolean negation (`!src1`). |
 | `0x49` | `LtU32` | A | `dst, src1, src2` | `dst = (src1 < src2)` unsigned 32-bit. |
 | `0x4A` | `LteU32`| A | `dst, src1, src2` | `dst = (src1 <= src2)` unsigned 32-bit. |
 | `0x4B` | `GtU32` | A | `dst, src1, src2` | `dst = (src1 > src2)` unsigned 32-bit. |
@@ -155,28 +167,51 @@ Used for static, direct, and virtual function dispatch:
 | `0x4F` | `GtU64` | A | `dst, src1, src2` | `dst = (src1 > src2)` unsigned 64-bit. |
 | `0xEE` | `GteU64`| A | `dst, src1, src2` | `dst = (src1 >= src2)` unsigned 64-bit. |
 
-### 3.5. Memory & Object Allocation (`0x60` .. `0x6F`)
+### 3.5. Control Flow (`0x50` .. `0x53`)
 | Opcode Hex | Name | Format | Operands | Description |
 |---|---|---|---|---|
-| `0x60` | `NewObject` | B | `dst, class_id` | Allocates class instance on heap with 8-byte header. |
-| `0x61` | `GetField` | A | `dst, obj, offset` | Reads field word from heap object. |
-| `0x62` | `SetField` | A | `obj, offset, src` | Writes field word to heap object. |
-| `0x63` | `GetStatic` | B | `dst, static_addr` | Reads from static partition. |
-| `0x64` | `SetStatic` | B | `src, static_addr` | Writes to static partition. |
-| `0x65` | `IncRef` | A | `obj` | Increments 28-bit reference count. |
-| `0x66` | `DecRef` | A | `obj` | Decrements reference count; triggers cleanup at 0. |
+| `0x50` | `Jump` | C | `offset` | Unconditional signed jump: `pc += offset`. |
+| `0x51` | `JumpIfTrue` | C | `cond, offset` | Conditional jump if `cond != 0`. |
+| `0x52` | `JumpIfFalse` | C | `cond, offset` | Conditional jump if `cond == 0`. |
+| `0x53` | `Switch` | B | `reg, table_idx` | Jump-table dispatch on integer/enum value. |
 
-### 3.6. Control Flow & Function Calls (`0x80` .. `0x8F`)
+### 3.6. Function Invocations & Returns (`0x60` .. `0x69`)
 | Opcode Hex | Name | Format | Operands | Description |
 |---|---|---|---|---|
-| `0x80` | `Jump` | C | `offset` | Unconditional signed jump: `pc += offset`. |
-| `0x81` | `JumpIfTrue` | C | `cond, offset` | Conditional jump if `cond != 0`. |
-| `0x82` | `JumpIfFalse`| C | `cond, offset` | Conditional jump if `cond == 0`. |
-| `0x83` | `CallDirect` | Call | `dst, fn_id, base, count` | Direct static function call with sliding window. |
-| `0x84` | `CallVirtual`| Call | `dst, slot, base, count` | Virtual method dispatch via VTable. |
-| `0x85` | `CallInterface`| Call | `dst, itable_slot, base, count` | Interface method dispatch via ITable. |
-| `0x86` | `Ret` | A | `val` | Returns `val` to caller's destination register. |
-| `0x87` | `RetVoid` | A | — | Returns `void`. |
+| `0x60` | `CallDirect` | Call | `dst, fn_id, base, count` | Direct static function call with sliding window. |
+| `0x61` | `CallVirtual` | Call | `dst, slot, base, count` | Virtual method dispatch via VTable. |
+| `0x62` | `CallInterface` | Call | `dst, itable_slot, base, count` | Interface method dispatch via ITable. |
+| `0x63` | `CallSymbol` | Call | `dst, sym_idx, base, count` | Dynamic symbol dispatch. |
+| `0x64` | `CallCallable` | Call | `dst, fn_reg, base, count` | Invokes a closure or function pointer register. |
+| `0x65` | `Return` | A | — | Returns `void`. |
+| `0x66` | `ReturnValue` | A | `val` | Returns `val` to caller's destination register. |
+| `0x67` | `Exit` | A | `code` | Terminates VM execution with exit status `code`. |
+| `0x68` | `CallExtern` | Call | `dst, sym_idx, base, count` | Invokes an external library function by symbol. |
+| `0x69` | `CallNativeDirect` | Call | `dst, native_id, base, count` | Direct native FFI invocation by resolved index. |
+
+### 3.7. Objects, Fields, Statics & ARC (`0x70` .. `0x79`, `0xC0` .. `0xC1`)
+| Opcode Hex | Name | Format | Operands | Description |
+|---|---|---|---|---|
+| `0x70` | `AllocObject` | B | `dst, class_id` | Allocates class instance on heap with 8-byte header. |
+| `0x71` | `GetField` | A | `dst, obj, offset` | Reads field word from heap object (`FLAG_WEAK` supported). |
+| `0x72` | `SetField` | A | `obj, offset, src` | Writes field word to heap object (`FLAG_WEAK` / `FLAG_MOVE` supported). |
+| `0x73` | `GetStatic` | B | `dst, static_addr` | Reads from static partition. |
+| `0x74` | `SetStatic` | B | `src, static_addr` | Writes to static partition. |
+| `0x75` | `GetStaticGlobal` | B | `dst, sym_idx` | Reads global static slot by symbol index. |
+| `0x76` | `GetStaticDirect` | B | `dst, slot` | Reads resolved static slot directly. |
+| `0x77` | `SetStaticGlobal` | B | `src, sym_idx` | Writes global static slot by symbol index. |
+| `0x78` | `SetStaticDirect` | B | `src, slot` | Writes resolved static slot directly. |
+| `0x79` | `AllocObjectExtern` | B | `dst, sym_idx` | Allocates external dependency class by symbol index. |
+| `0x90` | `PackClosure` | Call | `dst, fn_id, base, count` | Allocates closure environment capturing `count` registers. |
+| `0x91` | `UnpackCaptures` | A | `base, count` | Unpacks captured variables into registers starting at `base`. |
+| `0xA0` | `Instanceof` | B | `dst, obj, vtable_id` | Runtime class/interface type check. |
+| `0xA1` | `CastCheck` | B | `dst, obj, vtable_id` | Checked reference cast (throws `TypeCastException` on mismatch). |
+| `0xA2` | `ConvIToF` | A | `dst, src` | Converts integer register to `float64`. |
+| `0xA3` | `ConvFToI` | A | `dst, src` | Converts `float64` register to `int64`. |
+| `0xA4` | `TupleInstanceof` | B | `dst, tuple_reg, idx` | Checks runtime type tag of tuple element at `idx`. |
+| `0xB0` | `Throw` | A | `exception_reg` | Throws exception and initiates stack unwinding. |
+| `0xC0` | `IncRef` | A | `obj` | Increments 26-bit reference count. |
+| `0xC1` | `DecRef` | A | `obj` | Decrements reference count; triggers cleanup at 0. |
 
 ### 3.7. Array Operations & Element Tagging
 - `AllocArray`: Allocates typed `ArrayRef` on the heap with element count capacity, exact storage byte stride (`1` byte for `int8`/`uint8`/`bool`/`char`, `2` bytes for `int16`/`uint16`, `4` bytes for `int32`/`uint32`/`float32`, and `8` bytes for 64-bit scalars and object references), and element type tag. For object reference arrays, Format A operand `src2` delivers the 16-bit target class `vtable_id` encoded into array header metadata bytes `5..7` to prevent truncated 7-bit vtable mismatches during monomorphized array store verification (`ArrayStoreMismatch`).
@@ -215,7 +250,7 @@ Used for static, direct, and virtual function dispatch:
 | `0xEA` | `GetFieldF64` | A | `dst, obj, offset` | Direct 64-bit float field load from heap object payload: reads `float64` from `obj + offset` bypassing tag validation. |
 | `0xEB` | `SetFieldI32` | A | `val, obj, offset` | Direct 32-bit integer field store into heap object payload: writes `int32` to `obj + offset` bypassing reference counting. |
 | `0xEC` | `SetFieldF64` | A | `val, obj, offset` | Direct 64-bit float field store into heap object payload: writes `float64` to `obj + offset` bypassing reference counting. |
-| `0xED` | `CallVirtualDirect` | Call | `dst, target_fn, arg_base, arg_count` | Monomorphic quickened virtual call: invokes direct function target `target_fn` if vtable ID matches cached monomorphic call site; on class miss, unquickens to `CallVirtual` with the polymorphic bit (0x8000) set in target slot to avoid repeated quickening overhead. |
+| `0xED` | `CallVirtualDirect` | Call | `dst, target_fn, arg_base, arg_count` | Monomorphic quickened virtual call: invokes direct function target `target_fn` if vtable ID matches the flat `Vec`-indexed monomorphic call site cache (`(func_id, caller_pc)`); on class miss, unquickens to `CallVirtual` with the polymorphic bit (0x8000) set in target slot to avoid repeated quickening overhead. |
 
 ---
 
@@ -223,7 +258,7 @@ Used for static, direct, and virtual function dispatch:
 
 When a function executes, its activation record occupies a `CallFrame`:
 - **Sliding Register Base**: When calling `CallDirect(dst, fn_id, arg_base, arg_count)`, registers `r[arg_base .. arg_base + arg_count]` become `r[0 .. arg_count]` in the callee frame.
-- **Direct Dispatch Pointer Caching**: In `run_fast_trap`, `current_binary_id` and `current_static_base` are cached in local execution stack variables across frame transitions, enabling constant pool loads (`LoadF64`, `LoadConst`, `AddF64Imm`, `SubF64Imm`, `MulF64Imm`) and static slot offsets (`GetStatic`, `SetStatic`) to execute with zero vector indirection or frame lookup overhead.
+- **Direct Dispatch Pointer Caching**: In `run_fast_trap`, `current_binary_id` and `current_static_base` are cached in local execution stack variables across frame transitions (avoiding extra pointer locals that would increase register pressure in `'dispatch_loop`), enabling constant pool loads (`LoadF64`, `LoadConst`, `AddF64Imm`, `SubF64Imm`, `MulF64Imm` via `const_pool_cache[current_binary_id]`) and static slot offsets (`GetStatic`, `SetStatic`) to execute with zero frame lookup overhead.
 - **Max Call Stack Depth**: The virtual machine limits recursion to `65,536` frames, raising `RuntimeError::StackOverflow` if exceeded.
 
 ---
@@ -275,6 +310,7 @@ The production interpreter loop (`run_fast_trap::<false, TRACK_METRICS>`) implem
 - **Stateless Closure Encoding (`PackClosure`) & Inline Unpack**: Closures with `cap_count == 0` encode directly as `Value::FnPtr(target_lambda_id)` without heap allocation or `DecRef` cleanup, and 1–2 capture `UnpackCaptures` executes inline.
 - **`idiv`-Free Modulo (`ModI32Imm`) & Cold-Path Outlining**: `ModI32Imm` uses bitmasks for powers of two and compile-time `MOD_MAGIC_TABLE` reciprocal multiplies for positive constants, while `CallSymbol`, `CallExtern`, `AllocObjectExtern`, `GetStaticGlobal`, `SetStaticGlobal`, `Throw`, tuple/cast/heap-closure operations, native callback marshaling, and `release_reference_cold` execute out-of-line for L1 instruction cache locality. `CallSymbol` quickening to `OpCode::CallNativeDirect` is strictly guarded on `function_meta[global_id].native_fn.is_some()` so package-scoped native stub wrappers falling back to global builtins cannot self-quicken into infinite recursion. `CallExtern` emits parameter-signature-mangled symbols (`pkg::Type::method(t1,t2)`) for non-zero-arity external calls and `/0` for zero-arity calls, and `RuntimeContext::resolve_function_symbol` enforces deterministic parameter-signature and arity matching (while `execute_call_extern` strips signatures/arities when checking `native_registry`), preventing cross-package overload collisions.
 - **Scalar Loop Bulk Execution, Post-LICM Fusion & Self-Recursion Accumulator Lowering**: `RuntimeContext` post-verification analysis (`mark_scalar_for_loops`) flags pure unit-stride scalar `ForLoopI32` loops with bit `4` (`0x10`), routed alongside array-fill loops through `try_complete_special_for_loop` (`try_complete_scalar_for_loop` with pre-decoded unboxed straight-line `i32` execution). In the compiler, direct `solix run` sets `emit_export_metadata = false` to skip unused C/header export generation, emitter line-offset indexing caches offsets once per source file, `fuse_post_licm_add_load_band` fuses hoisted mask additions into `AddBandI32`, and `transform_binary_additive_self_recursion` lowers binary self-recursive loops into hybrid accumulator loops.
+- **Cranelift JIT Compilation (`vm::jit`, Target-Gated `jit` Feature)**: On `x86_64` and `aarch64` non-Wasm targets when compiled with `solix-runtime`'s default `jit` feature, `JitEngine` (`cranelift-jit` + `cranelift-frontend`) lazily compiles eligible bytecode functions (<= 4 parameters, no exception handlers, and CFG-aware per-instruction register type inference supporting register reuse via a typed `VarTable`) into native machine code using unboxed `i32`/`i64`/`f64`/heap-address registers and a C-ABI `JitContext`. `vm::jit` pre-compiles direct callees (`CallDirect`/`TailCallDirect`), lowers self-recursive `TailCallDirect` to zero-overhead loops, hoists `heap_ptr` in function entry for reallocation-free functions while caching `heap_base` and non-null `Ref` checks per basic block (`BlockOptState`, invalidated across reallocating calls/stores), inlines compile-time constant-pool values (`LoadF64`, `LoadConst`, `AddF64Imm`/`SubF64Imm`/`MulF64Imm`, interned string addresses), lowers `ModI32Imm` via bitmasks and Granlund-Montgomery signed reciprocal multiplies, fast-paths `EqString`/`NeqString` with pointer and header-length checks, and lowers scalar, object-field (`GetField`/`SetField`), array/string (`AllocArray`, inline `GetArray`/`SetArray` `ArrayRef` fast paths with `String` fallback in `jit_get_array`, `GetArrayJumpIfFalse`/`GetArrayJumpIfTrue`, `ArrayLength` for both `ArrayRef` and `String`), `CallSymbol` (including native `Math::sqrt` -> `fsqrt`), `CallNativeDirect`, `CallVirtual`/`CallVirtualDirect` (with inline `MonomorphicCallSite` vtable guards -> direct native calls and `rt_resolve_jit_virtual_fn` + `call_indirect` native dispatch), `CallInterface` (with `rt_resolve_jit_interface_fn` + `call_indirect` native dispatch), and inline `IncRef`/`DecRef` ARC fast paths (updating `BlockHeader` reference counts in Cranelift IR with `MAX_REF_COUNT` immortal-object skips and `JitContext::cycle_collector_enabled` guards, calling `rt_inc_ref`/`rt_dec_ref` only on overflow, zero-refcount release, or cycle-collector root buffering) while preserving cycle-collector purple-root buffering (`push_purple_candidate_cold`) and dead-return register safety. Execution mode is controlled via `RuntimeOptions::jit_mode` (`JitMode::Tiered` [default: compiles functions with loops on first call or non-loop functions after 50 calls], `JitMode::Eager`, or `JitMode::Off`), with compilation counts (`jit_compiled_functions`) and latency (`jit_compile_time_ns`) reported in `VmTelemetry`.
 
 ---
 
@@ -298,7 +334,7 @@ For host embeddings, game engines, and long-running interactive processes, the S
 The bytecode serialization format preserves project-level dynamic library dependencies to support automated FFI linkage:
 
 * **`BinaryProgram` Manifest Metadata:** Encodes `dynamic_libraries: Vec<String>` alongside exported functions, classes, and native checksum tables.
-* **`ExportManifest` Integration:** Stores declared shared library identifiers into Section 6 (`Metadata & ExportManifest`), allowing standalone packages and container runners to verify and quicken external native symbols deterministically without external manifest lookups.
+* **`ExportManifest` Integration:** Stores declared shared library identifiers into Section 6 (`Metadata & ExportManifest`), allowing standalone packages and container runners to verify and quicken external native symbols deterministically without external manifest lookups. Tooling and compiler dependency resolution can also decode Sections 6 and 7 directly via `BinaryProgram::from_bytes_manifest_only` without allocating Sections 2–5.
 
 ---
 

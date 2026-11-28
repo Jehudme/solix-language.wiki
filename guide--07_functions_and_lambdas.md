@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/guide/07_functions_and_lambdas.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/07_functions_and_lambdas.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 07 - Functions, Function Pointers & Lambdas
 
@@ -128,7 +128,7 @@ public class Main {
 ### Capture Semantics & ARC Safety
 - **Environment Allocation**: The Solix compiler automatically creates an internal capture frame on the heap.
 - **Reference Counting**: If a captured variable is a reference type (an object or array), Solix increments its reference count (`INC_REF`).
-- **Memory Safety**: When the closure variable goes out of scope, the ARC runtime frees the capture frame and releases captured reference types (`DEC_REF_CALLABLE`), preventing dangling pointers and memory leaks.
+- **Memory Safety**: When the closure variable goes out of scope, the ARC runtime frees the capture frame and releases captured reference types (`DecRef`), preventing dangling pointers and memory leaks.
 
 > [!NOTE]
 > Capturing closures involve an automatic ARC heap allocation for their environment frame. When performance-critical loops execute, prefer non-capturing lambdas or static method references (`Class::method`), which incur zero heap allocations.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/primitives/booleans.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/primitives/booleans.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Primitive Booleans Reference
 
@@ -6,7 +6,6 @@ The `bool` type represents logical truth values:
 * **Storage Width:** 8 bits (1 byte).
 * **Values:** `true` and `false`.
 * **Default Value:** `false`.
-* **Friendly Alias:** `boolean`.
 
 ```solix
 bool is_active = true;
@@ -23,5 +22,5 @@ Booleans support standard logical operations:
 ## Further Reading
 
 * [Built-in Primitives Index](wiki--primitives--README): Full listing of scalar and composite primitives.
-* [Characters Reference](wiki--primitives--chars): Unicode character handling.
+* [Characters Reference](wiki--primitives--chars): 8-bit ASCII character handling.
 * [Control Flow Guide](guide--03_control_flow): Boolean conditions in loops and branching.

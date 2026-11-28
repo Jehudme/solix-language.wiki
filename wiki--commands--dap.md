@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/commands/dap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/dap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `dap`
 
@@ -9,17 +9,18 @@ The `solix dap` subcommand starts the official Solix Debug Adapter Protocol (DAP
 ## 1. Synopsis
 
 ```bash
-solix dap [options]
+solix dap [path] [options]
 ```
 
 ---
 
 ## 2. Key Options & Flags
 
+* `[path]`: Optional project root directory [default: `.`].
 * `--stdio`: Runs the debug adapter over standard input and standard output streams [default: `true`].
 * `--port <PORT>`: Runs the debug adapter listening on a local TCP socket port for terminal debugger connections.
 * `-h, --help`: Prints command help information.
-* `-V, --version`: Prints version information for `solix-dap`.
+* `-V, --version`: Prints version information for the unified `solix` CLI.
 
 ---
 

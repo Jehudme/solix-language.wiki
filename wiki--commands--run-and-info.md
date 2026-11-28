@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/commands/run-and-info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/run-and-info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `run` & `info`
 
@@ -18,16 +18,17 @@ solix run source <file.slx> [options] [-- [guest_args...]]
 * `<binaries...>`: One or more target binary files (`.slxb`), package containers (`.slxp`), or raw source files (`.slx`).
 * `-l, --lib <path>`: External library binary or native shared object (`.so`, `.dll`, `.dylib`) to link (can be repeated).
 * `-e, --entry <symbol>`: Overrides application entry point method [default: `Main::main`].
-* `--test`: Executes test entry point defined in package `manifest.yaml` (`profiles.test.entrypoint`, or legacy `[entrypoints].test`).
+* `--test`: Executes test entry point defined in package `manifest.yaml` (`profiles.test.entrypoint`).
 * `-p, --profile <profile>`: Target build profile to execute (`release`, `debug`, `test`).
 * `--inline-threshold <N>`: Inlining statement threshold limit for in-memory source compilation [default: `8`].
 * `--heap-size <size>`: Configures VirtualHeap capacity limit (e.g. `16MB`, `64MB`, `1GB`) [default: `32MB`]. Returns `RuntimeError::OutOfMemory` immediately if initial constant pool string interning exceeds this limit.
 * `--max-stack <depth>`: Maximum call stack frame depth [default: `1024`].
 * `--cycle-collector <on|off>`: Enables or disables Bacon & Rajan cyclic garbage collection during execution [default: `on`].
-* `--cycle-threshold <count>`: Cycle root buffer threshold triggering collection [default: `256`]. Values of `0` fail with `[E0341]`.
+* `--cycle-threshold <count>`: Cycle root buffer threshold triggering collection [default: `1024`]. Values of `0` fail with `[E0341]`.
 * `--cycle-budget-us <microseconds>`: Optional incremental time budget per collection step in microseconds.
 * `-v, --verbose`: Prints VM execution summary and heap statistics upon completion.
 * `--safe`: Executes in defensive safe mode with bounds checking and invariant assertions.
+* `--jit <mode>`: Controls the Cranelift JIT compiler (`tiered`, `eager`, or `off`) [default: `tiered`]. Automatically disabled at compile time on `wasm32` and non-`x86_64`/`aarch64` targets.
 * `--metrics [<format>]`: Prints runtime execution telemetry and memory profiling (`text` or `json`).
 * `--no-verify`: Bypasses dependency and native library cryptographic SHA-256 checksum verification (visible alias `--ignore-checksum`).
 * `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
@@ -73,11 +74,12 @@ solix info <binary> [options]
 ```
 
 ### Key Options & Flags
-* `<binary>`: Path to compiled binary container (`*.slxb`) or package container (`*.slxp`).
+* `<target>`: Path to compiled binary container (`*.slxb`), package container (`*.slxp` / `*.slxarc`), project directory, or installed package name (`<name>` or `<name>@<version>`).
 * `-o, --output <file>`: Destination file path for inspection data [default: `stdout`].
 * `--disasm`: Disassembles all functions into human-readable 64-bit Register VM opcodes.
 * `--api`: Emits reconstructed Solix public API interface declarations (`.slx`).
 * `--json`: Emits container metadata, sections, classes, and manifests as structured JSON.
+* `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
 
 ### Practical Examples
 ```bash

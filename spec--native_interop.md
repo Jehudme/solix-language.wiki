@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/native_interop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/native_interop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Native Interoperability & C-FFI ABI
 
@@ -6,9 +6,9 @@
 
 * **Specification ID:** SPEC-0011
 * **Scope:** Native Interoperability, FFI SDKs (`ffi/c`, `ffi/rust`), ABI & Dynamic Shared Libraries (`crates/solix-runtime/src/native/`)
-* **Status:** Final Normative Standard (SDK Release `2.0.0`+)
-* **Implementation Source:** [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-runtime/src/native/ffi.rs)
-* **SDK Version Constant:** `SOLIX_FFI_VERSION` (`2.0.0`), `SOLIX_FFI_VERSION_MAJOR` (2)
+* **Status:** Final Normative Standard (SDK Release `3.1.1`)
+* **Implementation Source:** [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-runtime/src/native/ffi.rs)
+* **SDK Version Constant:** `SOLIX_FFI_VERSION` (`3.1.1`), `SOLIX_FFI_VERSION_MAJOR` (3)
 
 ---
 
@@ -78,7 +78,7 @@ pub type NativeCFunctionPtr = unsafe extern "C-unwind" fn(
 Native invocations in `invoke_c_native` are protected via `std::panic::catch_unwind(std::panic::AssertUnwindSafe(...))`. If a foreign plugin written in Rust panics, the exception is caught across the boundary and converted cleanly into `RuntimeError::NativeFunctionError` without aborting the host runtime.
 
 ### 3.2. Batch Registration Hook & Registry Representation
-`NativeRegistry` stores dynamic C callbacks under `NativeCallback::CAbi(NativeCFunctionPtr)` alongside host `NativeCallback::Rust(NativeFunction)` builtins, resolving `*mut c_void` runtime contexts safely through checked helpers in [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.1.1/crates/solix-runtime/src/native/ffi.rs).
+`NativeRegistry` stores dynamic C callbacks under `NativeCallback::CAbi(NativeCFunctionPtr)` alongside host `NativeCallback::Rust(NativeFunction)` builtins, resolving `*mut c_void` runtime contexts safely through checked helpers in [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-runtime/src/native/ffi.rs).
 
 Shared libraries export an optional batch registration entry point:
 
@@ -91,8 +91,8 @@ pub unsafe extern "C" fn solix_register_natives(
 ```
 
 ### 3.3. `ffi/rust` (`solix-ffi`) & `ffi/c` (`solix::ffi`) Native Extension SDKs
-- **Rust SDK ([`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v3.1.1/ffi/rust/src/lib.rs)):** The `solix-ffi` crate provides typed wrappers over `SolixCValue`, `NativeCFunctionPtr = unsafe extern "C-unwind" fn(...)`, complete `SOLIX_ARRAY_TAG_*` constants (`I8`, `I16`, `I32`, `I64`, `U8`, `U16`, `U32`, `U64`, `F32`, `F64`, `BOOL`, `CHAR`, `REF`), explicit `*_by_index` / `*_by_offset` `SolixVmContext` field accessors, and null/panic-guarded `solix_export!` trampolines (`invoke_caught` wrapping user callbacks in `std::panic::catch_unwind`).
-- **C11 / C++17 CMake SDK ([`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v3.1.1/ffi/c/include/solix_ffi.h)):** Exports interface target `solix::ffi` (`CMakeLists.txt` with `SOURCE_SUBDIR ffi/c`) and [`solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.1.1/ffi/c/include/solix_ffi.h) providing exact ABI-matched `SolixCValue`, `SolixVmContext` (verified with `SOLIX_VM_CONTEXT_MAGIC == 0x534F4C4958564D43`), inline value constructors/unwrappers, `solix_vm_*` host heap and explicit `*_by_index` / `*_by_offset` field helpers, `solix_vm_set_error`, and cross-platform export macros (`SOLIX_REGISTER_MODULE` / `SOLIX_EXPORT_NATIVES_BEGIN`).
+- **Rust SDK ([`ffi/rust/`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/rust/src/lib.rs)):** The `solix-ffi` crate provides typed wrappers over `SolixCValue`, `NativeCFunctionPtr = unsafe extern "C-unwind" fn(...)`, complete `SOLIX_ARRAY_TAG_*` constants (`I8`, `I16`, `I32`, `I64`, `U8`, `U16`, `U32`, `U64`, `F32`, `F64`, `BOOL`, `CHAR`, `REF`), explicit `*_by_index` / `*_by_offset` `SolixVmContext` field accessors, and null/panic-guarded `solix_export!` trampolines (`invoke_caught` wrapping user callbacks in `std::panic::catch_unwind`).
+- **C11 / C++17 CMake SDK ([`ffi/c/`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/c/include/solix_ffi.h)):** Exports interface target `solix::ffi` (`CMakeLists.txt` with `SOURCE_SUBDIR ffi/c`) and [`solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/c/include/solix_ffi.h) providing exact ABI-matched `SolixCValue`, `SolixVmContext` (verified with `SOLIX_VM_CONTEXT_MAGIC == 0x534F4C4958564D43`), inline value constructors/unwrappers, `solix_vm_*` host heap and explicit `*_by_index` / `*_by_offset` field helpers, `solix_vm_set_error`, and cross-platform export macros (`SOLIX_REGISTER_MODULE` / `SOLIX_EXPORT_NATIVES_BEGIN`).
 
 ---
 
@@ -136,9 +136,9 @@ To eliminate security risks and unpredictable host environment pollution, the So
 
 1. **Restricted Target Platform Directory**: The runtime never searches arbitrary system directories or the host system environment search paths. Instead, native modules are resolved exclusively from the active platform target directory (`bin/<target_triple>/` with fallback to `lib/<target_triple>/`) inside the extracted package cache or explicit `--lib` command options.
 2. **Solix Native Module Prefix & Suffix Filtering**: By default, dynamic loader discovery automatically loads only shared libraries following Solix native plugin naming conventions:
-   - Module prefix: `native_*` or `libnative_*` (e.g., `libnative_math.so`, `native_math.dll`).
+   - Module prefix: `__native_*` or `lib__native_*` (e.g., `lib__native_math.so`, `__native_math.dll`).
    - Module suffix: `*_native` or `lib*native` (e.g., `libsolixlib_native.so`).
-3. **Explicit Declaration via `dynamic_libraries`**: Shared libraries that do not use standard `native_*` naming prefixes are only loaded into the virtual machine symbol table if explicitly declared in the project's `manifest.yaml` (under `dynamic_libraries` or profile `natives`) or embedded within the binary container's `dynamic_libraries` metadata list.
+3. **Explicit Declaration via `dynamic_libraries`**: Shared libraries that do not use standard `__native_*` naming prefixes are only loaded into the virtual machine symbol table if explicitly declared in the project's `manifest.yaml` (under `dynamic_libraries` or profile `natives`) or embedded within the binary container's `dynamic_libraries` metadata list.
 4. **Transitive Support Library Isolation**: Non-Solix third-party companion libraries (such as system drivers, rendering libraries, or windowing dependencies like `libglfw.so` or `glfw3.dll`) placed alongside native plugins in target folders are extracted to disk for operating system dynamic linker resolution, but are strictly excluded from registration in the Solix VM FFI native dispatch table.
 
 ---
@@ -148,10 +148,10 @@ To eliminate security risks and unpredictable host environment pollution, the So
 The C/C++ FFI SDK header (`solix_ffi.h`) defines compile-time SemVer preprocessor macros to ensure binary and structural interface compatibility:
 
 ```c
-#define SOLIX_FFI_VERSION_MAJOR 2
-#define SOLIX_FFI_VERSION_MINOR 0
+#define SOLIX_FFI_VERSION_MAJOR 3
+#define SOLIX_FFI_VERSION_MINOR 1
 #define SOLIX_FFI_VERSION_PATCH 1
-#define SOLIX_FFI_VERSION       "2.0.1"
+#define SOLIX_FFI_VERSION       "3.1.1"
 ```
 
 During initialization, native extension modules can verify that the runtime major and minor versions satisfy their structural expectations. Automated CTest suites dynamically validate that `SOLIX_FFI_VERSION` correctly formats `SOLIX_FFI_VERSION_MAJOR`, `SOLIX_FFI_VERSION_MINOR`, and `SOLIX_FFI_VERSION_PATCH` without requiring hardcoded patch numbers.
@@ -163,4 +163,4 @@ During initialization, native extension modules can verify that the runtime majo
 * [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
 * [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
 * [Native Plugins Developer Guide](guide--09_native_plugins)
-* [Dual-Backend FFI Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.1.1/examples/ffi_dual_backend/README.md)
+* [Dual-Backend FFI Example (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.2.0/examples/ffi_dual_backend/README.md)

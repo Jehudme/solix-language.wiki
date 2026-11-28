@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix new` — Project & Native Subproject Scaffolding
 
@@ -9,6 +9,7 @@ The `new` subcommand initializes Solix project workspaces configured with `manif
 ## Synopsis
 
 ```bash
+solix new [path] [options]
 solix new package <path> [options]
 solix new native <name> [options]
 ```
@@ -29,7 +30,7 @@ solix new native <name> [options]
 |---|---|---|---|---|
 | `--name <name>` | | String | Target directory name | Project and package identifier name. |
 | `--version <version>` | | String | `"0.1.0"` | Initial semantic version for the package. |
-| `--description <desc>` | | String | `"A Solix project"` | Human-readable package description. |
+| `--description <desc>` | | String | `"A Solix project"` (`"A Solix package"` for `new package`) | Human-readable package description. |
 | `--license <id>` | | String | `"Apache-2.0"` | SPDX license identifier. |
 | `--author <name>` | | String (Repeated) | `[]` | Author attribution name (can be repeated). |
 | `--main <symbol>` | | String | `"Main::main"` | Canonical application entry point symbol. |
@@ -129,7 +130,7 @@ profiles:
         profile: release
     dependencies:
       solix:
-        version: "2.0.1"
+        version: "2.2.1"
         profile: release
 
   debug:
@@ -147,7 +148,7 @@ profiles:
         profile: debug
     dependencies:
       solix:
-        version: "2.0.1"
+        version: "2.2.1"
         profile: release
 
   test:
@@ -166,7 +167,7 @@ profiles:
         profile: debug
     dependencies:
       solix:
-        version: "2.0.1"
+        version: "2.2.1"
         profile: release
 ```
 

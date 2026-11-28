@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix CLI Commands Reference
 
@@ -11,8 +11,12 @@ The Solix toolchain provides a unified command-line executable (`solix`) for pro
 | Subcommand | Purpose | Wiki Article | Formal Specification |
 |---|---|---|---|
 | `new` | Scaffolds application or library project workspaces | [Package Commands](wiki--commands--package-commands#1-solix-new) | [`docs/spec/tools/cli/new.md`](spec--tools--cli--new) |
+| `init` | Initializes `manifest.yaml` in an existing directory | [Utility Commands](wiki--commands--utility-commands) | [`docs/spec/tools/cli/init.md`](spec--tools--cli--init) |
+| `add` | Adds a package dependency to `manifest.yaml` | [Utility Commands](wiki--commands--utility-commands) | [`docs/spec/tools/cli/add.md`](spec--tools--cli--add) |
 | `compile` | Compiles `.slx` files into `.slxb` containers | [Compile & Build](wiki--commands--compile-and-build#1-solix-compile) | [`docs/spec/tools/cli/compile.md`](spec--tools--cli--compile) |
 | `build` | Builds multi-file projects into `.slxp` packages | [Compile & Build](wiki--commands--compile-and-build#2-solix-build) | [`docs/spec/tools/cli/build.md`](spec--tools--cli--build) |
+| `check` | Type-checks a Solix project without emitting bytecode | [Utility Commands](wiki--commands--utility-commands#1b-solix-check--solix-test) | [`docs/spec/tools/cli/check.md`](spec--tools--cli--check) |
+| `test` | Compiles and runs `test_*` functions or `TestRunner::test` | [Utility Commands](wiki--commands--utility-commands#1b-solix-check--solix-test) | [`docs/spec/tools/cli/test.md`](spec--tools--cli--test) |
 | `run` | Executes `.slxb`, `.slxp`, or `.slx` source files | [Run & Info](wiki--commands--run-and-info#1-solix-run) | [`docs/spec/tools/cli/run.md`](spec--tools--cli--run) |
 | `info` | Inspects container metadata, disassembly, or APIs | [Run & Info](wiki--commands--run-and-info#2-solix-info) | [`docs/spec/tools/cli/info.md`](spec--tools--cli--info) |
 | `install` | Installs `.slxb` or `.slxp` into local store | [Package Commands](wiki--commands--package-commands#2-solix-install) | [`docs/spec/tools/cli/install.md`](spec--tools--cli--install) |

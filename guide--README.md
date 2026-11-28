@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Developer Guides — Index
 
@@ -23,6 +23,7 @@ Welcome to the Solix developer guides. These documents are written for developer
 | 11 | [`editors_vscode.md`](guide--editors_vscode) | Visual Studio Code syntax highlighting, Language Server Protocol (`solix-lsp`), configuration |
 | 12 | [`release.md`](guide--release) | Automated build pipelines, cross-compilation, packaging, and release automation |
 | 13 | [`build_system.md`](guide--build_system) | Pure-Rust `solix build` architecture, `manifest.yaml` profiles/hooks/natives, and cross-compilation |
+| 14 | [`embedding_rust_api.md`](guide--embedding_rust_api) | In-memory compilation and VM embedding guide using `solix-compilation` and `solix-runtime` Rust APIs |
 
 ---
 

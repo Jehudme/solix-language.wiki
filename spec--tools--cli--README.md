@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/tools/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix CLI & Toolchain Specification
 
@@ -46,8 +46,12 @@ solix <subcommand> --help
 | Subcommand | Description | Specification Link |
 |---|---|---|
 | [`new`](spec--tools--cli--new) | Scaffolds a new Solix project workspace with build automation, test harness, and native bridge | [new.md](spec--tools--cli--new) |
+| [`init`](spec--tools--cli--init) | Initializes a `manifest.yaml` in an existing directory without overwriting sources | [init.md](spec--tools--cli--init) |
+| [`add`](spec--tools--cli--add) | Adds a package dependency to the project's `manifest.yaml` | [add.md](spec--tools--cli--add) |
 | [`compile`](spec--tools--cli--compile) | Compiles `.slx` source files into an executable binary container (`.slxb`) | [compile.md](spec--tools--cli--compile) |
 | [`build`](spec--tools--cli--build) | Orchestrates building a project and packages it into a package container (`.slxp`) | [build.md](spec--tools--cli--build) |
+| [`check`](spec--tools--cli--check) | Type-checks a Solix project without emitting bytecode | [check.md](spec--tools--cli--check) |
+| [`test`](spec--tools--cli--test) | Compiles and runs discovered `test_*` functions or `TestRunner::test` | [test.md](spec--tools--cli--test) |
 | [`run`](spec--tools--cli--run) | Executes `.slxb` binaries, `.slxp` packages, or `.slx` source files on the 64-bit Register VM | [run.md](spec--tools--cli--run) |
 | [`info`](spec--tools--cli--info) | Inspects metadata, export manifests, disassembly, or synthesized APIs of `.slxb` or `.slxp` | [info.md](spec--tools--cli--info) |
 | [`install`](spec--tools--cli--install) | Installs a `.slxb` binary, `.slxp` package, or project directory into the local package store | [install.md](spec--tools--cli--install) |
@@ -86,11 +90,16 @@ solix <subcommand> --help
 ## Detailed Subcommand Specifications
 
 - [**`new` Subcommand**](spec--tools--cli--new): Project scaffolding, applications, libraries (`--lib`), dual-mode C/C++/Rust native bridges (`--native`, `new native`), and pure Solix projects (`--no-native`).
+- [**`init` Subcommand**](spec--tools--cli--init): Initializing `manifest.yaml` in an existing directory without overwriting sources.
+- [**`add` Subcommand**](spec--tools--cli--add): Adding package dependencies (`<name>@<version>`) to `manifest.yaml`.
 - [**`compile` Subcommand**](spec--tools--cli--compile): Multi-file compilation, static linking (`--static`), syntax checking (`--check`), and performance telemetry.
 - [**`build` Subcommand**](spec--tools--cli--build): Profile-driven (`--release`, `--debug`, `--test`) build orchestration and `.slxp` package generation.
+- [**`check` Subcommand**](spec--tools--cli--check): Fast type-checking across project sources without emitting bytecode.
+- [**`test` Subcommand**](spec--tools--cli--test): Compiling and executing `test_*` functions and test runners.
 - [**`run` Subcommand**](spec--tools--cli--run): VM runtime execution, direct `.slx` execution, `.slxp` package ingestion, and guest argument passing.
 - [**`info` Subcommand**](spec--tools--cli--info): Disassembly (`--disasm`), API reconstruction (`--api`), and JSON manifest extraction (`--json`).
 - [**`install` Subcommand**](spec--tools--cli--install): Installing `.slxb` and `.slxp` packages into the local store.
+- [**`export` Subcommand**](spec--tools--cli--export): Exporting `.slxp` packages and standalone `.slxb` binaries for distribution.
 - [**`clean` Subcommand**](spec--tools--cli--clean): Cleaning project build artifacts (`build/`) and intermediate caches (`build/.cache/`).
 - [**`uninstall` Subcommand**](spec--tools--cli--uninstall): Removing packages and versions from the local store.
 - [**`list` Subcommand**](spec--tools--cli--list): Listing installed packages with tabular and `--json` formatting.

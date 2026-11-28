@@ -1,10 +1,10 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/wiki/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Atomic Reference Wiki
 
 The Solix Wiki serves as a fast, atomic dictionary and cheat sheet for software engineers, IDE tooling, and compiler developers.
 
-Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/guidelines/authoring-features-and-wiki.md), articles in the wiki are strictly modular, each providing direct root-cause explanations and minimal reproducible examples without deep architectural expositions.
+Per [`GL-0012`](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guidelines/authoring-features-and-wiki.md), articles in the wiki are strictly modular, each providing direct root-cause explanations and minimal reproducible examples without deep architectural expositions.
 
 ---
 
@@ -16,7 +16,7 @@ Exhaustive reference for every diagnostic code emitted by the compiler and virtu
 * [**Parser Errors (`E0101`–`E0200`)**](wiki--errors--parser-errors): Grammar violations, mismatched delimiters, missing semicolons, malformed signatures.
 * [**Binder & Semantic Errors (`E0201`–`E0299`)**](wiki--errors--binder-errors): Type mismatches, undefined symbols, invalid static access (`.` vs `::`), vtable conflicts, missing interface methods.
 * [**Emission Errors (`E0300`–`E0350`)**](wiki--errors--emission-errors): Register overflow, malformed container headers, constant pool exhaustion.
-* [**Runtime Execution Errors (`R0001`–`R0024`)**](wiki--errors--runtime-errors): Stack overflow, null reference dereference, division by zero, invalid cast traps, entrypoint signature mismatches.
+* [**Runtime Execution Errors (`R0000`–`R0027`)**](wiki--errors--runtime-errors): Stack overflow, null reference dereference, division by zero, invalid cast traps, entrypoint signature mismatches.
 
 ### 2. [Built-in Primitive Types (`primitives/`)](wiki--primitives--README)
 All built-in primitive scalar and structural types, memory layouts, ranges, and conversion rules:
@@ -34,7 +34,7 @@ Comprehensive flag descriptions, usage syntax, and output options:
 * [**Package & Scaffolding Commands**](wiki--commands--package-commands): `solix new`, `solix new native`, `solix install`, `solix uninstall`, and `solix list`.
 
 ### 4. [Language Keywords Dictionary (`keywords/`)](wiki--keywords--README)
-Alphabetical reference for all 45+ reserved language keywords across control flow, declarations, modifiers, and expressions.
+Alphabetical reference for all 58 reserved language and primitive type keywords across control flow, declarations, modifiers, and expressions.
 
 ### 5. [Lexical Cheat Sheet](wiki--lexical)
 Tokenization, numeric literals, escape sequences, operators, and comment rules.

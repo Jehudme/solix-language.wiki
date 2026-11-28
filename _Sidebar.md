@@ -1,4 +1,4 @@
-## Solix v3.1.1
+## Solix v3.2.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**
@@ -17,6 +17,7 @@
 * [benchmarks](guide--benchmarks)
 * [build system](guide--build_system)
 * [editors vscode](guide--editors_vscode)
+* [embedding rust api](guide--embedding_rust_api)
 * [packaging and resources](guide--packaging_and_resources)
 * [release](guide--release)
 * [README](wiki--README)

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/tools/cli/install.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/install.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix install` — Package Installation
 
@@ -33,9 +33,6 @@ solix install [<path>] [options]
 | `--vscode` | | Flag | `false` | Discover installed editor CLIs (`code`, `codium`, `cursor`) and automatically install the bundled official Solix extension (`.vsix`). |
 | `--force` | `-f` | Flag | `false` | Force overwrite if package version is already installed in the package store. |
 | `--profile <prof>` | | String | `"release"` | Target build profile when installing from a project directory (`debug`, `release`, or `test`). |
-| `--debug` | | Flag | `false` | Shorthand for `--profile debug`. |
-| `--release` | | Flag | `true` | Shorthand for `--profile release`. |
-| `--test` | | Flag | `false` | Shorthand for `--profile test`. |
 | `--pkg-dir <dir>` | | Path | `~/.solix/packages` | Root directory override for the local package store. Can also be set via `SOLIX_PKG_DIR`. |
 
 ---

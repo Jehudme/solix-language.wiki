@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/tools/cli/doc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/doc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix doc` — Static API Documentation Generator
 
@@ -27,9 +27,9 @@ solix doc [path] [options]
 | Option | Shorthand | Type | Default | Description |
 |---|---|---|---|---|
 | `--output <dir>` | `-o` | Path | `docs/api` | Directory where generated documentation artifacts are written. |
-| `--format <format>` | | String | `"html"` | Output documentation format: `html` (responsive web app) or `markdown` (`md`). |
+| `--format <format>` | `-f` | String | `"html"` | Output documentation format: `html` (responsive web app) or `markdown` (`md`). |
 | `--open` | | Flag | `false` | Automatically opens `index.html` in the user's default web browser upon completion. |
-| `--profile <mode>` | | String | `"debug"` | Target build profile to resolve dependencies and source manifests. |
+| `--profile <mode>` | `-p` | String | `"release"` | Target build profile to resolve dependencies and source manifests. |
 
 ---
 

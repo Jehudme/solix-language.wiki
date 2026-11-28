@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.1.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.1.1/docs/spec/tools/cli/compile.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/compile.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix compile` — Source File Compilation
 
@@ -48,8 +48,11 @@ solix compile package [path] [options]
 | `--static` | | Flag | `false` | Shorthand for static linking mode (`--link static`), merging dependencies into a single self-contained binary. |
 | `--no-verify` | | Flag | `false` | Bypasses dependency cryptographic SHA-256 checksum verification (visible alias `--ignore-checksum`). |
 | `--pkg-dir <dir>` | | Path | `~/.solix/packages` | Root directory override for resolving package dependencies. |
-| `--install` | | Flag | `false` | Automatically installs the compiled binary container into the local package store upon success. |
-| `--force-install` | `-f` | Flag | `false` | Overwrites existing package artifacts when `--install` is active. |
+| `--install` | | Flag | `false` | Automatically installs the compiled binary container into the local package store upon success (alias `--sync`). |
+| `--force-install` | `-f` | Flag | `false` | Overwrites existing package artifacts when `--install` is active (alias `--force`). |
+
+> [!NOTE]
+> `solix compile package [path]` accepts `[path]` (default `.`), `-p/--profile`, `-o/--output`, `--pkg-dir`, `--check`, `--time`, `--metrics`, and `--no-verify`.
 
 ---
 
