@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guide/editors_vscode.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Visual Studio Code Extension Guide
 
@@ -57,7 +57,7 @@ The official Solix Visual Studio Code extension (`editors/vscode`) provides firs
 
 ## 3. Interactive Debugging (DAP 2.0)
 
-The Solix extension features native zero-config `F5` interactive debugging powered by the integrated Solix Debug Adapter (`solix dap`).
+The Solix extension features native zero-config `F5` interactive debugging powered by the integrated Solix Debug Adapter (`solix dap`), loading the compiled `.slxp` package built for the active workspace profile with deterministic interpreter hooks (`JitMode::Off`).
 
 ### 3.1 Integrated Terminal DAP Execution (`solix dap --port <port>`)
 When launching a debug session from VS Code, the extension spawns `solix dap --port <ephemeral_port>` inside a dedicated VS Code Integrated Terminal titled `"Solix Debug"`.

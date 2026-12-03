@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/tools/cli/build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix build` — Project Manifest & Container Build
 
@@ -36,6 +36,13 @@ solix build [path] [options]
 | `--force` | `-f` | Flag | `false` | Overwrites existing installed package when paired with `--install`. |
 | `--check-env` | `--verify-only` | Flag | `false` | Runs Phase 0 pre-flight environment and toolchain verification without compiling or packaging. |
 | `--target <triple>` | | String | `None` | Compiles native projects for one or more comma-separated target triples or `"host"` (also reads `SOLIX_TARGET_TRIPLE`). |
+| `--jit <mode>` | | String | Profile default | Overrides compile-time per-function Cranelift JIT mode (`off`, `tiered`, or `eager`). |
+| `--kind <executable\|library>` | | String | `"executable"` (profile default) | Explicit compilation target kind (`executable` or `library`). |
+| `--embed-ast` | | Flag | Derived from `kind` | Forces embedding `SLXAST01` export AST metadata so downstream packages can import the binary. |
+| `--no-embed-ast` | | Flag | Derived from `kind` | Omits `SLXAST01` export AST metadata from the compiled binary. |
+| `--strip-dead-code` | | Flag | Derived from `kind` + `opt` | Enables pre-emission AST dead-code pruning (requires a valid entrypoint). |
+| `--no-strip-dead-code` | | Flag | Derived from `kind` + `opt` | Disables pre-emission AST dead-code pruning. |
+| `--disasm` | | Flag | Profile default | Forces emission of `<name>.slxasm` bytecode disassembly alongside the built package. |
 
 ---
 

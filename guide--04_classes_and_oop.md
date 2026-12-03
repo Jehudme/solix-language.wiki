@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/04_classes_and_oop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guide/04_classes_and_oop.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Classes and Object-Oriented Programming
 
@@ -450,7 +450,7 @@ public class FileStream {
    }
 
    public class DerivedResource extends BaseResource {
-       public ~DerivedResource() {
+       ~DerivedResource() {
            Console::println("Derived cleaned up");
        }
    }
@@ -493,7 +493,7 @@ When a parent object containing reference-type fields is destroyed, the runtime 
 
 ```solix
 public class Buffer {
-    public ~Buffer() {
+    ~Buffer() {
         Console::println("Buffer memory released");
     }
 }
@@ -505,7 +505,7 @@ public class Worker {
         this.buffer = new Buffer();
     }
 
-    public ~Worker() {
+    ~Worker() {
         Console::println("Worker shutting down");
     }
 }

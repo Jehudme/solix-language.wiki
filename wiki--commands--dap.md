@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/dap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/commands/dap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `dap`
 
@@ -44,8 +44,10 @@ solix dap --port 45678
 
 ---
 
-## 4. Supported DAP Capabilities
+## 4. Supported Targets & DAP Capabilities
 
+* **Target Formats**: Launches single `.slx` source files, `.slxb` bytecode units, `.slxarc` archives, and `.slxp` packaged applications (returning an explicit error for unsupported file extensions, and `[R0008]` if no entrypoint is present).
+* **Deterministic Execution**: Interactive debug sessions explicitly configure `JitMode::Off` so interpreter debug hooks fire deterministically whenever functions include debug source maps (`!source_map.is_empty()`), regardless of build profile name.
 * **Breakpoints**: Line breakpoints with source map coordinate resolution.
 * **Execution Control**: Step into (`F11`), step over (`F10`), step out (`Shift+F11`), pause, and resume (`F5`).
 * **Variable Inspection**: Scope-aware variable evaluation, local registers, object field inspection, and array element indexing.

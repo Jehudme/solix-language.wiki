@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/libraries/solixlib/scaffolding.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/libraries/solixlib/scaffolding.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Standard Library (`solix`) Architecture & Scaffolding
 
@@ -49,6 +49,7 @@ configuration:
 
 profiles:
   release:
+    kind: library
     optimization_level: 3
     inline_threshold: 16
     debug_symbols: false
@@ -63,6 +64,7 @@ profiles:
         docker: true
 
   debug:
+    kind: library
     optimization_level: 0
     inline_threshold: 8
     debug_symbols: true
@@ -80,7 +82,7 @@ profiles:
 
 ## 4. Native Companion Plugin (`natives/solixlib_native`)
 
-The native companion library (`solixlib_native`) builds through `solix build` using the Rust FFI SDK (`solix-ffi`) and outputs platform-indexed shared libraries (`libsolixlib_native.so`, `solixlib_native.dll`, `libsolixlib_native.dylib`) under `build/<profile>/stage/bin/<target_triple>/` before packaging into the `.slxp` archive.
+The native companion library (`solixlib_native`) builds through `solix build` using the Rust FFI SDK (`solix-ffi`) and outputs `__native_*`-prefixed shared libraries (`lib__native_solixlib.so`, `__native_solixlib.dll`, `lib__native_solixlib.dylib`) under `build/.cache/stage/<profile>/bin/<target_triple>/` before packaging into the `.slxp` archive.
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/embedding_rust_api.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guide/embedding_rust_api.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Embedding Solix Compilation and Runtime in Rust
 
@@ -61,11 +61,16 @@ The `solix_compilation::CompilationContext::CompilationOptions` structure contro
 | `dependency_binaries` | `Vec<BinaryProgram>` | Empty | Pre-compiled dependencies linked into the compilation context. |
 | `dependency_specs` | `Vec<DependencyRequirement>` | Empty | Explicit external package requirements resolved via package solver. |
 | `solver` | `Option<Arc<dyn ModuleSolver>>` | `None` | Pluggable module solver for retrieving transitive dependencies. |
-| `entry_point` | `Option<String>` | `None` | Optional explicit entry point function symbol (defaults to `"main"`). |
+| `entry_point` | `Option<String>` | `None` | Optional explicit entry point function symbol (defaults to `None`; `Executable` targets resolve `Main::main` when omitted). |
+| `target_kind` | `TargetKind` | `TargetKind::Executable` | Target kind (`TargetKind::Executable` or `TargetKind::Library`; `Library` builds omit main-entrypoint enforcement). |
 | `link_mode` | `LinkMode` | `LinkMode::Dynamic` | Linking strategy: `LinkMode::Dynamic` (external linking) or `LinkMode::Static` (monolithic binary). |
-| `verify_checksums` | `bool` | `true` | Enforces cryptographic SHA-256 checksum validation on external modules. |
-| `embed_dependency_hashes` | `bool` | `false` | Embeds dependency cryptographic hashes into the emitted binary header. |
+| `verify_checksums` | `bool` | `true` | Enforces cryptographic SHA-256 checksum validation (and embeds dependency hashes for dynamic builds) on external modules. |
+| `debug_symbols` | `bool` | `false` (`Release`) / `true` (`Debug`/`Test`) | Retains function source line maps and local variable debug info in `.slxb`. |
+| `strip_dead_code` | `bool` | Derived | Prunes unreachable local AST declarations before bytecode emission when compiling executable targets. |
+| `jit_mode` | `JitMode` | `JitMode::Tiered` (`Release`) / `JitMode::Off` (`Debug`/`Test`) | Stamps default per-function Cranelift `JitMode` onto compiled functions. |
 | `emit_export_metadata` | `bool` | `true` | Serializes public API AST headers and disassembly maps for external consumption. |
+| `dynamic_libraries` | `Vec<String>` | Empty | Shared native library names staged alongside the compiled binary. |
+| `implicit_link_dependency_binaries` | `bool` | `false` | Controls whether preloaded `dependency_binaries` bypass explicit `import` resolution checks. |
 
 ### Builder Methods for `CompilationOptions`
 
@@ -75,9 +80,12 @@ The `solix_compilation::CompilationContext::CompilationOptions` structure contro
 use solix_compilation::{BuildProfile, CompilationOptions, LinkMode};
 
 let options = CompilationOptions::new()
-    .with_source("main.slx", "fn main() -> int32 { return 42; }")
+    .with_source(
+        "main.slx",
+        "public class Main { public static int32 main() { return 42; } }",
+    )
     .with_profile(BuildProfile::Release)
-    .with_link_mode(LinkMode::SingleBinary)
+    .with_link_mode(LinkMode::Static)
     .with_inline_threshold(12)
     .with_bytecode_optimization(true)
     .with_emit_export_metadata(false);
@@ -93,7 +101,7 @@ The `solix_runtime::RuntimeOptions` structure configures the virtual memory capa
 | :--- | :--- | :--- | :--- |
 | `heap_size` | `usize` | `64 * 1024 * 1024` (64 MB) | Capacity of the byte-addressed dynamic virtual heap in bytes. |
 | `max_call_stack_depth` | `usize` | `65_536` | Maximum call recursion depth before triggering a stack overflow error (`R0003`). |
-| `jit_mode` | `JitMode` | `JitMode::Tiered` | Cranelift JIT mode: `JitMode::Off` (interpreter only), `JitMode::Tiered` (hot functions + loops), or `JitMode::Eager` (all functions on 1st call). |
+| `jit_mode` | `Option<JitMode>` | `None` | Optional global Cranelift JIT override (`Some(JitMode::Off | Tiered | Eager)`); `None` respects each function's compiled `SLXB` v1.1 `JitMode`. |
 | `safe_mode` | `bool` | `false` | When `true`, enforces strict defensive bounds checking; when `false`, runs on the fast dispatch engine. |
 | `track_metrics` | `bool` | `true` | Records instruction counts, JIT compile timings, and heap allocations into `VmTelemetry`. |
 | `sandboxed` | `bool` | `false` | Restricts guest program access to native host libraries and system APIs. |
@@ -137,15 +145,17 @@ use solix_runtime::{JitMode, RuntimeContext, RuntimeOptions, Value, VirtualMachi
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Step 1: Define Solix source code
     let source_code = r#"
-        class Calculator {
-            static fn add(first_val: int32, second_val: int32) -> int32 {
+        public class Calculator {
+            public static int32 add(int32 first_val, int32 second_val) {
                 return first_val + second_val;
             }
         }
 
-        fn main() -> int32 {
-            let result_val: int32 = Calculator::add(15, 27);
-            return result_val;
+        public class Main {
+            public static int32 main() {
+                int32 result_val = Calculator::add(15, 27);
+                return result_val;
+            }
         }
     "#;
 

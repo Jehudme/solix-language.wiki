@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/errors/binder-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# Binder & Semantic Error Codes (`E0201` – `E0299`, `E0315` – `E0323`)
+# Binder & Semantic Error Codes (`E0201` – `E0299`, `E0315` – `E0328`)
 
-This section documents all semantic binding and type-checking diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-compilation/src/phases/binder) and defined in [`BindingError`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-compilation/src/diagnostics/binding.rs).
+This section documents all semantic binding and type-checking diagnostics emitted by [`crates/solix-compilation/src/phases/binder/`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-compilation/src/phases/binder) and defined in [`BindingError`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-compilation/src/diagnostics/binding.rs).
 
 ---
 
@@ -1040,4 +1040,121 @@ This section documents all semantic binding and type-checking diagnostics emitte
   ```solix
   interface AlphaProtocol {}
   interface BetaProtocol extends AlphaProtocol {}
+  ```
+
+---
+
+### `E0324`: Invalid Expression Statement
+* **Cause:** A standalone expression statement evaluates a pure or uninvoked expression (such as a bare function identifier without `()`, a variable name, a literal, an enum variant, or an arithmetic expression) that produces no side effects.
+* **Help:** Only expressions with side effects (calls, assignments, `'++'`/`'--'`, or `'new'`) can be used as standalone statements.
+* **Bad Code:**
+  ```solix
+  void init_audio() {}
+  int32 main() {
+      init_audio; // Missing ()
+      42;         // Pure literal discarded
+      return 0;
+  }
+  ```
+* **Fixed Code:**
+  ```solix
+  void init_audio() {}
+  int32 main() {
+      init_audio();
+      return 0;
+  }
+  ```
+
+---
+
+### `E0325`: Dependency Missing Exported AST Metadata
+* **Cause:** A project attempted to `import` or link against a `.slxb` or `.slxp` dependency that was compiled without embedded `SLXAST01` export AST metadata (`embed_ast: false`), such as a standalone `kind: executable` binary or a `--no-embed-ast` build.
+* **Help:** Recompile `{name}` as a library target (`kind: library` or `--kind library`) or explicitly enable `embed_ast: true` / `--embed-ast`.
+* **Invalid Build Configuration:**
+  ```yaml
+  # dep/manifest.yaml
+  profiles:
+    release:
+      kind: executable # Defaults embed_ast: false
+      optimization_level: 3
+  ```
+* **Fixed Build Configuration:**
+  ```yaml
+  # dep/manifest.yaml
+  profiles:
+    release:
+      kind: library    # Defaults embed_ast: true
+      optimization_level: 3
+  ```
+
+---
+
+### `E0326`: Package Ownership Mismatch
+* **Cause:** A source file declared a `package <name>;` header whose top-level root segment does not match the project's root package (`configuration.name` in `manifest.yaml`, `--name`, or standalone inferred root package).
+* **Help:** Declare `package <root_package>;` or a subpackage `<root_package>.<submodule>;`, or omit the `package` statement to inherit the root package automatically.
+* **Invalid Solix Code (inside root project `my_app`):**
+  ```solix
+  package rogue_pkg;
+
+  public class Helper {
+      public static int32 value() {
+          return 1;
+      }
+  }
+  ```
+* **Fixed Solix Code:**
+  ```solix
+  package my_app.helpers;
+
+  public class Helper {
+      public static int32 value() {
+          return 1;
+      }
+  }
+  ```
+
+---
+
+### `E0327`: Visible Package Conflict
+* **Cause:** Two conflicting builds or incompatible versions claim the same package name in the project's pre-compile visible package dictionary (direct dependencies unioned with unbroken `visibility: public` transitive chains).
+* **Help:** Keep conflicting internal versions isolated as `visibility: private` inside their respective wrapper packages, or align the publicly re-exported dependencies to a single compatible version and content hash.
+* **Conflicting Example (`manifest.yaml` / CLI `--deps`):**
+  ```yaml
+  dependencies:
+    core:
+      version: "1.0.0"
+    bridge:
+      version: "1.0.0" # bridge publicly re-exports core@2.0.0:public
+  ```
+
+---
+
+### `E0328`: Private Dependency Type Leak
+* **Cause:** A `kind: library` package referenced a type defined in a `visibility: private` dependency inside a public API signature (public class/interface member, field, constructor, return type, parameter, base class, implemented interface, or public alias). Downstream consumers cannot name types from hidden private dependencies.
+* **Help:** Either mark the dependency `visibility: public` in `manifest.yaml` (or `--deps <pkg>@<ver>:public`), or encapsulate references to that type strictly inside `private` members and local variables.
+* **Bad Solix Code (when `secret_mod` is `visibility: private`):**
+  ```solix
+  package wrapper_lib;
+  import secret_mod.SecretToken;
+
+  public class Gate {
+      public static SecretToken issue_token() {
+          return new SecretToken(7);
+      }
+  }
+  ```
+* **Fixed Solix Code:**
+  ```solix
+  package wrapper_lib;
+  import secret_mod.SecretToken;
+
+  public class Gate {
+      private SecretToken hidden;
+      public Gate() {
+          this.hidden = new SecretToken(7);
+      }
+      public int32 read_code() {
+          return this.hidden.code;
+      }
+  }
   ```

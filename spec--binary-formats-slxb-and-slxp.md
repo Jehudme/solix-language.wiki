@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/binary-formats-slxb-and-slxp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/binary-formats-slxb-and-slxp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Formal Specification: Binary Formats (`.slxb` & `.slxp`)
 
@@ -8,7 +8,7 @@
 * **Scope:** Bytecode Container & Package Container Layouts (`crates/solix-common/src/bytecode/`, `crates/solix-common/src/project.rs`)
 * **Status:** Final Normative Standard
 * **Governing Guideline:** `docs/guidelines/authoring-specs.md` (GL-0005)
-* **Rust Implementation:** [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-common/src/project.rs)
+* **Rust Implementation:** [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-common/src/project.rs)
 
 ---
 
@@ -21,8 +21,10 @@ Every compiled `.slxb` file consists of a header (fixed 12-byte magic/version/fl
 │ Header (Variable-Length)                               │
 │   • Magic Bytes: b"SLXB" (0x53, 0x4C, 0x58, 0x42)      │
 │   • Version Major (u16: 1)                             │
-│   • Version Minor (u16: 0)                             │
-│   • Target Flags (u32)                                 │
+│   • Version Minor (u16: 1; backward-compatible w/ 0)   │
+│   • Target Flags (u32):                                  │
+│       - Bit 0 (FLAG_KIND_LIBRARY = 1 << 0): library kind │
+│       - Bit 1 (FLAG_HAS_EXPORT_AST = 1 << 1): AST present│
 │   • Entrypoint Specifiers (entry_point_id / symbol) &  │
 │     Static Size (u32)                                  │
 ├────────────────────────────────────────────────────────┤
@@ -38,7 +40,7 @@ Every compiled `.slxb` file consists of a header (fixed 12-byte magic/version/fl
 ├────────────────────────────────────────────────────────┤
 │ Section 5: Compiled Functions                          │
 │   • Parameters, Registers, 64-bit Instructions,        │
-│     Exception Handlers & Source Maps                   │
+│     Exception Handlers, Source Maps & jit_mode (u8)    │
 ├────────────────────────────────────────────────────────┤
 │ Section 6: Metadata & ExportManifest                   │
 │   • Package Name, Version, Description, Dependencies   │
@@ -50,7 +52,7 @@ Every compiled `.slxb` file consists of a header (fixed 12-byte magic/version/fl
 
 ### Strict Validation & Overflow Guarantees
 * **`try_to_bytes()` Checked Encoding**: Validates `u32` section item counts and UTF-8 string byte lengths via `u32::try_from`, returning `EmissionError::CorruptBinaryContainer` cleanly if any container limit or JSON metadata serialization fails instead of truncating with `as u32` or masking errors.
-* **`from_bytes()` Strict Decoding**: Rejects invalid boolean/option flag bytes (`> 1`, expecting strictly `0` or `1`), rejects malformed JSON `Type` descriptors rather than coercing to `Void`, enforces platform `usize` conversions and `MAX_INSTANCE_SIZE_BYTES` (`64 MiB`) class-size sanity limits, and pre-validates capacity via `ByteReader::checked_capacity`.
+* **`from_bytes()` Strict Decoding & Single-Pass Content Digest**: Rejects invalid boolean/option flag bytes (`> 1`, expecting strictly `0` or `1`), rejects invalid `SLXB` v1.1 function `jit_mode` bytes (`> 2`; valid values `0 = Off`, `1 = Tiered`, `2 = Eager`, while legacy `1.0` containers default functions to `Tiered`), rejects malformed JSON `Type` descriptors rather than coercing to `Void`, enforces platform `usize` conversions and `MAX_INSTANCE_SIZE_BYTES` (`64 MiB`) class-size sanity limits, and pre-validates capacity via `ByteReader::checked_capacity`. Both `from_bytes()` and `from_bytes_manifest_only()` compute and cache the raw-byte SHA-256 digest once in `content_sha256`, so `compute_sha256()` returns the cached container digest without re-serializing or double-hashing (while `compute_fresh_sha256()` remains available after in-memory mutations and `sha256_prefix_16()` returns the 16-hex-character symbol identity prefix).
 
 ---
 
@@ -75,9 +77,10 @@ package.slxp (ZIP Container)
 └── resources/                 # Application assets (fonts, images, data files)
 ```
 
-### Root Bytecode Layout
-* The primary compiled program is packaged directly at the root as `binaries.slxb`.
-* Secondary bundled libraries reside under `lib/` as needed.
+### Root Bytecode Layout & Minimal Packaged Manifest
+* The primary compiled program is packaged once directly at the root as `binaries.slxb` (without duplicate `bin/<name>.slxb` copies).
+* `manifest.yaml` inside `.slxp` is pruned to package identity (`configuration`), the single active profile's runtime metadata (`kind`, `entrypoint`, `dependencies`, `dynamic_libraries`), `supported_platforms`, and `native_library_checksums` (stripping unrelated profiles, `sources`, `natives`, hooks, and compile-only optimization flags). `SlxpPackage::inspect` and `SlxpPackage::extract_and_load` parse packaged manifests via `ProjectManifest::from_packaged_yaml_str` so single-profile non-`release` packages (such as `debug` or `test` builds) load cleanly, while retaining read-side fallback for legacy `bin/<name>.slxb` entries in older archives.
+* Secondary bundled library containers (when explicitly bundled in fat/custom archives) reside under `lib/*.slxb`.
 * The VM loads root `binaries.slxb` into runtime memory directly from the package without requiring disk extraction.
 
 ### Native Loader & Isolation Policy

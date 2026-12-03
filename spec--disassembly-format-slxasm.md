@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/disassembly-format-slxasm.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/disassembly-format-slxasm.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Disassembly Format Specification (`.slxasm` / `.slxdasm`)
 
@@ -102,6 +102,19 @@ Each function opens with a metadata header, followed by `.source_id`, optional `
 | `.source_id` | Index into the container source table used for error spans and DAP breakpoints. |
 | `static_base` | Base offset applied to global/static slot accesses for this module when statically linked. |
 | `.handlers:` | Zero-cost exception table mapping protected `[try_start..try_end)` PC spans to `catch` type symbols, catch register (`reg: rK`), target handler `@PC`, and optional `finally: @PC`. |
+
+### 3.1 Canonical Package & `@`-Prefixed Special Symbols
+
+Every intra-binary definition is canonicalized with `"::"` package qualification (`<pkg>::...`), and compiler-generated or special members use reserved `@`-prefixed leaf names so user methods named `constructor`, `destructor`, `init`, etc. cannot collide:
+
+| Construct | Canonical Bytecode Symbol |
+|---|---|
+| Module static initializer | `<pkg>::@init` |
+| Real constructor | `<pkg>::Class::@ctor(<params>)` or `<pkg>::Class::@ctor/0` |
+| Destructor | `<pkg>::Class::@dtor` |
+| Overloaded operator | `<pkg>::Class::@op_<token>` (e.g., `Vector2::@op_+`) |
+| Synthesized lambda / closure | `<pkg>::@lambda_<id>` |
+| External content-addressed call | `<dep_pkg>#<sha256_16>::<Member>(<params>)` |
 
 ---
 

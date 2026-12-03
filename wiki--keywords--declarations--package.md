@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/keywords/declarations/package.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/keywords/declarations/package.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `package`
 
@@ -11,7 +11,7 @@
 | Context | First non-comment statement in a source file |
 | Related | [`import`](wiki--keywords--declarations--import) |
 
-`package` declares the namespace to which all top-level types in the current source file belong. Packages form a hierarchical dot-separated naming scheme that mirrors the file-system directory structure, preventing naming collisions across large projects and third-party libraries. A source file without a `package` declaration belongs to the unnamed default package, which is reserved for small scripts and is inaccessible from named packages.
+`package` declares the namespace to which all top-level types in the current source file belong. Packages form a hierarchical dot-separated naming scheme rooted in the project's declared `package_name` (preventing cross-package hijacking via `E0326` and preventing naming collisions across large projects and third-party libraries). In multi-file projects and `kind: library` targets, the root segment must belong to the enclosing `manifest.yaml` `configuration.name`.
 
 ## 2. Permitted Contexts (Syntax & Grammar)
 
@@ -93,10 +93,9 @@ public class UserRepository {
 
 | Mistake | Compiler Diagnostic |
 |---------|---------------------|
-| `package` declaration not at start of file | **E0430** `'package' declaration must be the first statement in the file` |
-| Multiple `package` declarations in one file | **E0431** `only one 'package' declaration is allowed per source file` |
-| Package name contains uppercase letters (convention warning) | **W0307** `package name segment 'MyApp' should be lowercase` |
-| File path does not match package declaration | **W0308** `file is in directory 'myapp/ui/' but declares package 'solix.myapp.data'` |
+| Declaring a root `package` segment owned by another package or differing from `manifest.yaml` | **E0326** `PackageOwnershipMismatch` |
+| Symbol identifier collides with an imported or declared package namespace segment | **E0321** `SymbolCollidesWithPackage` |
+| `package` declaration placed after other statements or duplicated | **E0101–E0199** Parser syntax/order diagnostic |
 
 ## 6. Related Keywords & Guides
 

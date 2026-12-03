@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/commands/compile-and-build.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `compile` & `build`
 
@@ -33,6 +33,11 @@ solix compile package [path] [options]
 * `--link <dynamic|static>`: Linking mode for dependencies and emission [default: `dynamic`].
 * `--static`: Shorthand flag for static linking mode (`--link static`), bundling all dependencies into one binary.
 * `--no-verify`: Bypasses dependency cryptographic SHA-256 checksum verification (visible alias `--ignore-checksum`).
+* `--jit <off|tiered|eager>`: Overrides compiled per-function `JitMode` stamped into `.slxb` v1.1.
+* `--kind <executable|library>`: Sets target kind (`executable` requires entrypoint & defaults `--no-embed-ast`; `library` allows optional entrypoint & defaults `--embed-ast`).
+* `--embed-ast` / `--no-embed-ast`: Overrides whether `SLXAST01` export AST metadata is embedded into `.slxb` (importing a binary without embedded AST fails with `E0325`).
+* `--strip-dead-code` / `--no-strip-dead-code`: Overrides pre-emission AST dead-code pruning (enabling without a valid entrypoint fails with `E0310`).
+* `--disasm`: Writes human-readable `.slxasm` register VM disassembly alongside the emitted `.slxb`.
 * `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
 * `--install`: Automatically installs compiled binary into package store.
 * `-f, --force-install`: Force overwrites existing packages in store when `--install` is active.
@@ -57,7 +62,7 @@ solix compile source src/main.slx -d math_utils@0.2.0 --static --metrics
 * `-p, --profile <name>`: Target profile (`release`, `debug`, `test`).
 * `-o, --output <path>`: Destination `.slxb` path.
 * `--pkg-dir <dir>`: Package store root directory override.
-* `--check`, `--time`, `--metrics [<format>]`, `--no-verify`: Same behavior as `compile source`.
+* `--check`, `--time`, `--metrics [<format>]`, `--jit <off|tiered|eager>`, `--kind <executable|library>`, `--embed-ast`, `--no-embed-ast`, `--strip-dead-code`, `--no-strip-dead-code`, `--disasm`, `--no-verify`: Same behavior as `compile source`.
 
 ### Upward Manifest Auto-Discovery
 If `solix compile source` or `solix compile package` is executed inside a project tree without explicit `--deps`, `--entry`, or `--name` parameters, it automatically traverses parent directories (up to 12 levels, stopping at `.git` or `$HOME`) to discover `manifest.yaml` (or legacy `manifest.toml`). Dependencies and entry points from `profiles`, and project metadata from `configuration` are inherited automatically.
@@ -84,6 +89,11 @@ solix build [path] [options]
 * `--check-env` / `--verify-only`: Runs only Phase 0 pre-flight environment & toolchain verification without compiling.
 * `--target <triple>`: Compiles native subprojects for a single target triple or `"host"`.
 * `--platform <name>`: Builds all target architectures for the specified platform (`linux`, `windows`, `macos`, or `all`).
+* `--jit <off|tiered|eager>`: Overrides compiled per-function `JitMode` stamped into functions during the build.
+* `--kind <executable|library>`: Overrides profile `kind` (`executable` vs `library`) for this build.
+* `--embed-ast` / `--no-embed-ast`: Overrides profile `embed_ast` behavior.
+* `--strip-dead-code` / `--no-strip-dead-code`: Overrides profile `strip_dead_code` AST pruning.
+* `--disasm`: Forces emission of `build/<profile>/<name>.slxasm` disassembly alongside the package.
 
 ### Project Binary Directory Layout & Native Naming
 * All pre-compiled and built native shared libraries reside under `bin/<target_triple>/`. The legacy `lib/` directory is deprecated and eliminated.

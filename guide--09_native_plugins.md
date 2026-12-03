@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guide/09_native_plugins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native Rust & C Extensions (`native`)
 
@@ -29,7 +29,7 @@ int32 result = MathBridge::fast_add(15, 27);
 
 ## 2. Stable C-ABI: `SolixCValue`
 
-Values are passed across the native boundary using the `SolixCValue` structure (exact size 16 bytes, 8-byte alignment, defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.2.0/ffi/c/include/solix_ffi.h)). Both `solix-ffi` and `solix::ffi` maintain lockstep release versions synchronized by [`prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.2.0/scripts/release/prepare_release_train.py) while keeping `ffi/rust/Cargo.toml` standalone-mountable inside Docker cross containers:
+Values are passed across the native boundary using the `SolixCValue` structure (exact size 16 bytes, 8-byte alignment, defined identically in [`ffi/rust`](https://github.com/Jehudme/solix-language/blob/v3.3.0/ffi/rust/src/value.rs) and [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.3.0/ffi/c/include/solix_ffi.h)). Both `solix-ffi` and `solix::ffi` maintain lockstep release versions synchronized by [`prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.3.0/scripts/release/prepare_release_train.py) while keeping `ffi/rust/Cargo.toml` standalone-mountable inside Docker cross containers:
 
 ```rust
 #[repr(C)]
@@ -73,7 +73,7 @@ solix new native c_bridge --project . --lang c
 Dual-mode layout ensures that:
 * **Outside `solix build`:** `cargo build` / `cargo test` and `cmake` / `ctest` compile your C, C++, or Rust library cleanly with zero Solix dependency.
 * **Inside `solix build`:** Solix automatically detects `Cargo.toml` (passing `--features solix-native` and `SOLIX_NATIVE_BUILD=1`) or `CMakeLists.txt` (passing `-DSOLIX_NATIVE_BUILD=ON` and `SOLIX_NATIVE_BUILD=1`) with zero manual `type` field in `manifest.yaml`.
-* **Standalone `solix-ffi` Crate:** The `solix-ffi` SDK located in `ffi/rust` is packaged as an independent, self-contained crate (version 3.1.1, edition 2024). It can be consumed via Git dependency or local patch in containerized compilation pipelines.
+* **Standalone `solix-ffi` Crate:** The `solix-ffi` SDK located in `ffi/rust` is packaged as an independent, self-contained crate (version 3.2.0, edition 2024). It can be consumed via Git dependency or local patch in containerized compilation pipelines.
 
 ### 3.1. Option A — Rust Native Bridge (`ffi/rust`, `solix-ffi`)
 
@@ -257,7 +257,7 @@ profiles:
   - [FFI Wiki Overview](wiki--ffi--README)
   - [C & C++ SDK Reference (`solix::ffi`)](wiki--ffi--c-cpp-sdk)
   - [Rust SDK Reference (`solix-ffi`)](wiki--ffi--rust-sdk)
-- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.2.0/examples/ffi_dual_backend/README.md)
+- **Live Reference Example**: [Dual-Backend FFI Matrix (`examples/ffi_dual_backend`)](https://github.com/Jehudme/solix-language/blob/v3.3.0/examples/ffi_dual_backend/README.md)
 - **Next Guide**: Learn how to bundle embedded assets and resources in [Packaging & Resources](guide--packaging_and_resources).
 - **Tooling Guide**: Configure your development environment in [VS Code Extension Setup](guide--editors_vscode).
 - **Previous Guide**: Review generics and monomorphization in [08 - Generics & Templates](guide--08_generics_and_templates).

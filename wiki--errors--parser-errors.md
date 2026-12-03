@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/errors/parser-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Parser Error Codes (`E0101` – `E0200`)
 
-This section documents all syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-compilation/src/phases/parser) and defined in [`ParsingError`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-compilation/src/diagnostics/parsing.rs).
+This section documents all syntax diagnostics emitted by [`crates/solix-compilation/src/phases/parser/`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-compilation/src/phases/parser) and defined in [`ParsingError`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-compilation/src/diagnostics/parsing.rs).
 
 ---
 
@@ -499,20 +499,26 @@ This section documents all syntax diagnostics emitted by [`crates/solix-compilat
 * **Help:** Did you mean '{suggestion}'?
 * **Bad Code:**
   ```solix
-  public static int32 main() {
-      whilje(!WindowShouldClose()) {
-          draw_frame();
+  public class Main {
+      public static void init_audio() {}
+      public static int32 main() {
+          whilje (!WindowShouldClose()) {
+              draw_frame();
+          }
+          return 0;
       }
-      return 0;
   }
   ```
 * **Fixed Code:**
   ```solix
-  public static int32 main() {
-      while (!WindowShouldClose()) {
-          draw_frame();
+  public class Main {
+      public static void init_audio() {}
+      public static int32 main() {
+          while (!WindowShouldClose()) {
+              draw_frame();
+          }
+          return 0;
       }
-      return 0;
   }
   ```
 
@@ -774,7 +780,7 @@ This section documents all syntax diagnostics emitted by [`crates/solix-compilat
 ### `E0195`: Invalid Top Level Token
 * **Diagnostic Message:** `Unexpected token at top level: '<token>'`
 * **Variant:** `ParsingError::InvalidTopLevelToken`
-* **Resolution:** Expected package, import, class, interface, enum, or function declaration at top level.
+* **Resolution:** File scope only allows `package`, `import`, `alias`, `class`, `interface`, `enum`, function, or field declarations; move executable statements (`if`, `while`, `for`, calls, assignments) inside `Main::main` or another function.
 
 ---
 

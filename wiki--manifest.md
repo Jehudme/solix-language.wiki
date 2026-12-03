@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/manifest.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `manifest.yaml` Reference Wiki
 
@@ -33,15 +33,10 @@ profiles:
   release:
     entrypoint: Main::main
     optimization_level: 3
-    inline_threshold: 16
-    debug_symbols: false
-    static: true
-    link: static
     sources: *src_dirs
     platforms: *desktop_targets
     pre_compile:
       - cmake --version
-    post_compile: []
     natives:
       renderer_bridge:
         profile: release
@@ -56,10 +51,6 @@ profiles:
   debug:
     entrypoint: Main::main
     optimization_level: 0
-    inline_threshold: 8
-    debug_symbols: true
-    static: false
-    link: dynamic
     sources: *src_dirs
     platforms:
       - host
@@ -74,9 +65,6 @@ profiles:
   test:
     entrypoint: TestRunner::test
     optimization_level: 0
-    inline_threshold: 8
-    debug_symbols: true
-    static: false
     sources:
       - src
       - tests
@@ -118,30 +106,32 @@ Because `manifest.yaml` uses standard YAML 1.2 parsing (`serde-saphyr`), you can
 
 Every profile under `profiles.<profile_name>` is **strictly self-contained**:
 * **Zero inheritance:** `inherits` is rejected with a manifest validation error.
-* Built-in profile names (`release`, `debug`, `test`) receive curated defaults for omitted fields; any custom profile name (such as `cmake_backend` or `rust_backend`) uses the `debug` baseline (`entrypoint: "Main::main"`, `sources: ["src"]`, `platforms: ["host"]`).
+* Omitting `optimization_level` in a declared profile defaults to `0`, and omitted compiler/linker options (`inline_threshold`, `debug_symbols`, `static`, `emit_disassembly`, `jit_mode`, `verify_checksum`) are derived from `optimization_level` (`0..=3`) unless explicitly specified.
+* Built-in profile names (`release`, `debug`, `test`) receive curated structural defaults for `entrypoint`, `sources`, and `platforms`; any custom profile name (such as `cmake_backend` or `rust_backend`) uses the `debug` baseline (`entrypoint: "Main::main"`, `sources: ["src"]`, `platforms: ["host"]`).
 
 #### Profile Fields Reference
 
-| Field | Type | `release` Default | `debug` Default | `test` Default | Description |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `entrypoint` | String | `"Main::main"` | `"Main::main"` | `"TestRunner::test"` | Canonical `Class::method` entrypoint symbol |
-| `optimization_level` | Integer (`0..=3`) | `3` | `0` | `0` | Compiler optimizer level (alias: `opt_level`) |
-| `inline_threshold` | Integer | `16` | `8` | `8` | Max statement count for AST inlining |
-| `debug_symbols` | Boolean | `false` | `true` | `true` | Emits line tables and debug symbols in `.slxb` |
-| `static` | Boolean | `true` | `false` | `false` | Relocates dependencies statically |
-| `link` | `"dynamic"` \| `"static"` | `"static"` | `"dynamic"` | `"dynamic"` | Dependency link mode override |
-| `emit_disassembly` | Boolean | `false` | `false` | `false` | Emits `.slxasm` disassembly artifacts |
-| `warnings_as_errors` | Boolean | `false` | `false` | `false` | Promotes compiler warnings to hard errors |
-| `verify_checksum` | Boolean | `false` (static) / `true` (dynamic) | `false` | `false` | Enforces SHA-256 verification on dependencies (bypassed on static, debug, and test profiles for speed; enforced on dynamic release) |
-| `memory_limit_mb` | Integer | `None` | `None` | `None` | Optional runtime heap cap in MiB |
-| `sources` | List of Strings | `["src"]` | `["src"]` | `["src", "tests"]` | Directories scanned recursively for `.slx` files |
-| `platforms` | List of Strings | `["all"]` | `["host"]` | `["host"]` | Target OS tokens, `<os>-<arch>` pairs, or Rust triples |
-| `pre_compile` | List of Strings | `[]` | `[]` | `[]` | Commands executed sequentially before native & Solix compilation |
-| `post_compile` | List of Strings | `[]` | `[]` | `[]` | Commands executed sequentially after `.slxp` packaging |
-| `dependencies` | Mapping | `{}` | `{}` | `{}` | Profile-scoped dependency requirements |
-| `natives` | Mapping | `{}` | `{}` | `{}` | Auto-detected native subprojects compiled for this profile |
-| `libraries` | List of Strings | `[]` | `[]` | `[]` | Prebuilt native libraries verified in `bin/<target_triple>/` |
-| `dynamic_libraries` | List of Strings | `[]` | `[]` | `[]` | Runtime dynamic shared libraries staged alongside the package |
+| Field | Type | Default / Derivation | Description |
+| :--- | :--- | :--- | :--- |
+| `kind` | `"executable"` \| `"library"` | `"executable"` | Target kind (`executable` requires entrypoint and defaults `embed_ast: false`; `library` defaults `embed_ast: true`, `strip_dead_code: false`). |
+| `entrypoint` | String | `"Main::main"` (`"TestRunner::test"` for `test`, `None` for `library`) | Canonical `Class::method` entrypoint symbol |
+| `embed_ast` | Boolean | Derived (`kind == library`) | Embeds `SLXAST01` export AST metadata so downstream packages can import this binary |
+| `strip_dead_code` | Boolean | Derived (`kind == executable && opt >= 2`) | Prunes unreachable local declarations at the AST stage (fails with `E0310` if no entrypoint exists) |
+| `optimization_level` | Integer (`0..=3`) | `0` | Compiler optimizer level (alias: `opt_level`), driving derived defaults unless overridden |
+| `inline_threshold` | Integer | `0` / `4` / `8` / `16` (`opt 0..=3`) | Max statement count for AST inlining |
+| `debug_symbols` | Boolean | `true` (`opt <= 1`) / `false` (`opt >= 2`) | Emits line tables and debug symbols in `.slxb` |
+| `static` | Boolean | `false` (`opt <= 1`) / `true` (`opt >= 2`) | Relocates dependencies statically |
+| `emit_disassembly` | Boolean | `true` (`opt == 0`) / `false` (`opt >= 1`) | Writes `.slxasm` disassembly artifacts alongside `.slxb` |
+| `jit_mode` | `"off"` \| `"tiered"` \| `"eager"` | `"off"` (`opt == 0`) / `"tiered"` (`opt >= 1`) | Per-function Cranelift JIT mode stamped into `.slxb` v1.1 |
+| `verify_checksum` | Boolean | `opt >= 2 && !static` | Validates and embeds SHA-256 dependency checksums (automatically bypassed when `static: true`) |
+| `sources` | List of Strings | `["src"]` (`["src", "tests"]` for `test`) | Directories scanned recursively for `.slx` files |
+| `platforms` | List of Strings | `["all"]` (`release`) / `["host"]` (`debug`/`test`) | Target OS tokens, `<os>-<arch>` pairs, or Rust triples |
+| `pre_compile` | List of Strings | `[]` | Commands executed sequentially before native & Solix compilation |
+| `post_compile` | List of Strings | `[]` | Commands executed sequentially after `.slxp` packaging |
+| `dependencies` | Mapping | `{}` | Profile-scoped dependency requirements (with `version`, `profile`, `visibility`) |
+| `natives` | Mapping | `{}` | Auto-detected native subprojects compiled for this profile |
+| `libraries` | List of Strings | `[]` | Prebuilt native libraries verified in `bin/<target_triple>/` |
+| `dynamic_libraries` | List of Strings | `[]` | Runtime dynamic shared libraries staged alongside the package |
 
 ---
 
@@ -191,13 +181,14 @@ Entries under `profiles.<name>.natives.<key>` never require a `type` field. Soli
 
 ### 6. `dependencies` Syntax
 
-Dependencies under `profiles.<name>.dependencies` map package name -> metadata or shorthand version string. Version constraints accept exact semver (`"2.0.0"`), minimum/compatible prefixes (`">=2.0.0"`, `"^2.0.0"`, `"~2.0.0"`, `"=2.0.0"`), or wildcard (`"*"`). Unsupported operators such as `=<` are rejected during manifest validation:
+Dependencies under `profiles.<name>.dependencies` map package name -> metadata or shorthand version string. Version constraints accept exact semver (`"2.0.0"`), minimum/compatible prefixes (`">=2.0.0"`, `"^2.0.0"`, `"~2.0.0"`, `"=2.0.0"`), or wildcard (`"*"`). Unsupported operators such as `=<` are rejected during manifest validation. Each entry supports an optional `visibility` field (`private` by default, skipped during serialization when `private`, or `public` to re-export the dependency's types through an unbroken `public` chain; `kind: library` targets fail with `E0328` if a `private` dependency type appears in their public API):
 
 ```yaml
 dependencies:
   solix:
     version: "2.2.1"
     profile: release
+    visibility: public
   local_math:
     version: "0.1.0"
 ```

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/types.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/types.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Type System & Static Semantics
 
@@ -464,10 +464,12 @@ public class Math {
     }
 }
 
-static int32 main() {
-    BinaryOp op = Math::add;
-    int32 result = op(10, 20); // 30
-    return result == 30 ? 0 : 1;
+public class Main {
+    public static int32 main() {
+        BinaryOp op = Math::add;
+        int32 result = op(10, 20); // 30
+        return result == 30 ? 0 : 1;
+    }
 }
 ```
 

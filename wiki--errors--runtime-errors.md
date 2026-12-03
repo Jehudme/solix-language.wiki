@@ -1,8 +1,8 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/errors/runtime-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/errors/runtime-errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Runtime Execution Errors (`R0000` – `R0027`)
 
-This section documents runtime trap codes and execution faults emitted by the Solix Virtual Machine ([`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v3.2.0/crates/solix-runtime/src/exceptions/errors.rs)).
+This section documents runtime trap codes and execution faults emitted by the Solix Virtual Machine ([`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v3.3.0/crates/solix-runtime/src/exceptions/errors.rs)).
 
 ---
 
@@ -16,7 +16,7 @@ This section documents runtime trap codes and execution faults emitted by the So
 | **`R0005`** | 5 | `NullReferenceAccess` | Attempted field read, write, method invocation on null, or throw of a null reference |
 | **`R0006`** | 6 | `InvalidCast` | Object reference downcast failed dynamic type check at runtime |
 | **`R0007`** | 7 | `FunctionNotFound` | Dynamic linker failed to resolve target function index |
-| **`R0008`** | 8 | `EntryPointNotFound` | Compiled container does not define the configured entry point (`Main::main`, `profiles.<profile>.entrypoint`, or `--entry`) |
+| **`R0008`** | 8 | `EntryPointNotFound` | Compiled container does not define an explicit entrypoint (`profiles.<profile>.entrypoint` or `--entry`) and `Main::main` / `main` does not exist (script `<entry_N>` synthesis is unsupported) |
 | **`R0009`** | 9 | `InvalidInstruction` | Executed 64-bit instruction word failed format decoding |
 | **`R0010`** | 10 | `InvalidOpCode` | VM instruction dispatcher encountered unmapped opcode byte |
 | **`R0011`** | 11 | `InvalidFieldOffset` | Field access byte offset exceeds physical object allocation boundary |

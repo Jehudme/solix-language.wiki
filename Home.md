@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Language Documentation Hub
 
@@ -13,10 +13,10 @@ Solix documentation is organized into four user-facing pillars plus contributor 
 | Pillar | Purpose | Target Audience | Entry Point |
 | :--- | :--- | :--- | :--- |
 | **User Guides** | Tutorials covering syntax, OOP, ARC, native FFI, build system, packaging, and editor integration | Application & library developers | [Guides Overview](guide--README) |
-| **Reference Wiki** | Fast dictionary lookups for all keywords, primitive types, CLI commands, and error codes (`E0000`–`R0024`) | Everyday Solix developers & IDE users | [Wiki Overview](wiki--README) |
+| **Reference Wiki** | Fast dictionary lookups for all keywords, primitive types, CLI commands, and error codes (`E0000`–`R0027`) | Everyday Solix developers & IDE users | [Wiki Overview](wiki--README) |
 | **Formal Specifications** | Normative lexical, type, ISA, `.slxasm` disassembly, `.slxb`/`.slxp` container, statement, stdlib, and CLI/LSP contracts | Compiler/VM engineers & tool authors | [Specs Overview](spec--README) |
 | **Architecture Deep Dives** | Internal compiler pipeline phases, binder layout/VTable passes, VirtualHeap allocator, ARC cycle collection, and zero-cost unwinding | Runtime & systems contributors | [Architecture Overview](architecture--README) |
-| **Engineering Guidelines** | Contributor governance, Rust safety (`GL-0011`), testing matrices, branching, and release automation | Repository maintainers & contributors | [Guidelines Overview](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guidelines/README.md) |
+| **Engineering Guidelines** | Contributor governance, Rust safety (`GL-0011`), testing matrices, branching, and release automation | Repository maintainers & contributors | [Guidelines Overview](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guidelines/README.md) |
 
 ---
 

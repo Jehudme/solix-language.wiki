@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/tools/cli/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix new` — Project & Native Subproject Scaffolding
 
@@ -99,8 +99,8 @@ my_app/
 │   ├── x86_64-apple-darwin/.gitkeep
 │   └── aarch64-apple-darwin/.gitkeep
 └── natives/
-    └── __native_my_app/      # Dual-mode native bridge (Cargo or CMake with __native_* prefix)
-        ├── Cargo.toml        # Declares [lib] name = "__native_my_app" and [features] solix-native
+    └── my_app_bridge/        # Dual-mode native bridge (Cargo or CMake)
+        ├── Cargo.toml        # Declares [lib] name = "__native_my_app_bridge" and [features] solix-native
         └── src/lib.rs        # Core Rust API + #[cfg(feature = "solix-native")] bridge
 ```
 
@@ -118,9 +118,6 @@ profiles:
   release:
     entrypoint: Main::main
     optimization_level: 3
-    inline_threshold: 16
-    debug_symbols: false
-    static: true
     sources:
       - src
     platforms:
@@ -136,9 +133,6 @@ profiles:
   debug:
     entrypoint: Main::main
     optimization_level: 0
-    inline_threshold: 8
-    debug_symbols: true
-    static: false
     sources:
       - src
     platforms:
@@ -154,9 +148,6 @@ profiles:
   test:
     entrypoint: TestRunner::test
     optimization_level: 0
-    inline_threshold: 8
-    debug_symbols: true
-    static: false
     sources:
       - src
       - tests

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/wiki/commands/run-and-info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/wiki/commands/run-and-info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Reference: `run` & `info`
 
@@ -28,7 +28,7 @@ solix run source <file.slx> [options] [-- [guest_args...]]
 * `--cycle-budget-us <microseconds>`: Optional incremental time budget per collection step in microseconds.
 * `-v, --verbose`: Prints VM execution summary and heap statistics upon completion.
 * `--safe`: Executes in defensive safe mode with bounds checking and invariant assertions.
-* `--jit <mode>`: Controls the Cranelift JIT compiler (`tiered`, `eager`, or `off`) [default: `tiered`]. Automatically disabled at compile time on `wasm32` and non-`x86_64`/`aarch64` targets.
+* `--jit <mode>`: Optional global Cranelift JIT override (`off`, `tiered`, or `eager`); when omitted, each function follows its compiled `SLXB` v1.1 `JitMode`. Automatically disabled at compile time on `wasm32` and non-`x86_64`/`aarch64` targets.
 * `--metrics [<format>]`: Prints runtime execution telemetry and memory profiling (`text` or `json`).
 * `--no-verify`: Bypasses dependency and native library cryptographic SHA-256 checksum verification (visible alias `--ignore-checksum`).
 * `--pkg-dir <dir>`: Package store root directory override [default: `~/.solix/packages`].
@@ -95,8 +95,9 @@ solix info bin/app.slxb
 # Inspect a package container (manifest, files, native libraries, binaries)
 solix info build/release/my_game.slxp
 
-# Print reconstructed Solix API interface for a library
-solix info ~/.solix/packages/math_utils/1.0.0/math_utils.slxb --api
+# Print reconstructed Solix API interface for an installed or file binary
+solix info math_utils --api
+solix info ~/.solix/packages/math_utils-release@1.0.0/math_utils.slxb --api
 
 # Disassemble bytecode to inspect low-level 64-bit Register VM instructions
 solix info bin/app.slxb --disasm

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/spec/tools/cli/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix info` — Binary & Package Container Inspection
 
@@ -54,6 +54,7 @@ Output:
 Package:          /home/user/.solix/packages/solix-release@3.0.1/solix.slxp
 File Size:        1.5 MB (1572864 bytes)
 SHA-256:          46747ea15ac6f2f15d462438a63fb9ef71581361ab5facca844c97a488d24812
+Target Kind:      library
 Build Profile:    release
 Platforms:        linux-x86_64, macos-arm64, windows-x86_64
 Exported Symbols: 1872
@@ -71,20 +72,20 @@ License:          Apache-2.0
 
 --- Contained Files (3) ---
   • manifest.yaml (size: 335B, compressed: 238B)
-  • bin/solix.slxb (size: 1568252B, compressed: 346873B)
+  • binaries.slxb (size: 1568252B, compressed: 346873B)
   • bin/x86_64-unknown-linux-gnu/libsolixlib_native.so (size: 936336B, compressed: 350746B)
 
 --- Compiled Binaries (1) ---
-  • bin/solix.slxb (profile: release, functions: 1872, classes: 134, static: 25B, SHA-256: 7251b9e23dfbb39087b5e6e8f4f37e9715b697e2f1d8cc395ac67cff6acd2b92)
+  • binaries.slxb (profile: release, functions: 1872, classes: 134, static: 25B, SHA-256: 7251b9e23dfbb39087b5e6e8f4f37e9715b697e2f1d8cc395ac67cff6acd2b92)
 ```
 
 ### 2. Binary Container (`.slxb`) Inspection
 
 When inspecting a standalone `.slxb` container:
-- Displays package metadata, build profile, static storage size, total function count, class definitions, and SHA-256 digest.
+- Displays package metadata, build profile, static storage size, total function count, class definitions, SHA-256 digest, and the content-addressed `Symbol Identity` (`<package>::...#<sha256_prefix_16>`).
 - `--api`: Emits reconstructed public API interface source code.
 - `--disasm`: Disassembles virtual machine instructions.
-- `--json`: Emits raw JSON manifest.
+- `--json`: Emits raw JSON manifest (including `sha256_prefix_16` and `symbol_identity`).
 
 ```bash
 solix info build/release/math_utils.slxb

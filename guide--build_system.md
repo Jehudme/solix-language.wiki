@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.2.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.2.0/docs/guide/build_system.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.3.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.3.0/docs/guide/build_system.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Build System Architecture (`manifest.yaml` & `solix build`)
 
@@ -97,6 +97,15 @@ Specifying an OS name under `platforms` expands automatically to every architect
 | `host` | Current host triple | Native host compiler toolchain |
 
 Set `--target host` (or `SOLIX_TARGET_TRIPLE=host`) during local development to compile only the host architecture, and `SOLIX_NO_AUTO_RUSTUP=1` to disable automatic `rustup target add` installation.
+
+---
+
+## 6. Target Kinds, Optimization Levels & Dependency Visibility
+
+Each profile under `profiles.<name>` derives sensible defaults from `kind` and `optimization_level` (`0..=3`):
+* **`kind`**: `"executable"` (default; requires an `entrypoint` such as `Main::main` and prunes dead local declarations in release builds) or `"library"` (omits entrypoint checks, enables `embed_ast` for `SLXAST01` metadata export, and enforces package ownership `E0326`).
+* **`optimization_level` (`0..=3`)**: Derives `inline_threshold` (`0`/`4`/`8`/`16`), `debug_symbols` (`true` for `0..=1`), `static` (`true` for `>= 2`), `emit_disassembly` (`true` for `0`), `jit_mode` (`"off"` vs `"tiered"`), `strip_dead_code`, and `verify_checksum` (`opt >= 2 && !static`), all individually overridable.
+* **Dependency `visibility`**: Entries default to `"private"` (encapsulated inside your binary/library); setting `visibility: public` re-exports that dependency's public types across package boundaries and validates chains for conflicts (`E0327`) or private leaks (`E0328`).
 
 ---
 
