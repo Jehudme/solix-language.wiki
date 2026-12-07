@@ -1,141 +1,302 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# Semantic Binder Diagnostics (`E0201`–`E0300`, `E0315`–`E0328`)
+# Semantic Binder Diagnostics (`E0201`–`E0299`, `E0315`–`E0328`)
 
 | Field | Value |
 | :--- | :--- |
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | `crates/solix-compilation/src/diagnostics/binding.rs` |
+| **Source Scope** | [`crates/solix-compilation/src/diagnostics/binding.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/diagnostics/binding.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-Complete catalog of semantic analysis, visibility, inheritance, and dependency ownership errors emitted by `BindingError`.
 
-| Code | Rust Variant | Message Template | Remediation |
+Semantic binder diagnostics (`E0201`–`E0299` and `E0315`–`E0328`) are emitted by `BindingError` in `crates/solix-compilation/src/diagnostics/binding.rs` during `BinderPhase` and `DependencyResolutionPhase`. After syntax parsing produces a `ProgramAst`, the semantic binder executes multi-pass resolution across symbol tables, type aliases, class and interface inheritance hierarchies, generic instantiations, method overrides, control-flow reachability, definite initialization, and cross-package dependency boundaries. Any violation of Solix's static type system, visibility model, ARC ownership rules, or package dependency isolation produces a structured `BindingError` bound to the offending `SourceSpan`.
+
+Unlike syntax errors, semantic errors frequently span relationships between two or more declarations—such as an overridden method narrowing visibility (`E0268`), a public library API exposing a type from a `private` dependency (`E0328`), or a static field initializer cycle (`E0319`). Each `BindingError` variant implements `miette::Diagnostic` with a `solix::binder::*` identifier, contextual string parameters naming the exact symbols or types involved, and an actionable `#[help(...)]` hint. For the unified wrapper contract, see [Diagnostic Format](spec--compilation--diagnostics--diagnostic_format); for upstream syntax diagnostics, see [Parser Errors](spec--compilation--diagnostics--parser_errors).
+
+> [!IMPORTANT]
+> Dependency verification diagnostics (`E0289`–`E0291`, `E0325`–`E0328`) enforce Solix's supply-chain and package-isolation guarantees at compile time, preventing tampered artifacts, version conflicts, and private dependency type leaks from reaching [Emission Errors](spec--compilation--diagnostics--emission_errors).
+
+## Binder Error Architecture
+
+`BindingError` enforces `#![forbid(unsafe_code)]` and exposes `error_code(&self) -> &'static str` and `source_span(&self) -> SourceSpan`, along with convenience constructors `undefined_symbol(name, span)` and `type_mismatch(expected, found, span)`. All 113 variants (`E0201`–`E0299` and `E0315`–`E0328`) carry a `SourceSpan` so IDE clients such as [LSP Diagnostics](spec--toolchain--services--lsp--diagnostics) can underline the exact declaration, expression, or import site.
+
+## Thematic Lookup Tables
+
+All 113 binder diagnostics (`E0201`–`E0299`, `E0315`–`E0328`) are grouped into seven thematic categories below, with the exact compiler pass that produces each diagnostic.
+
+### 1. Resolution, Scope, Imports & Aliases
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
 | :--- | :--- | :--- | :--- |
-| **`E0201`** | `UndefinedSymbol` | Undefined symbol '{symbol_name}' | Ensure the symbol is declared or imported into the current scope. |
-| **`E0202`** | `DuplicateSymbol` | Duplicate symbol declaration '{symbol_name}' | Choose a unique identifier or remove the redundant declaration. |
-| **`E0203`** | `TypeMismatch` | Type mismatch: expected '{expected}', found '{found}' | Provide an expression compatible with the expected type or use an explicit cast. |
-| **`E0204`** | `CyclicInheritance` | Cyclic inheritance detected in class '{class_name}' | Break the cyclic dependency in class inheritance. |
-| **`E0205`** | `InvalidBaseClass` | Invalid superclass '{base_name}': {reason} | Fix source or configuration mismatch. |
-| **`E0206`** | `UnimplementedInterfaceMethod` | UnimplementedInterfaceMethod | Inspect compiler/manifest diagnostics. |
-| **`E0207`** | `MethodOverrideMismatch` | Method override mismatch for '{method_name}' in superclass '{super_class}': {reason} | Fix source or configuration mismatch. |
-| **`E0208`** | `PrivateAccessViolation` | PrivateAccessViolation | Inspect compiler/manifest diagnostics. |
-| **`E0209`** | `ProtectedAccessViolation` | ProtectedAccessViolation | Inspect compiler/manifest diagnostics. |
-| **`E0210`** | `CannotAssignToConst` | Cannot assign to immutable or const variable '{variable_name}' | Remove the 'const' modifier if this variable must be mutable. |
-| **`E0211`** | `ReturnOutsideFunction` | Return statement outside function or method | Move this return statement inside a function or method body. |
-| **`E0212`** | `MissingReturn` | Non-void function '{method_name}' must return a value of type '{expected_type}' | Ensure all code paths return an expression matching the declared return type. |
-| **`E0213`** | `ReturnTypeMismatch` | Return type mismatch: expected '{expected}', found '{found}' | Change the returned expression to match the declared return type. |
-| **`E0214`** | `OverloadAmbiguity` | Ambiguous method call '{method_name}' for arguments '({argument_types})' | Disambiguate the call with explicit type casts. |
-| **`E0215`** | `NoMatchingOverload` | No matching overload for '{method_name}' with arguments '({argument_types})' | Verify method argument types or provide a suitable overload. |
-| **`E0216`** | `GenericArityMismatch` | GenericArityMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0217`** | `CannotInstantiateAbstractType` | Cannot instantiate abstract class or interface '{type_name}' | Instantiate a concrete subclass that implements all required methods. |
-| **`E0218`** | `SuperConstructorMustBeFirst` | SuperConstructorMustBeFirst | Inspect compiler/manifest diagnostics. |
-| **`E0219`** | `BreakOrContinueOutsideLoop` | Break or continue statement outside of loop | Break and continue statements can only appear within loop bodies. |
-| **`E0220`** | `InvalidOperatorOverload` | Invalid operator overload '{operator_name}': {reason} | Binary operators require 1 parameter; unary operators require 0 parameters. |
-| **`E0221`** | `NonIndexableType` | Type '{found}' cannot be indexed with array brackets | Array subscript indexing is only valid on arrays and tuples. |
-| **`E0222`** | `NonCallableType` | Type '{found}' cannot be invoked as a function | Only function pointers, methods, and closures can be invoked. |
-| **`E0223`** | `CannotInferType` | Cannot infer type for expression | Provide an explicit type annotation. |
-| **`E0224`** | `AmbiguousImport` | AmbiguousImport | Inspect compiler/manifest diagnostics. |
-| **`E0225`** | `NonConstantCaseValue` | Case switch label must be a compile-time constant expression | Use literal constants or enum variants as case values. |
-| **`E0226`** | `StaticAccessViaDot` | StaticAccessViaDot | Inspect compiler/manifest diagnostics. |
-| **`E0227`** | `InstanceAccessViaScopeResolution` | InstanceAccessViaScopeResolution | Inspect compiler/manifest diagnostics. |
-| **`E0228`** | `InvalidSuperCall` | Keyword 'super' cannot be used in a class with no superclass | Remove the ': super(...)' invocation or specify a base class with 'extends'. |
-| **`E0229`** | `InvalidWeakModifier` | Modifier 'weak' can only be applied to reference types, found '{found}' | Remove 'weak' or change the field to a class or interface reference type. |
-| **`E0230`** | `CircularAlias` | Circular alias detected in '{alias_name}' | Break the cyclic alias chain. |
-| **`E0231`** | `UnresolvedAliasTarget` | Cannot resolve alias target '{target_name}' | Ensure the aliased type exists and is in scope. |
-| **`E0232`** | `CannotResolveImport` | Cannot resolve import '{import_path}': package or symbol not found | Ensure the imported package and symbol exist. |
-| **`E0233`** | `DuplicateLocalVariable` | Duplicate local variable declaration '{name}' | Fix source or configuration mismatch. |
-| **`E0234`** | `DuplicateParameterName` | Duplicate parameter name '{name}' in parameter list | Parameter names within a declaration must be unique. |
-| **`E0235`** | `CannotInheritFromFinalClass` | Cannot inherit from class '{class_name}' | Final classes cannot be extended. |
-| **`E0236`** | `SuperclassMustBeClass` | Type '{found}' cannot be used as a superclass; expected a class | Only classes can be extended via 'extends'. |
-| **`E0237`** | `ImplementedTypeMustBeInterface` | Type '{found}' cannot be used in 'implements' clause; expected an interface | Only interfaces can be implemented via 'implements'. |
-| **`E0238`** | `ArgumentCountMismatch` | Function or method expects {expected} argument(s), but {found} were provided | Provide the exact number of required arguments. |
-| **`E0239`** | `ArgumentTypeMismatch` | Argument {parameter_index} type mismatch: expected '{expected}', found '{found}' | Pass an argument matching the expected parameter type or use an explicit cast. |
-| **`E0240`** | `FieldInitializerTypeMismatch` | FieldInitializerTypeMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0241`** | `MemberAccessOnNonCompositeType` | Cannot access member '{member_name}' on non-composite type '{found}' | Member access '.' is only valid on classes, interfaces, or structs. |
-| **`E0242`** | `SuperConstructorArgumentMismatch` | Super constructor expects {expected} argument(s), but {found} were provided | Provide arguments matching the base class constructor definition. |
-| **`E0243`** | `MainMethodSignatureInvalid` | Invalid entry point signature: {reason} | Fix source or configuration mismatch. |
-| **`E0244`** | `MultipleMainMethodsFound` | Multiple 'main' entry point functions discovered ({count} found across package) | Fix source or configuration mismatch. |
-| **`E0245`** | `DuplicateEnumVariant` | Duplicate variant '{variant_name}' in enum '{enum_name}' | Each variant identifier in an enum must be unique. |
-| **`E0246`** | `EnumExplicitValueNotInteger` | Explicit value for enum variant '{variant_name}' must be an integer, found '{found}' | Enum variant values must evaluate to integer constants. |
-| **`E0247`** | `UnaryOperatorTypeMismatch` | Unary operator '{operator}' cannot be applied to operand of type '{operand_type}' | Apply the unary operator to a compatible operand type. |
-| **`E0248`** | `BinaryOperatorTypeMismatch` | BinaryOperatorTypeMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0249`** | `LogicalConditionNotBoolean` | Conditional expression must evaluate to 'bool', found '{found}' | Ensure loop or if conditions produce boolean values. |
-| **`E0250`** | `ArrayLengthNotInteger` | Array size expression must evaluate to an integer type, found '{found}' | Specify array sizes using integer expressions. |
-| **`E0251`** | `IndexExpressionNotInteger` | Array index expression must evaluate to an integer type, found '{found}' | Subscript index expressions must evaluate to integers. |
-| **`E0252`** | `TupleIndexOutOfRange` | Tuple index {index} out of range for tuple of size {size} | Tuple indices are 0-based and must be less than the tuple element count. |
-| **`E0253`** | `CannotAssignToReadOnly` | Cannot assign to read-only target '{name}' | Target is read-only and cannot be modified. |
-| **`E0254`** | `VoidTypeNotAllowedHere` | Type 'void' is only valid as a return type and cannot be used here | Variables, parameters, and fields cannot be of type 'void'. |
-| **`E0255`** | `UnknownTypeInDeclaration` | Unknown type '{type_name}' in declaration | Ensure the declared type name exists and is imported. |
-| **`E0256`** | `DuplicateFieldDeclaration` | Duplicate field '{field_name}' in class '{class_name}' | Field names within a class must be unique. |
-| **`E0257`** | `DuplicateMethodDeclaration` | Duplicate method '{method_signature}' in class '{class_name}' | Method signatures within a class must be unique. |
-| **`E0258`** | `DuplicateConstructorDeclaration` | Duplicate constructor signature '{constructor_signature}' | Constructor overloads must have distinct parameter lists. |
-| **`E0259`** | `ConstructorChainingCycle` | Constructor chaining cycle detected in constructor '{constructor_name}' | Avoid recursive ': this(...)' constructor delegations. |
-| **`E0260`** | `ThisUsedOutsideInstanceMethod` | ThisUsedOutsideInstanceMethod | Inspect compiler/manifest diagnostics. |
-| **`E0261`** | `SuperUsedOutsideSubclass` | Keyword 'super' can only be used inside subclasses with a declared superclass | Ensure the enclosing class extends a base class before using 'super'. |
-| **`E0262`** | `StaticMethodAccessViaInstance` | StaticMethodAccessViaInstance | Inspect compiler/manifest diagnostics. |
-| **`E0263`** | `InstanceMethodAccessViaStatic` | InstanceMethodAccessViaStatic | Inspect compiler/manifest diagnostics. |
-| **`E0264`** | `AbstractMethodInNonAbstractClass` | Abstract method '{method_name}' declared in non-abstract class '{class_name}' | Declare the enclosing class 'abstract' or provide a method body. |
-| **`E0265`** | `NonAbstractClassMissingAbstractImpl` | NonAbstractClassMissingAbstractImpl | Inspect compiler/manifest diagnostics. |
-| **`E0266`** | `InterfaceFieldNotConstant` | Fields in interfaces must be compile-time constants | Declare interface fields 'const' with compile-time literal initializers. |
-| **`E0267`** | `FinalMethodOverridden` | Cannot override final method '{method_name}' from base class '{base_class}' | Final methods cannot be overridden in derived classes. |
-| **`E0268`** | `NarrowingVisibilityInOverride` | NarrowingVisibilityInOverride | Inspect compiler/manifest diagnostics. |
-| **`E0269`** | `InvalidCastType` | Cannot cast expression of type '{source_type}' to '{target_type}' (unrelated types) | Ensure types are related by inheritance or numeric conversion paths. |
-| **`E0270`** | `InvalidTypeForInstanceOf` | InvalidTypeForInstanceOf | Inspect compiler/manifest diagnostics. |
-| **`E0271`** | `DeadCodeAfterReturnOrThrow` | Unreachable statement detected after return or throw | Remove unreachable statements after unconditional control flow divergence. |
-| **`E0272`** | `UninitializedVariableUsed` | Local variable '{variable_name}' used before being initialized | Initialize local variables before reading their value. |
-| **`E0273`** | `DuplicateAccessModifier` | Duplicate access modifier '{modifier}' | Remove duplicate access modifiers. |
-| **`E0274`** | `ConflictingModifierCombination` | Cannot combine '{modifier1}' and '{modifier2}' modifiers | Remove one of the conflicting modifiers. |
-| **`E0275`** | `ModifierNotApplicableToDeclaration` | Modifier '{modifier}' is not applicable to {declaration_kind} declarations | Remove modifier invalid for this declaration kind. |
-| **`E0276`** | `VirtualOnNonMethod` | Modifier 'virtual' can only be applied to methods inside a class | Remove 'virtual'; only class methods can be virtual. |
-| **`E0277`** | `OverrideOnNonMethod` | Modifier 'override' can only be applied to methods inside a class | Remove 'override'; only class methods can be overrides. |
-| **`E0278`** | `NativeOnNonMethodOrFunction` | Modifier 'native' can only be applied to functions or methods | Remove 'native'; only callable declarations can be native. |
-| **`E0279`** | `InlineOnNonMethodOrFunction` | Modifier 'inline' can only be applied to functions or methods | Remove 'inline'; only callable declarations can be inline. |
-| **`E0280`** | `StaticOnConstructorOrDestructor` | Modifier 'static' cannot be applied to constructors or destructors | Constructors and destructors cannot be declared static. |
-| **`E0281`** | `VisibilityOnDestructor` | Access modifiers cannot be applied to destructors | Destructors have no visibility modifier; remove 'public', 'private', etc. |
-| **`E0282`** | `OverrideWithoutBaseMethod` | Method '{method_name}' marked 'override' does not override any base class method | Ensure the method signature matches a virtual method in a superclass. |
-| **`E0283`** | `OverrideNonVirtualMethod` | OverrideNonVirtualMethod | Inspect compiler/manifest diagnostics. |
-| **`E0284`** | `DestructorInvocationDirect` | Destructors cannot be invoked directly; they are managed automatically | Remove explicit destructor call; ARC cleans up objects automatically. |
-| **`E0285`** | `ExternSymbolMissingSignature` | Extern symbol '{symbol_name}' is missing an explicit type signature | Provide explicit types for extern functions and variables. |
-| **`E0286`** | `ParameterDefaultValueMismatch` | ParameterDefaultValueMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0287`** | `InvalidExpressionInConstantContext` | Expression cannot be evaluated in a constant context: {reason} | Fix source or configuration mismatch. |
-| **`E0288`** | `BitwiseOperatorOnNonInteger` | Bitwise operator '{operator}' can only be applied to integer types, found '{found}' | Fix source or configuration mismatch. |
-| **`E0289`** | `IncompatibleDependencyVersion` | Incompatible dependency version for package '{name}': {reason} | Fix source or configuration mismatch. |
-| **`E0290`** | `ExternalPackageNotFound` | External package '{name}' not found: {reason} | Install the package using 'solix install' or verify the package name. |
-| **`E0291`** | `DependencyChecksumMismatch` | DependencyChecksumMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0292`** | `SwitchClassMissingEqualityOperator` | SwitchClassMissingEqualityOperator | Inspect compiler/manifest diagnostics. |
-| **`E0293`** | `IncompatibleSwitchCaseType` | IncompatibleSwitchCaseType | Inspect compiler/manifest diagnostics. |
-| **`E0294`** | `DuplicateSwitchCaseConstant` | Duplicate case value '{case_value}' detected in switch statement. | Remove or combine duplicate case branches. |
-| **`E0295`** | `InvalidSwitchPatternTarget` | InvalidSwitchPatternTarget | Inspect compiler/manifest diagnostics. |
-| **`E0296`** | `TupleArityMismatchInCase` | TupleArityMismatchInCase | Inspect compiler/manifest diagnostics. |
-| **`E0297`** | `GenericTypeConstraintViolation` | GenericTypeConstraintViolation | Inspect compiler/manifest diagnostics. |
-| **`E0298`** | `CannotThrowNull` | Cannot throw 'null' literal | Throw expressions must evaluate to a non-null instance of an Exception class. |
-| **`E0299`** | `NegativeArrayLength` | Array dimension length cannot be negative | Array length expressions must evaluate to a non-negative integer. |
-| **`E0315`** | `CatchTypeNotException` | Catch clause type '{catch_type}' does not inherit from 'solix.core.Exception' | Catch clauses can only target classes that extend 'solix.core.Exception'. |
-| **`E0316`** | `ThrowTypeNotException` | Throw statement type '{throw_type}' does not inherit from 'solix.core.Exception' | Throw statements can only throw classes that extend 'solix.core.Exception'. |
-| **`E0317`** | `AssertMessageNotString` | Assertion message expression must be of type 'string', found '{found}' | Fix source or configuration mismatch. |
-| **`E0318`** | `GenericInstantiationDepthExceeded` | GenericInstantiationDepthExceeded | Inspect compiler/manifest diagnostics. |
-| **`E0319`** | `CyclicStaticFieldDependency` | Cyclic dependency detected in static field initializers: {cycle_path} | Break the circular dependency between static field initializers. |
-| **`E0320`** | `VirtualCallInDestructorForbidden` | VirtualCallInDestructorForbidden | Inspect compiler/manifest diagnostics. |
-| **`E0321`** | `SymbolCollidesWithPackageName` | SymbolCollidesWithPackageName | Inspect compiler/manifest diagnostics. |
-| **`E0322`** | `InexhaustiveEnumSwitch` | Inexhaustive switch on enum '{enum_name}' requires an explicit 'default' branch | Provide an explicit 'default' case to safely handle arbitrary or cast enum values. |
-| **`E0323`** | `CyclicInterfaceInheritance` | Cyclic inheritance detected in interface '{interface_name}' | Break the cyclic dependency in interface inheritance. |
-| **`E0324`** | `InvalidExpressionStatement` | {message} | Fix source or configuration mismatch. |
-| **`E0325`** | `DependencyMissingExportedAst` | DependencyMissingExportedAst | Inspect compiler/manifest diagnostics. |
-| **`E0326`** | `PackageOwnershipMismatch` | PackageOwnershipMismatch | Inspect compiler/manifest diagnostics. |
-| **`E0327`** | `VisiblePackageConflict` | VisiblePackageConflict | Inspect compiler/manifest diagnostics. |
-| **`E0328`** | `PrivateDependencyTypeLeak` | PrivateDependencyTypeLeak | Inspect compiler/manifest diagnostics. |
+| **`E0201`** | `UndefinedSymbol` | Pass 3 / Monomorphizer | Referenced identifier is not declared in lexical scope, class hierarchy, or imports. |
+| **`E0202`** | `DuplicateSymbol` | Pass 1 / Pass 2 / Pass 3 | Two declarations share the same name within the same namespace or class layout. |
+| **`E0224`** | `AmbiguousImport` | Pass 3 | Unqualified symbol matches multiple imported packages simultaneously. |
+| **`E0230`** | `CircularAlias` | Pass 1 | `alias` definition references itself directly or transitively. |
+| **`E0231`** | `UnresolvedAliasTarget` | Pass 1 | Target type named on the right-hand side of `alias` cannot be resolved. |
+| **`E0232`** | `CannotResolveImport` | Pass 1 | `import` path does not match any local package or visible external dependency. |
+| **`E0245`** | `DuplicateEnumVariant` | Pass 2 | Two variants in the same `enum` declaration share the same name. |
+| **`E0255`** | `UnknownTypeInDeclaration` | Pass 2 / Pass 3 | Declared variable, field, parameter, or return type cannot be resolved. |
+| **`E0319`** | `CyclicStaticFieldDependency` | Post-Pass (`binder.rs`) | Static field initializers form a circular initialization dependency across classes. |
+| **`E0321`** | `SymbolCollidesWithPackageName` | Pass 1 | Top-level declaration name collides with an active package namespace root. |
+
+### 2. Type Checking, Operators & Assignability
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0203`** | `TypeMismatch` | Pass 3 | Expression type is incompatible with the expected target type. |
+| **`E0210`** | `CannotAssignToConst` | Pass 3 | Assignment or compound update targets a `const` variable or field. |
+| **`E0220`** | `InvalidOperatorOverload` | Pass 2 / Pass 3 | Operator overload has invalid parameter arity, signature, or return type. |
+| **`E0221`** | `NonIndexableType` | Pass 3 | Array/index subscript `expr[i]` applied to a non-array, non-string, non-indexable type. |
+| **`E0222`** | `NonCallableType` | Pass 3 | Call syntax `expr(...)` applied to a value that is not a function, method, or lambda. |
+| **`E0240`** | `FieldInitializerTypeMismatch` | Pass 3 | Class or static field initializer expression does not match the field's declared type. |
+| **`E0241`** | `MemberAccessOnNonCompositeType` | Pass 3 | Field or method access attempted on a primitive or non-composite value. |
+| **`E0246`** | `EnumExplicitValueNotInteger` | Pass 2 | Explicit `enum` variant discriminant expression is not an integer literal. |
+| **`E0248`** | `BinaryOperatorTypeMismatch` | Pass 3 | Binary arithmetic, relational, or logical operator applied to incompatible operand types. |
+| **`E0250`** | `ArrayLengthNotInteger` | Pass 3 | Size expression inside `new Type[len]` is not an integer type. |
+| **`E0252`** | `TupleIndexOutOfRange` | Pass 3 | Constant tuple index `t.N` is `>=` the tuple's element count. |
+| **`E0253`** | `CannotAssignToReadOnly` | Pass 3 | Assignment targets a read-only binding, property, or immutable receiver. |
+| **`E0254`** | `VoidTypeNotAllowedHere` | Pass 2 / Pass 3 | `void` used as a variable, field, parameter, array element, or generic argument type. |
+| **`E0269`** | `InvalidCastType` | Pass 3 | `cast(expr, TargetType)` attempts conversion between unrelated classes or incompatible primitive/reference types. |
+| **`E0270`** | `InvalidTypeForInstanceOf` | Pass 3 | Right-hand side of `instanceof` is not a class or interface type. |
+| **`E0286`** | `ParameterDefaultValueMismatch` | Pass 3 | Default parameter expression does not match the parameter's declared type. |
+| **`E0287`** | `InvalidExpressionInConstantContext` | Pass 3 | Non-constant expression used where a compile-time constant is required. |
+| **`E0288`** | `BitwiseOperatorOnNonInteger` | Pass 3 | Bitwise operator (`&`, `|`, `^`, `<<`, `>>`, `>>>`) applied to a non-integer operand. |
+| **`E0299`** | `NegativeArrayLength` | Pass 3 | Constant negative integer supplied as an array allocation length in `new Type[n]`. |
+
+### 3. Inheritance, Overrides, Constructors & Object Lifecycle
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0204`** | `CyclicInheritance` | Pass 2 | Class `extends` hierarchy forms a cycle back to itself. |
+| **`E0205`** | `InvalidBaseClass` | Pass 2 | Class `extends` a non-inheritable target (e.g., enum, interface, primitive, or missing base). |
+| **`E0206`** | `UnimplementedInterfaceMethod` | Pass 2 | Concrete class declares `implements I` but omits a required method from `I`. |
+| **`E0207`** | `MethodOverrideMismatch` | Pass 2 | `override` method's parameter or return types do not match the superclass method. |
+| **`E0217`** | `CannotInstantiateAbstractType` | Pass 3 | `new Type(...)` targets an `abstract` class or an `interface`. |
+| **`E0218`** | `SuperConstructorMustBeFirst` | Pass 3 | `: super(...)` invocation appears after other statements in a constructor body. |
+| **`E0228`** | `InvalidSuperCall` | Pass 3 | `super` used inside a class with no declared superclass. |
+| **`E0235`** | `CannotInheritFromFinalClass` | Pass 2 | Class attempts to `extends` a class marked `final`. |
+| **`E0237`** | `ImplementedTypeMustBeInterface` | Pass 2 | Type specified in an `implements` clause is not an `interface`. |
+| **`E0242`** | `SuperConstructorArgumentMismatch` | Pass 3 | `: super(...)` call supplies the wrong number or types of arguments for the base constructor, or omits `: super(...)` when the base class has no zero-argument constructor. |
+| **`E0264`** | `AbstractMethodInNonAbstractClass` | Pass 2 | Non-`abstract` class declares an `abstract` method. |
+| **`E0265`** | `NonAbstractClassMissingAbstractImpl` | Pass 2 | Concrete (non-`abstract`) class fails to implement an inherited `abstract` method. |
+| **`E0267`** | `FinalMethodOverridden` | Pass 2 | Subclass attempts to override a base method marked `final`. |
+| **`E0282`** | `OverrideWithoutBaseMethod` | Pass 2 | Method marked `override` does not match any method in its superclass chain. |
+| **`E0283`** | `OverrideNonVirtualMethod` | Pass 2 | Method marked `override` targets a base method not declared `virtual`. |
+| **`E0284`** | `DestructorInvocationDirect` | Pass 3 | User code invokes `~ClassName()` explicitly instead of letting ARC manage destruction. |
+| **`E0320`** | `VirtualCallInDestructorForbidden` | Pass 3 | Destructor calls a `virtual` or `override` method on `this` during object teardown. |
+| **`E0323`** | `CyclicInterfaceInheritance` | Pass 2 | Interface superinterface hierarchy forms a cycle. |
+
+### 4. Modifiers, Visibility & Static/Instance Dispatch
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0208`** | `PrivateAccessViolation` | Pass 3 | External scope accesses a `private` member of another class. |
+| **`E0209`** | `ProtectedAccessViolation` | Pass 3 | Unrelated class accesses a `protected` member outside the declaring hierarchy. |
+| **`E0226`** | `StaticAccessViaDot` | Pass 3 | Static member accessed with `.` instead of Solix's mandatory `::` scope operator. |
+| **`E0227`** | `InstanceAccessViaScopeResolution` | Pass 3 | Instance member accessed with `::` instead of instance `.` member access. |
+| **`E0229`** | `InvalidWeakModifier` | Pass 2 | `weak` modifier applied to a primitive or value-type field instead of a reference type. |
+| **`E0260`** | `ThisUsedOutsideInstanceMethod` | Pass 3 | `this` referenced in a `static` method or package-level free function. |
+| **`E0263`** | `InstanceMethodAccessViaStatic` | Pass 3 | Instance method invoked statically via `Class::method()` without an object receiver. |
+| **`E0268`** | `NarrowingVisibilityInOverride` | Pass 2 | Overriding method reduces access visibility relative to the base method. |
+| **`E0274`** | `ConflictingModifierCombination` | Pass 2 | Mutually exclusive modifiers combined (e.g., `abstract` + `final`, `static` + `virtual`). |
+| **`E0275`** | `ModifierNotApplicableToDeclaration` | Pass 2 | Modifier cannot be applied to the target declaration kind. |
+| **`E0276`** | `VirtualOnNonMethod` | Pass 2 | `virtual` applied to a field, class, or free function instead of a class method. |
+| **`E0277`** | `OverrideOnNonMethod` | Pass 2 | `override` applied to a declaration other than a class method. |
+| **`E0278`** | `NativeOnNonMethodOrFunction` | Pass 2 | `native` applied to a declaration other than a function or method. |
+
+### 5. Control Flow, Dataflow, Switch & Exceptions
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0211`** | `ReturnOutsideFunction` | Pass 3 | `return` statement appears outside any function, method, constructor, or lambda. |
+| **`E0212`** | `MissingReturn` | Pass 3 | Non-`void` function or method has a reachable path that exits without `return`/`throw`. |
+| **`E0213`** | `ReturnTypeMismatch` | Pass 3 | `return` expression type does not match the enclosing function's return type. |
+| **`E0219`** | `BreakOrContinueOutsideLoop` | Pass 3 | `break` or `continue` appears outside any enclosing loop (or `switch` for `break`). |
+| **`E0225`** | `NonConstantCaseValue` | Pass 3 | `switch` `case` expression cannot be evaluated as a compile-time constant. |
+| **`E0243`** | `MainMethodSignatureInvalid` | Post-Pass (`binder.rs`) | Entry point `main` does not return `void`/`int32` or has params other than `()` / `(string[])` / `(char[][])`. |
+| **`E0244`** | `MultipleMainMethodsFound` | Post-Pass (`binder.rs`) | More than one `main` entry point declared across the package. |
+| **`E0272`** | `UninitializedVariableUsed` | Pass 3 | Local variable read before being definitely initialized on all incoming paths. |
+| **`E0292`** | `SwitchClassMissingEqualityOperator` | Pass 3 | `switch` on a class instance uses value cases without `operator ==` or `operator !=`. |
+| **`E0293`** | `IncompatibleSwitchCaseType` | Pass 3 | `case` expression type is incompatible with the `switch` discriminant type. |
+| **`E0294`** | `DuplicateSwitchCaseConstant` | Pass 3 | Two `case` arms in the same `switch` match the same constant value. |
+| **`E0295`** | `InvalidSwitchPatternTarget` | Pass 3 | `case instanceof T:` target is not a class, interface, or tuple type. |
+| **`E0296`** | `TupleArityMismatchInCase` | Pass 3 | Tuple destructuring `case` pattern arity does not match the discriminant tuple arity. |
+| **`E0298`** | `CannotThrowNull` | Pass 3 | `throw null;` attempts to throw a null literal. |
+| **`E0315`** | `CatchTypeNotException` | Pass 3 | `catch (T e)` type `T` does not inherit from `solix.core.Exception`. |
+| **`E0316`** | `ThrowTypeNotException` | Pass 3 | `throw expr;` operand type does not inherit from `solix.core.Exception`. |
+| **`E0317`** | `AssertMessageNotString` | Pass 3 | Optional second message argument of `assert(cond, msg)` is not `string`. |
+| **`E0322`** | `InexhaustiveEnumSwitch` | Pass 3 | `switch` over an `enum` neither covers every variant nor supplies a `default:` branch. |
+| **`E0324`** | `InvalidExpressionStatement` | Pass 3 | Pure side-effect-free expression (e.g., `tick;` or `a + b;`) used as a standalone statement. |
+
+### 6. Generics, Overloads & Call Resolution
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0214`** | `OverloadAmbiguity` | Pass 3 | Multiple overload candidates match the call's argument types equally well. |
+| **`E0215`** | `NoMatchingOverload` | Pass 3 | No declared overload matches the supplied argument count and types. |
+| **`E0216`** | `GenericArityMismatch` | Monomorphizer | Generic class/interface/function instantiated with the wrong number of type arguments. |
+| **`E0238`** | `ArgumentCountMismatch` | Pass 3 | Call supplies fewer or more arguments than the callee's parameter list allows. |
+| **`E0239`** | `ArgumentTypeMismatch` | Pass 3 | Specific positional argument type does not match the callee's parameter type. |
+| **`E0297`** | `GenericTypeConstraintViolation` | Monomorphizer | Type argument fails to satisfy the generic parameter's interface/class constraint. |
+| **`E0318`** | `GenericInstantiationDepthExceeded` | Monomorphizer | Recursive generic instantiation exceeds the monomorphizer's maximum nesting depth. |
+
+### 7. Dependencies, Package Ownership & Supply Chain
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0289`** | `IncompatibleDependencyVersion` | Dependency Phase | Installed package versions do not satisfy the required SemVer major/medium/minor bound. |
+| **`E0290`** | `ExternalPackageNotFound` | Dependency Phase | Declared dependency or `extern import` package is not found in the local package store. |
+| **`E0291`** | `DependencyChecksumMismatch` | Dependency Phase | Resolved dependency `.slxb` SHA-256 digest does not match the pinned hash. |
+| **`E0325`** | `DependencyMissingExportedAst` | Dependency Phase | Imported `.slxb`/`.slxp` dependency lacks embedded `SLXAST01` / export AST metadata. |
+| **`E0326`** | `PackageOwnershipMismatch` | Pass 1 | File's `package` declaration does not match or reside under the manifest's root package. |
+| **`E0327`** | `VisiblePackageConflict` | Dependency Phase | Two differing builds or major versions of the same package are simultaneously visible. |
+| **`E0328`** | `PrivateDependencyTypeLeak` | Post-Pass (`binder.rs`) | Public member of a `TargetKind::Library` exposes a type from a `private` dependency. |
+
+## Notable Semantic Diagnostics & Minimal Examples
+
+The subsections below provide minimal failing `.slx` snippets and fixes for subtle semantic errors.
+
+### `E0204` — `CyclicInheritance`
+
+Pass 2 topologically sorts class hierarchies before calculating `ClassLayout` field offsets and `vtable` slots. Any cycle in `extends` makes instance size unbounded and fails immediately.
+
+```solix
+class A extends B {}   // E0204: Cyclic inheritance detected in class 'A'
+class B extends A {}
+```
+
+**Fix:** Break the cycle using composition or a shared `interface`.
+
+### `E0214` — `OverloadAmbiguity`
+
+When two overloads are equally specific for a call's argument types (such as a `null` literal matching two unrelated reference overloads), the binder refuses to guess.
+
+```solix
+class Printer {
+    public void print(string message) {}
+    public void print(int32[] nums) {}
+}
+
+void demo(Printer printer) {
+    printer.print(null);                // E0214: ambiguous between print(string) and print(int32[])
+    printer.print(cast(null, string));  // OK: explicit target type disambiguates overload
+}
+```
+
+### `E0226` & `E0227` — Strict `::` vs `.` Dispatch Separation
+
+Solix strictly separates static lookup (`::`) from instance member access (`.`) so readers can distinguish class-level storage/dispatch from heap-instance dereferences without inspecting declarations.
+
+```solix
+class Counter {
+    public static int32 total = 0;
+    public int32 value = 1;
+}
+
+void demo(Counter counter) {
+    int32 total_count = counter.total;   // E0226: StaticAccessViaDot -> use Counter::total
+    int32 current_val = Counter::value;  // E0227: InstanceAccessViaScopeResolution -> use counter.value
+}
+```
+
+### `E0272` — `UninitializedVariableUsed`
+
+Pass 3 tracks `tracked_locals` and `initialized_locals` across control-flow branches. Reading a local that is only assigned along one branch of an `if` without an `else` triggers `E0272`.
+
+```solix
+int32 compute(bool flag) {
+    int32 result;
+    if (flag) {
+        result = 10;
+    }
+    return result;   // E0272: 'result' may be uninitialized when flag == false
+}
+```
+
+**Fix:** Initialize `int32 result = 0;` at declaration or assign `result` in every branch (including `else`).
+
+### `E0292` — `SwitchClassMissingEqualityOperator`
+
+Value-matching `case` arms in a `switch` over a class instance lower to `operator ==` comparisons. Classes that do not define `operator ==` (or `operator !=`) cannot be matched by value in `switch`.
+
+```solix
+class Point { public int32 coord_x; }
+
+void classify(Point point, Point origin) {
+    switch (point) {
+        case origin: { break; }  // E0292: Point lacks 'operator ==' / 'operator !='
+        default: { break; }
+    }
+}
+```
+
+**Fix:** Implement `public bool operator ==(Point other)` on `Point`, or use type-pattern cases (`case instanceof SubPoint:`).
+
+### `E0319` — `CyclicStaticFieldDependency`
+
+After Pass 3, `validate_static_field_dependencies` builds a dependency graph of `Class::field` references inside static field initializers so runtime `@init` order is well-defined.
+
+```solix
+class Alpha { public static int32 seed_a = Beta::seed_b + 1; }  // E0319: cycle Alpha::seed_a -> Beta::seed_b -> Alpha::seed_a
+class Beta { public static int32 seed_b = Alpha::seed_a + 1; }
+```
+
+**Fix:** Initialize at least one static field with a constant or defer initialization into an explicit init method.
+
+### `E0322` — `InexhaustiveEnumSwitch`
+
+Switching on an `enum` value requires either an explicit `case` for every variant declared by the `enum` or a `default:` branch.
+
+```solix
+enum Color { Red, Green, Blue }
+
+int32 code(Color c) {
+    switch (c) {
+        case Color::Red:   { return 1; }
+        case Color::Green: { return 2; }
+        // E0322: missing Color::Blue and no 'default:' branch
+    }
+}
+```
+
+### `E0327` — `VisiblePackageConflict`
+
+During Phase 1 dependency expansion, if two `public` dependency chains expose incompatible major versions or differing SHA-256 builds of the same package name in `CompilationContext::visible_packages`, the compiler emits `E0327`. See the diamond-graph diagram in [Package Version Solver](spec--compilation--dependency_system--solver).
+
+**Fix:** Keep internal transitive dependencies `visibility: private` (the default) in `manifest.yaml`, or align both upstream libraries onto a single compatible version of the shared dependency.
+
+### `E0328` — `PrivateDependencyTypeLeak`
+
+When compiling a `TargetKind::Library` package, every type appearing in a `public` class's `extends`/`implements` clauses, `public` fields, or `public` method signatures is audited by `validate_library_public_api_visibility`.
+
+```solix
+// In manifest.yaml: internal-codec has default visibility: private
+import internal_codec::Token;
+
+public class ApiClient {
+    public Token parse(string raw) {   // E0328: public signature leaks private dep 'internal_codec'
+        return Token::from(raw);
+    }
+}
+```
+
+**Fix:** Either promote `internal-codec` to `visibility: public` in `manifest.yaml` (via `solix add internal-codec --visibility public`), or restrict `parse` / wrap `Token` behind a `private` helper so the public library API only exposes owned or `public`-dependency types.
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [Diagnostics Index](spec--compilation--diagnostics--README) — Parent diagnostics index.
+- [Diagnostics Index](spec--compilation--diagnostics--README) — Lists all compiler diagnostic categories and code ranges.
+- [Diagnostic Format](spec--compilation--diagnostics--diagnostic_format) — Specifies `CompilationDiagnostic::Bind`, `SourceSpan` mapping, and `Display` hygiene rules.
+- [Parser Errors](spec--compilation--diagnostics--parser_errors) — Documents upstream syntax and literal validation errors (`E0101`–`E0200`).
+- [Emission Errors](spec--compilation--diagnostics--emission_errors) — Documents downstream bytecode emission and container errors (`E0301`–`E0314`, `E9001`).
+- [Binder Index](spec--compilation--pipeline--binder--README) — Maps Pass 1, Pass 2, Pass 3, and post-pass checks to the diagnostics in this catalog.
 
 ### Used By / Referenced From
-- [Diagnostics Index](spec--compilation--diagnostics--README) — Parent diagnostics index.
-- [LSP Diagnostics](spec--toolchain--services--lsp--diagnostics) — IDE error links.
+- [Diagnostics Index](spec--compilation--diagnostics--README) — Indexes `E0201`–`E0299` and `E0315`–`E0328` under the semantic binder subsystem.
+- [Visibility Rules](spec--compilation--project_config--visibility_rules) — References `E0327` and `E0328` for transitive package visibility enforcement.
+- [LSP Diagnostics](spec--toolchain--services--lsp--diagnostics) — Maps `E0201`–`E0328` codes to IDE diagnostic entries and documentation links.

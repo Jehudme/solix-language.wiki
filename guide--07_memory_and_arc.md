@@ -1,11 +1,21 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/guide/07_memory_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/guide/07_memory_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 07. Memory Management & ARC
 
 > [!TIP]
-> Solix frees objects deterministically using Automatic Reference Counting (`~ClassName()`) without stop-the-world GC pauses, paired with `weak` fields to break cyclic graphs. See [Runtime Architecture](architecture--runtime) and [ARC Spec](spec--runtime--memory--arc).
+> Solix frees heap objects deterministically using Automatic Reference Counting (ARC) without stop-the-world garbage collection pauses. This tutorial walks through deterministic destructors (`~ClassName()`) and `weak` back-references for cyclic object graphs; for the full heap and reference-counting design, see [Runtime Architecture](architecture--runtime).
 
-## Deterministic Ownership & `weak` Back-References
+## 1. Deterministic Ownership & `~ClassName()`
+
+Every class instance in Solix is allocated on the managed heap and tracked by a strong reference count. When a local variable goes out of scope, is reassigned, or is popped during stack unwinding, the virtual machine decrements its reference count immediately. Once an object's strong count reaches zero, its destructor (`~ClassName()`) executes deterministically before the backing memory is reclaimed.
+
+Because destructors are invoked automatically by the runtime rather than called directly by user code, Solix forbids access modifiers, `static`, and parameters on `~ClassName()`. If you want the exact byte layout of object headers and reference-count transitions, read the [ARC Memory Model](spec--runtime--memory--arc) and the [Destructor Specification](spec--language--statements--declarations--destructor).
+
+## 2. Breaking Reference Cycles with `weak`
+
+Strong references keep an object alive for as long as at least one owner points to it. In parent-child trees, doubly linked lists, or observer graphs, two objects holding strong references to each other would never reach a zero count on scope exit.
+
+Marking a back-reference field with `weak` instructs the compiler and VM not to increment the target's strong reference count when assigning to that field. In the example below, `root.child_node` holds a strong owning reference to `child`, while `child.parent_node` holds a `weak` non-owning back-reference to `root`, breaking what would otherwise be a strong parent-child cycle so both `Node` instances are reclaimed cleanly when `main` returns:
 
 ```solix
 package guide.arc_demo;
@@ -14,6 +24,7 @@ import solix.io.Console;
 
 public class Node {
     public string label;
+    public Node child_node;
     public weak Node parent_node;
 
     public Node(string node_label) {
@@ -29,13 +40,15 @@ public class Main {
     public static int32 main() {
         Node root = new Node("root");
         Node child = new Node("child");
+        root.child_node = child;
         child.parent_node = root;
-        return 0; // child and root destructors run deterministically on scope exit
+        return 0; // Strong root -> child link and weak child -> root link break the cycle cleanly
     }
 }
 ```
 
----
+> [!NOTE]
+> A `weak` field automatically becomes `null` if the referenced object is reclaimed first, preventing dangling-pointer reads. See the [`weak` Modifier Specification](spec--language--modifiers--weak) for zeroing semantics and cycle-breaking rules.
 
 ## Next & Further Reading
 - Next Tutorial: [Error Handling](guide--08_error_handling)

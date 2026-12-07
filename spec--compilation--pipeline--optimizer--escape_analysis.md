@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/compilation/pipeline/optimizer/escape_analysis.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/compilation/pipeline/optimizer/escape_analysis.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # ARC Escape Analysis (`escape_analysis.rs`)
 
@@ -7,22 +7,48 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | `crates/solix-compilation/src/phases/optimizer/escape_analysis.rs` |
+| **Source Scope** | [`crates/solix-compilation/src/phases/optimizer/escape_analysis.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/optimizer/escape_analysis.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-Identifies non-escaping local temporaries and ownership transfers (`FLAG_MOVE`) to eliminate redundant `IncRef`/`DecRef` cycles.
 
-## Pass Contract
-* Identifies non-escaping local temporaries and ownership transfers (`FLAG_MOVE`) to eliminate redundant `IncRef`/`DecRef` cycles.
+`escape_analysis.rs` (`crates/solix-compilation/src/phases/optimizer/escape_analysis.rs`) implements flow-sensitive escape classification, Scalar Replacement of Aggregates (SRA) for non-escaping plain-old-data (`POD`) objects, and Automated Reference Counting (ARC) elision on compiled bytecode functions. It executes as the opening stage of [`BytecodeOptimizerPhase`](spec--compilation--pipeline--optimizer--bytecode_optimizer) whenever `CompilationOptions::bytecode_optimization` is enabled, precomputing lightweight constructor and getter summaries across all functions in parallel via `EscapeFunctionSummaries::from_functions`.
+
+Because Solix manages heap objects through deterministic ARC rather than a tracing-only collector, eliminating unnecessary heap allocations and reference-count traffic yields immediate latency and throughput gains. When escape analysis proves that a newly allocated `POD` class instance never leaves the current function frame, `apply_scalar_replacement` decomposes its fields into local scalar registers and removes the `AllocObject` instruction entirely. For heap references that remain allocated, `apply_arc_elision` and downstream `FLAG_MOVE` fusion strip redundant `IncRef`/`DecRef` pairs along verified non-escaping paths.
+
+> [!NOTE]
+> `EscapeFunctionSummaries::from_functions` runs in parallel with Rayon across the function table, avoiding full `CompiledFunction` table clones before per-function optimization begins in [`BytecodeOptimizerPhase`](spec--compilation--pipeline--optimizer--bytecode_optimizer).
+
+## Escape Classification & Instruction Sinks
+
+`classify_allocations` scans each `AllocObject` instruction and assigns its target register one of three `EscapeCategory` states: `NoEscape` (strictly local to the function frame and eligible for SRA), `ArgEscape` (passed only to non-escaping or borrowed parameters), or `GlobalEscape` (must remain heap-allocated). Before tracing dataflow, `classify_allocations` filters out non-`POD` classes: any class with a `destructor_id`, a `base_vtable_id`, a non-empty `itable`, or any `reference_field_offsets` or `weak_field_offsets` is immediately marked `GlobalEscape`. Allocations enclosed by backward-jump loops when the function has non-empty `exception_handlers` are also conservatively marked `GlobalEscape`.
+
+For surviving `POD` candidates, forward CFG dataflow tracks register aliases and invokes `evaluate_instruction_escape` at every instruction. An alias triggers `GlobalEscape` if it is returned (`ReturnValue`), thrown (`Throw`), stored into an object field (`SetField`, `SetFieldI32`, `SetFieldF64`), stored into an array (`SetArray`), written to a static slot (`SetStatic`, `SetStaticDirect`, `SetStaticGlobal`), passed to dynamic or external calls (`CallVirtual`, `CallInterface`, `CallVirtualDirect`, `CallExtern`, `CallNativeDirect`), captured in a closure (`PackClosure`), or inspected by runtime type checks (`Instanceof`, `CastCheck`, `TupleInstanceof`).
+
+## Scalar Replacement of Aggregates (SRA)
+
+`apply_scalar_replacement` runs in a fixed-point loop over `NoEscape` allocations ordered by program counter, invoking `try_scalar_replace_one` until no further replacements succeed. To eliminate constructor and accessor overhead without interprocedural aliasing hazards, `EscapeFunctionSummaries` pre-identifies pure forwarding constructors (`analyze_forwarding_constructor`, which contain only `SetField` from parameter registers to `this` plus `Mov`/`Nop`/`Return`) and pure single-field getters (`analyze_forwarding_getter`, which contain only `GetField` from `this`, optional `IncRef`/`Mov`, and `ReturnValue` with no exception handlers).
+
+Before mutating any instruction, `try_scalar_replace_one` pre-validates all constructor argument producers, forwarding getter calls, and direct `GetField`/`SetField` accesses within the allocation's enclosing loop or function bounds. Once validated, the `AllocObject`, constructor `CallDirect`, and field-access instructions are rewritten to read and write dedicated scalar registers, completely eliminating heap allocation and stack-to-heap marshaling for temporary `POD` structs and wrappers.
+
+## Non-Escaping ARC Elision & Ownership Transfer
+
+After scalar replacement, `apply_arc_elision` removes paired `IncRef` and `DecRef` instructions on non-escaping local aliases. Starting from each `IncRef`, the pass scans forward up to `48` instructions (`start_index + 1..min(start_index + 48, instruction_count)`) looking for a matching `DecRef` on the same register. It permits forward conditional branch diamonds provided all forward targets remain within the window and no external jump lands inside the span (`collect_arc_branch_targets`), but aborts if it encounters `Return`, `ReturnValue`, `Exit`, `Throw`, `Switch`, backward branches, or any call or heap-mutation opcode that could alias or release the referenced object.
+
+To eliminate additional ARC traffic on escaping stores, [`BytecodeOptimizerPhase`](spec--compilation--pipeline--optimizer--bytecode_optimizer) complements `apply_arc_elision` with `FLAG_MOVE` (`0x80`) store fusion: when a `SetField` or `SetArray` storing a reference register is immediately followed by a `DecRef` of that same register, the optimizer sets `FLAG_MOVE` on the store instruction and removes the trailing `DecRef`, transferring ownership directly into the heap slot without an intermediate decrement.
+
+> [!IMPORTANT]
+> `apply_arc_elision` never elides `IncRef`/`DecRef` across function calls, exception-throwing boundaries, or external branch targets, preserving deterministic destruction order for classes with `~ClassName()` destructors.
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [Optimizer Index](spec--compilation--pipeline--optimizer--README) — Parent optimizer group.
-- [Optimization Presets](spec--compilation--project_config--optimization_presets) — Preset thresholds.
+- [Optimizer Index](spec--compilation--pipeline--optimizer--README) — Indexes `escape_analysis.rs` as part of the post-emission optimization pipeline.
+- [Bytecode Peephole Optimizer (`bytecode_optimizer.rs`)](spec--compilation--pipeline--optimizer--bytecode_optimizer) — Invokes `apply_scalar_replacement` and `apply_arc_elision` and performs `FLAG_MOVE` store fusion.
+- [Optimization Presets](spec--compilation--project_config--optimization_presets) — Controls `bytecode_optimization` activation across optimization levels.
 
 ### Used By / Referenced From
-- [Optimizer Index](spec--compilation--pipeline--optimizer--README) — Parent optimizer group.
+- [Optimizer Index](spec--compilation--pipeline--optimizer--README) — Links to `escape_analysis.md` from the optimization passes catalog.
+- [Bytecode Peephole Optimizer (`bytecode_optimizer.rs`)](spec--compilation--pipeline--optimizer--bytecode_optimizer) — Calls `EscapeFunctionSummaries::from_functions`, `apply_scalar_replacement`, and `apply_arc_elision` at the start of `BytecodeOptimizerPhase`.

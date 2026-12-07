@@ -1,4 +1,4 @@
-## Solix v3.4.0
+## Solix v3.5.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**
@@ -224,6 +224,7 @@
     * [README](spec--runtime--errors--README)
     * [cycle config](spec--runtime--errors--cycle_config)
     * [runtime traps](spec--runtime--errors--runtime_traps)
+    * [toolchain cli](spec--runtime--errors--toolchain_cli)
     * [README](spec--runtime--execution--README)
     * [builtins](spec--runtime--execution--builtins)
     * [call frames](spec--runtime--execution--call_frames)
@@ -305,8 +306,7 @@
     * [stream interface](spec--solixlib--io--stream_interface)
     * [stream reader](spec--solixlib--io--stream_reader)
     * [stream writer](spec--solixlib--io--stream_writer)
-    * [README](spec--solixlib--json--README)
-    * [json value](spec--solixlib--json--json_value)
+  * [json](spec--solixlib--json)
     * [README](spec--solixlib--math--README)
     * [math](spec--solixlib--math--math)
     * [random](spec--solixlib--math--random)
@@ -324,7 +324,6 @@
     * [environment](spec--solixlib--system--environment)
     * [process](spec--solixlib--system--process)
     * [process result](spec--solixlib--system--process_result)
-    * [system console](spec--solixlib--system--system_console)
     * [vm](spec--solixlib--system--vm)
     * [vm metrics](spec--solixlib--system--vm_metrics)
     * [README](spec--solixlib--time--README)

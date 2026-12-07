@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/solixlib/net/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/net/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Networking Index
 
@@ -7,33 +7,43 @@
 | **Tier** | Category Overview |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/net/`](../../../../../libraries/solixlib/src/net/) |
+| **Source Scope** | [`libraries/solixlib/src/net/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-HTTP/1.1 client (`http://`, chunked responses), TCP listener/stream, UDP datagram sockets, and `NetworkException` (`E0333`) (`solix.net`).
+
+The `solix.net` namespace provides the networking primitives of the Solix Standard Library (`solixlib`), spanning connection-oriented TCP servers and clients, connectionless UDP datagram sockets, typed network exceptions, and a pure-Solix HTTP/1.1 client. Applications import types from `package solix.net;` to bind server ports, exchange byte buffers or UTF-8 strings over sockets, and issue HTTP requests without interacting directly with platform socket APIs.
+
+At the transport layer, [TcpListener](spec--solixlib--net--tcp_listener), [TcpStream](spec--solixlib--net--tcp_stream), and [UdpSocket](spec--solixlib--net--udp_socket) are lightweight managed wrappers holding an `int64 socket_id` handle. All underlying OS descriptors live inside [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) in a process-global `SOCKET_MAP` guarded by `Mutex` and keyed by monotonically increasing `int64` identifiers starting at `1`. Each managed socket class implements a deterministic `~ClassName()` destructor that delegates to `close()`, ensuring that when Automatic Reference Counting (ARC) drops the final reference to a socket object, its native entry is removed from `SOCKET_MAP` and the underlying Rust `std::net` handle is closed immediately.
+
+Above raw sockets, [HttpClient](spec--solixlib--net--http_client) and `HttpResponse` implement HTTP/1.1 request framing, header normalization, `Content-Length` reads, and `Transfer-Encoding: chunked` decoding entirely in pure Solix bytecode on top of `TcpStream`. Because `solixlib_native` does not embed a TLS stack, `HttpClient` validates URLs prior to opening a connection and rejects `https://` or non-`http://` schemes with a catchable `[E0333]` [NetworkException](spec--solixlib--net--network_exception).
+
+> [!NOTE]
+> Socket validation guards in Solix bytecode throw catchable `[E0333]` `NetworkException` instances, whereas low-level OS I/O failures inside `net_bridge.rs` invoke `set_native_error`, surfacing as `RuntimeError::NativeFunctionError` (`R0015`). See [Native Companion](spec--solixlib--packaging--native_companion) for the `__native_solixlib` FFI boundary and [Stdlib Errors (`E0330`–`E0334`)](spec--solixlib--errors--stdlib_errors) for diagnostic propagation rules.
 
 ## Module Types
 
-| Spec | Description |
-| :--- | :--- |
-| [http_client](spec--solixlib--net--http_client) | `HttpClient` & `HttpResponse` supporting chunked/content-length bodies (`E0333` on `https://` without TLS). |
-| [tcp_listener](spec--solixlib--net--tcp_listener) | Bound TCP server listener (`E0333`). |
-| [tcp_stream](spec--solixlib--net--tcp_stream) | Connected TCP bidirectional socket stream (`E0333`). |
-| [udp_socket](spec--solixlib--net--udp_socket) | Connectionless UDP datagram socket (`E0333`). |
-| [network_exception](spec--solixlib--net--network_exception) | `NetworkException` raised across socket/HTTP failures. |
+| Spec | Backing Source | Description |
+| :--- | :--- | :--- |
+| [HttpClient & HttpResponse](spec--solixlib--net--http_client) | [`HttpClient.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/HttpClient.slx) | Pure-Solix HTTP/1.1 client and response container supporting `Content-Length` and chunked bodies (`[E0333]` on `https://`). |
+| [TcpListener](spec--solixlib--net--tcp_listener) | [`TcpListener.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/TcpListener.slx) | Native-backed TCP server listener (`bind`, `accept`, `close`, deterministic `~TcpListener()`). |
+| [TcpStream](spec--solixlib--net--tcp_stream) | [`TcpStream.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/TcpStream.slx) | Native-backed bidirectional TCP stream (`connect`, `connect_timeout`, `read`, `write`, socket timeouts). |
+| [UdpSocket](spec--solixlib--net--udp_socket) | [`UdpSocket.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/UdpSocket.slx) | Native-backed connectionless UDP datagram socket (`bind`, `send_to`, `recv_from`, socket timeouts). |
+| [NetworkException](spec--solixlib--net--network_exception) | [`NetworkException.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/NetworkException.slx) | Pure-Solix `Exception` subclass raised for `[E0333]` transport and HTTP validation errors. |
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [http_client](spec--solixlib--net--http_client) — `HttpClient` & `HttpResponse` supporting chunked/content-length bodies (`E0333` on `h
-- [tcp_listener](spec--solixlib--net--tcp_listener) — Bound TCP server listener (`E0333`).
-- [tcp_stream](spec--solixlib--net--tcp_stream) — Connected TCP bidirectional socket stream (`E0333`).
-- [udp_socket](spec--solixlib--net--udp_socket) — Connectionless UDP datagram socket (`E0333`).
-- [network_exception](spec--solixlib--net--network_exception) — `NetworkException` raised across socket/HTTP failures.
-- [Packaging Native Companion](spec--solixlib--packaging--native_companion) — Native `__native_solixlib` backing boundary.
+- [HttpClient & HttpResponse](spec--solixlib--net--http_client) — Specifies the pure-Solix HTTP/1.1 client, request/response framing, chunked decoding, and URL scheme validation.
+- [TcpListener](spec--solixlib--net--tcp_listener) — Specifies TCP server socket binding, connection acceptance, and `~TcpListener()` descriptor cleanup.
+- [TcpStream](spec--solixlib--net--tcp_stream) — Specifies bidirectional TCP stream connections, timeout configuration, and byte/string I/O.
+- [UdpSocket](spec--solixlib--net--udp_socket) — Specifies connectionless UDP datagram binding, sending, receiving, and timeout configuration.
+- [NetworkException](spec--solixlib--net--network_exception) — Specifies the `Exception` subclass thrown for guest-level `[E0333]` networking failures.
+- [Native Companion](spec--solixlib--packaging--native_companion) — Documents the `solixlib_native` (`__native_solixlib`) C-ABI bridge and `SolixCValue` marshaling used by `net_bridge.rs`.
+- [Stdlib Errors (`E0330`–`E0334`)](spec--solixlib--errors--stdlib_errors) — Catalogs `[E0333]` guest `NetworkException` throws versus `set_native_error` (`R0015`) traps.
 
 ### Used By / Referenced From
-- [Solixlib Index](spec--solixlib--README) — Parent stdlib tree.
+- [Solixlib Index](spec--solixlib--README) — Parent standard-library specification index routing networking readers to this namespace.
+- [Solixlib Architecture](architecture--solixlib) — Parent architecture monograph summarizing `SOCKET_MAP` descriptor management and `solix.net` layering.

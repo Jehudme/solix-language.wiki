@@ -1,11 +1,15 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/guide/02_cli_overview.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/guide/02_cli_overview.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 02. Solix CLI Overview
 
 > [!TIP]
 > This guide highlights the everyday `solix` commands with their most essential arguments. For every flag, default, and internal mechanic, follow the specification links to [Toolchain Architecture](architecture--toolchain) and [CLI Commands](spec--toolchain--commands--README).
 
+The `solix` CLI serves as your single entry point for creating projects, managing dependencies, type-checking, compiling bytecode, running packages, and browsing documentation. Rather than memorizing every option up front, start with the core commands below and consult the linked command specs whenever you need advanced flags.
+
 ## Project Lifecycle
+
+A typical Solix workflow moves from scaffolding a project (`new` or `init`) and adding dependencies (`add`), through fast static validation (`check`), to building distributable `.slxp` packages (`build`) or standalone `.slxb` bytecode (`compile`). You can then execute programs with `run`, run unit tests with `test`, and remove generated artifacts with `clean`.
 
 | Task | Starter Command | Full Reference |
 | :--- | :--- | :--- |
@@ -21,6 +25,8 @@
 
 ## Package Store & Utilities
 
+Beyond building and running code, `solix` manages your local `~/.solix/` package store (`install`, `uninstall`, `list`, `export`), inspects compiled binaries (`info`), formats source files (`fmt`), generates API reference pages from `///` doc comments (`doc`), and launches the bundled offline documentation portal (`wiki`).
+
 | Task | Starter Command | Full Reference |
 | :--- | :--- | :--- |
 | Install `.slxp` package or `--vscode` | `solix install build/release/my_app.slxp` | [install](spec--toolchain--commands--install) |
@@ -33,7 +39,7 @@
 | Open bundled offline HTML docs | `solix wiki` | [wiki](spec--toolchain--commands--wiki) |
 
 > [!NOTE]
-> Editor protocol servers (`lsp` and `dap`) are launched automatically by IDE integrations and are documented under [Services Specs](spec--toolchain--services--README).
+> Background IDE integration protocols are launched automatically by editor extensions rather than typed manually in a terminal; their contracts are documented separately under [Services Specs](spec--toolchain--services--README).
 
 ---
 

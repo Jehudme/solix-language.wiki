@@ -1,11 +1,15 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/guide/05_control_flow.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/guide/05_control_flow.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 05. Control Flow
 
 > [!TIP]
 > Branching and loops follow C-style syntax with strict `bool` conditions. Inspect every control-flow rule in [Control Flow Spec](spec--language--statements--control_flow--README).
 
+Solix control-flow statements use familiar C-style structure while enforcing strict compile-time safety: every condition in `if`, `while`, and `do..while` must evaluate to a `bool` (integers and references never coerce implicitly to truth values), and every non-empty `switch` `case` automatically exits the `switch` without implicit fallthrough.
+
 ## Conditional Branches & `switch`
+
+Use `if` / `else if` / `else` for ordered boolean checks and `switch` for multi-way dispatch on scalars, strings, enums, tuples, or runtime types. Each non-empty `case` terminates automatically at the end of its body (you may still include `break;` for early exit or readability), while empty stacked `case` labels share the next non-empty body:
 
 ```solix
 package guide.control_flow;
@@ -38,6 +42,8 @@ public class Main {
 
 ## Loops (`for`, `while`, `do..while`)
 
+Solix provides `for` loops for indexed iteration, `while` loops for pre-tested repetition, and `do..while` loops whenever the body must execute at least once before checking the exit condition. Both `break;` and `continue;` work inside all three loop forms:
+
 ```solix
 int32 total = 0;
 for (int32 index = 0; index < 5; index++) {
@@ -51,6 +57,11 @@ int32 countdown = 3;
 while (countdown > 0) {
     countdown--;
 }
+
+int32 attempts = 0;
+do {
+    attempts++;
+} while (attempts < 3);
 ```
 
 ---

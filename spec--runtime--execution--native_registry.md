@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/runtime/execution/native_registry.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/execution/native_registry.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native Symbol Registry (`NativeRegistry`)
 
@@ -7,22 +7,65 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | `crates/solix-runtime/src/native/registry.rs` |
+| **Source Scope** | [`crates/solix-runtime/src/native/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/native/registry.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/context.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-Resolves package-qualified, hash-prefixed (`<pkg>#<sha256_16>`), underscore-mangled, class-tail, and (when permitted) unqualified native callbacks via `resolve_symbol`.
 
-## Runtime Semantics
-* Resolves package-qualified, hash-prefixed (`<pkg>#<sha256_16>`), underscore-mangled, class-tail, and (when permitted) unqualified native callbacks via `resolve_symbol`.
+`NativeRegistry` is the central symbol-resolution table that maps Solix native function names to either safe host Rust callbacks (`NativeCallback::Rust`) or dynamically loaded C-ABI function pointers (`NativeCallback::CAbi`). Because Solix programs can declare `native` methods across multiple packages—each compiled with package-qualified names, SHA-256 hash prefixes (`<pkg>#<sha256_16>`), and optional signature suffixes—while native shared libraries (`__native_*`) export flat C symbols, the VM requires a deterministic multi-stage lookup algorithm that bridges both naming worlds without sacrificing package isolation.
+
+During `RuntimeContext::try_new`, the runtime initializes `NativeRegistry::with_builtins()`, layers host-provided `options.native_functions` on top, verifies and loads declared `__native_*` shared libraries via `SharedLibraryLoader`, and resolves each function's symbol against the registry. At runtime, both the [Interpreter Dispatch](spec--runtime--execution--interpreter) loop and the JIT's [Slow-Path Bridge](spec--runtime--execution--jit--slow_path_bridge) query `NativeRegistry::resolve_symbol` to bind `CallNativeDirect` and `CallSymbol` targets.
+
+> [!IMPORTANT]
+> Eager linking in `RuntimeContext::try_new` calls `resolve_symbol(&func.symbol, false)` so qualified package methods do not accidentally bind to an unrelated unqualified C symbol, whereas dynamic `CallSymbol` quickening and JIT symbol resolution pass `allow_unqualified_fallback = true` when resolving runtime symbol strings.
+
+---
+
+## Memory-Safety Boundary & `NativeCallback` Variants
+
+`crates/solix-runtime/src/native/registry.rs` is compiled under `#![deny(unsafe_op_in_unsafe_fn)]`, while the registry struct itself (`HashMap<String, NativeCallback>`) stores only safe Rust function pointers (`NativeFunction`) and opaque `NativeCFunctionPtr` descriptors. Calling a `NativeCallback` via `NativeCallback::invoke(vm, arguments)` branches on the enum variant: `NativeCallback::Rust` invokes the safe Rust function directly, whereas `NativeCallback::CAbi` delegates to `crate::native::ffi::invoke_c_native`, which marshals `Value` arguments into `SolixCValue` structs across the `unsafe` C-ABI boundary defined in [ABI Contract](spec--runtime--ffi--abi_contract).
+
+---
+
+## Population & `__native_*` Library Discovery
+
+`NativeRegistry` is populated in three ordered stages inside `RuntimeContext::try_new`:
+
+1. **Built-in Intrinsics:** `NativeRegistry::with_builtins()` constructs an empty registry and calls `register_all_builtins`, registering core language operations documented in [VM Built-in Intrinsics](spec--runtime--execution--builtins).
+2. **Host Embedder Callbacks:** Any `(name, callback)` pairs supplied in `RuntimeOptions::native_functions` are inserted via `register`, allowing embedders to expose custom host APIs or override built-ins.
+3. **Dynamic `__native_*` Modules:** For each path in `options.native_libraries`, the context filters out unlisted transitive support libraries inside target triple directories unless the filename satisfies `is_solix_native_module_name` (`__native_*` or `lib__native_*`) or matches a declared entry in `BinaryProgram::dynamic_libraries`. When `options.verify_checksums` is enabled, the loader computes the file's SHA-256 digest and rejects mismatches with `RuntimeError::NativeLibraryChecksumMismatch`. Passing libraries are opened by `SharedLibraryLoader`, which registers every exported symbol via `register_c`.
+
+After populating the registry, `RuntimeContext::try_new` iterates over all functions in `all_functions` and calls `native_registry.resolve_symbol(&func.symbol, false)`. If no match is found and `shared_libraries` is non-empty, it performs a direct `get_symbol(&func.symbol)` probe on each loaded library handle and caches any discovered `NativeCFunctionPtr` back into `native_registry` via `register_c`.
+
+> [!CAUTION]
+> Dynamic C-ABI libraries execute outside Rust's memory-safety guarantees. Enabling `verify_checksums` ensures that only SHA-256-verified `__native_*` shared objects are loaded by `SharedLibraryLoader` as described in [Native Loader](spec--runtime--ffi--native_loader).
+
+---
+
+## Multi-Stage `resolve_symbol` Resolution Order
+
+`NativeRegistry::resolve_symbol(&self, symbol: &str, allow_unqualified_fallback: bool)` executes up to six deterministic lookup stages, returning the first matching `NativeCallback`:
+
+First, it checks an **exact match** in `self.functions.get(symbol)`. Second, it strips any trailing type signature or parameter list delimited by `'('` or `'/'` (producing `clean`) and probes `self.functions.get(clean)`.
+
+Third, it invokes `solix_common::strip_hashed_symbol_prefixes(clean)` to remove compiler-generated `<pkg>#<sha256_16>` package-hash prefixes (yielding `unhashed`). If `unhashed != clean`, it probes `self.functions.get(unhashed)`. Fourth, it replaces every `"::"` scope separator in `unhashed` with `"_"` (producing `mangled`) and probes `self.functions.get(&mangled)`, matching standard C-ABI exported names such as `Console_println` or `Math_abs`.
+
+Fifth, `two_segment_tail(unhashed)` extracts the final `Class::method` pair by locating the last two `"::"` separators. If present, it probes both `tail` (`Class::method`) and `tail.replace("::", "_")` (`Class_method`), enabling native libraries to export class-qualified C symbols without encoding the full package path.
+
+Finally, if `allow_unqualified_fallback` is `true` or `unhashed` contains no `"::"` scope separator, it extracts the simple trailing identifier via `unhashed.rsplit(['.', ':']).next()` and probes `self.functions.get(simple)`. If all six stages miss, `resolve_symbol` returns `None`, and callers in the VM or JIT raise `RuntimeError::FunctionNotFound` ([Runtime Traps](spec--runtime--errors--runtime_traps)).
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [Execution Index](spec--runtime--execution--README) — Parent execution subsystem.
-- [Runtime Traps](spec--runtime--errors--runtime_traps) — Traps raised on invalid execution state.
+- [VM Built-in Intrinsics](spec--runtime--execution--builtins) — Populates the initial `NativeRegistry` via `register_all_builtins`.
+- [ABI Contract](spec--runtime--ffi--abi_contract) — Defines `SolixCValue` marshaling used by `NativeCallback::CAbi` via `invoke_c_native`.
+- [Native Loader](spec--runtime--ffi--native_loader) — Loads and SHA-256-verifies `__native_*` shared libraries into `NativeRegistry`.
+- [Runtime Traps](spec--runtime--errors--runtime_traps) — Documents `NativeLibraryChecksumMismatch` and `FunctionNotFound` errors.
 
 ### Used By / Referenced From
-- [Execution Index](spec--runtime--execution--README) — Parent execution group.
+- [Execution Index](spec--runtime--execution--README) — Indexes `NativeRegistry` as the symbol-binding layer for native execution.
+- [Interpreter Dispatch](spec--runtime--execution--interpreter) — Resolves `CallNativeDirect` and `CallSymbol` targets through `NativeRegistry`.
+- [Inline Quickening](spec--runtime--execution--quickening) — Caches resolved `NativeCallback` targets during `CallSymbol` quickening.
+- [JIT Slow-Path Bridge](spec--runtime--execution--jit--slow_path_bridge) — Calls `vm.jit_resolve_symbol_call`, which queries `NativeRegistry::resolve_symbol(..., true)`.

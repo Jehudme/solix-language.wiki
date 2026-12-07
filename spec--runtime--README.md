@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/runtime/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Runtime VM Specifications Index
 
@@ -7,14 +7,19 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/`](../../../../crates/solix-runtime/src/) |
+| **Source Scope** | [`crates/solix-runtime/src/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-Organizes all normative specifications for container loading, bytecode verification, 64-bit register VM dispatch, Cranelift JIT codegen, ARC heap management, FFI SDKs, embedding APIs, and runtime traps.
+
+The Solix Runtime VM specification tree defines the normative contracts governing how compiled `.slxb` bytecode containers and `.slxp` archives are loaded, verified, initialized, executed, and bridged to native host code. Rather than treating the virtual machine as an opaque interpreter loop, the runtime separates cold startup and verification from hot execution paths so that container parsing, dependency resolution, and static bytecode proofs never share unsafe boundaries with register-window dispatch or machine-code generation.
+
+Every cold-path subsystem—including [container loading](spec--runtime--loader--README), heap metadata management under [the memory subsystem](spec--runtime--memory--README), and structured exception unwinding under [the errors subsystem](spec--runtime--errors--README)—is compiled under `#![forbid(unsafe_code)]`. These pure-Rust gates establish structural invariants before a single guest instruction runs, ensuring that deserialized class tables, relocated function indices, register windows, and branch targets are proven in-bounds ahead of execution.
 
 > [!IMPORTANT]
-> Performance-critical dispatch, JIT trampolines, and FFI ABI bridges enforce `#![deny(unsafe_op_in_unsafe_fn)]` inside leaf runtime modules while loader/verifier/heap metadata paths remain pure safe Rust.
+> Performance-critical dispatch in [the execution engine](spec--runtime--execution--README), Cranelift JIT trampolines, and C-ABI native bridges enforce `#![deny(unsafe_op_in_unsafe_fn)]` inside leaf runtime modules while loader, verifier, and heap metadata paths remain pure safe Rust under `#![forbid(unsafe_code)]`.
+
+Once the loader and verifier establish those invariants, [the embedding layer](spec--runtime--embedding--README) hands an immutable, relocated `RuntimeContext` to `VirtualMachine`, which executes topologically ordered `@init` static initializers and dispatches guest code through either the quickened register interpreter or Cranelift-compiled native code. Native plugins and standard library bindings integrate through [the FFI subsystem](spec--runtime--ffi--README), which enforces ABI layout compatibility and checksum validation before exposing host symbols.
 
 ## Runtime Subsystems
 
@@ -32,19 +37,19 @@ Organizes all normative specifications for container loading, bytecode verificat
 ## References
 
 ### Uses / Redirects To
-- [Loader Index](spec--runtime--loader--README) — Container verification and initialization.
-- [Execution Index](spec--runtime--execution--README) — ISA, VM dispatch, quickening & Cranelift JIT.
-- [Memory Index](spec--runtime--memory--README) — VirtualHeap, ARC, cycle collection & unwinding.
-- [FFI Index](spec--runtime--ffi--README) — C and Rust native plugin SDKs.
-- [Embedding Index](spec--runtime--embedding--README) — Host VM construction and invocation APIs.
-- [Runtime Errors Index](spec--runtime--errors--README) — Trap codes `R0000`–`R0027` & `E0341`.
+- [Loader Index](spec--runtime--loader--README) — Specifies container deserialization, dependency SHA-256 verification, AOT bytecode verification, topological `@init` execution, and entrypoint resolution.
+- [Execution Index](spec--runtime--execution--README) — Specifies the 64-bit register ISA, `Value` representation, `CallFrame` layout, interpreter loop, instruction quickening, builtins, `NativeRegistry`, and Cranelift JIT.
+- [Memory Index](spec--runtime--memory--README) — Specifies `VirtualHeap`, the 8-byte `BlockHeader`, deterministic ARC reference counting, free-list deallocation, cycle collection, and stack unwinding.
+- [FFI Index](spec--runtime--ffi--README) — Specifies the C-ABI struct layout, dynamic shared library loader, host callbacks, and the C and Rust native plugin SDKs.
+- [Embedding Index](spec--runtime--embedding--README) — Specifies `RuntimeOptions`, `RuntimeContext`, and `VirtualMachine` host construction and invocation APIs.
+- [Runtime Errors Index](spec--runtime--errors--README) — Specifies all runtime trap codes `R0000`–`R0027` and cycle-collector configuration error `E0341`.
 
 ### Used By / Referenced From
-- [Runtime VM Architecture](architecture--runtime) — Parent domain architecture.
-- [Specifications Hub](spec--README) — Top-level specification tree.
-- [Loader Index](spec--runtime--loader--README) — Child group.
-- [Execution Index](spec--runtime--execution--README) — Child group.
-- [Memory Index](spec--runtime--memory--README) — Child group.
-- [FFI Index](spec--runtime--ffi--README) — Child group.
-- [Embedding Index](spec--runtime--embedding--README) — Child group.
-- [Runtime Errors Index](spec--runtime--errors--README) — Child group.
+- [Runtime VM Architecture](architecture--runtime) — Delegates formal subsystem contracts from the end-to-end runtime architecture monograph to this specification index.
+- [Specifications Hub](spec--README) — Lists the runtime specification tree as one of the six normative architecture domains.
+- [Loader Index](spec--runtime--loader--README) — Links back to this root index as its parent runtime specification category.
+- [Execution Index](spec--runtime--execution--README) — Links back to this root index as its parent runtime specification category.
+- [Memory Index](spec--runtime--memory--README) — Links back to this root index as its parent runtime specification category.
+- [FFI Index](spec--runtime--ffi--README) — Links back to this root index as its parent runtime specification category.
+- [Embedding Index](spec--runtime--embedding--README) — Links back to this root index as its parent runtime specification category.
+- [Runtime Errors Index](spec--runtime--errors--README) — Links back to this root index as its parent runtime specification category.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/toolchain/commands/lsp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/toolchain/commands/lsp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix lsp` — Language Server Protocol Daemon
 
@@ -7,26 +7,69 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | `crates/solix-toolchain/src/commands/lsp.rs`, [`crates/solix-toolchain/src/cli.rs`](../../../../../crates/solix-toolchain/src/cli.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/lsp.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-toolchain/src/commands/lsp.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-toolchain/src/cli.rs) |
+| **Last Verified** | `2026-12-04` |
 
 ## Summary
-Launches `solix-lsp` over stdio for IDE autocompletion, hover, signature help, inlay hints, diagnostics, navigation, semantic tokens, symbols, rename, and formatting.
 
-### Synopsis
+The `solix lsp` subcommand starts the embedded Solix Language Server Protocol (LSP 3.17) daemon over standard input/output, exposing live diagnostics, completion, hover, signature help, inlay hints, go-to-definition, references, rename refactoring, semantic tokens, code actions, and formatting to IDEs such as VS Code, Neovim, and Helix.
+
+> [!NOTE]
+> `solix lsp` is launched automatically by IDE language-client extensions rather than typed interactively. For the full JSON-RPC capability matrix, debounced analysis, and workspace model, see [LSP Protocol Index](spec--toolchain--services--lsp--README).
+
+## Synopsis
+
 ```bash
-solix lsp [--stdio] [PATH] [--pkg-dir <DIR>]
+solix lsp [PATH] [OPTIONS]
 ```
-* **Note:** Intended for IDEs (VS Code / Neovim / Helix) rather than manual invocation.
+
+## Options & Flags
+
+Positional arguments:
+- `[PATH]`: Optional initial workspace root directory (default: `.`; resolved via `std::env::current_dir()` when empty or `.`).
+
+| Flag / Alias | Value | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--stdio` | flag | `true` | Communicate using LSP JSON-RPC 2.0 framing over `stdin`/`stdout` (accepted explicitly for editor client compatibility). |
+| `--pkg-dir` | `<DIR>` | `~/.solix/packages` | Override the local package store root directory passed to `ClientModuleSolver` for resolving `import` statements. |
+
+## Behavioral Workflow
+
+1. **Workspace & Store Initialization:** Resolves `[PATH]` to a canonical workspace root directory and initializes `ClientModuleSolver` against `--pkg-dir` (or `~/.solix/packages/`).
+2. **Tokio Runtime & Stdio Server:** Spawns a multi-threaded Tokio async runtime and runs `solix_lsp::run_stdio_server`, reading Content-Length framed JSON-RPC messages from `stdin` and writing responses and notifications to `stdout`.
+3. **Lifecycle & Exit Codes:** Runs until the client issues LSP `shutdown` followed by `exit` (or closes `stdin`), exiting with code `0` on clean shutdown and non-zero if runtime initialization or transport I/O fails fatally.
+
+## Usage Examples
+
+Launch the language server with explicit `--stdio` transport (standard VS Code / Neovim client invocation):
+
+```bash
+solix lsp --stdio
+```
+
+```text
+(Reads Content-Length framed JSON-RPC 2.0 requests on stdin and writes responses on stdout)
+```
+
+Launch the language server targeting a specific workspace and isolated package store:
+
+```bash
+solix lsp /path/to/workspace --stdio --pkg-dir /opt/solix-store
+```
+
+```text
+(Serves LSP 3.17 requests for /path/to/workspace using /opt/solix-store for package resolution)
+```
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [Commands Index](spec--toolchain--commands--README) — Parent CLI commands list.
-- [CLI Dispatcher](spec--toolchain--cli--dispatcher) — Global routing & `--version`.
-- [LSP Protocol Index](spec--toolchain--services--lsp--README) — JSON-RPC server capabilities.
+- [Commands Index](spec--toolchain--commands--README) — Lists `solix lsp` alongside peer CLI subcommands in the toolchain command catalog.
+- [CLI Dispatcher](spec--toolchain--cli--dispatcher) — Defines global CLI routing and clap argument parsing for `LspArgs`.
+- [LSP Protocol Index](spec--toolchain--services--lsp--README) — Specifies LSP 3.17 capabilities, incremental sync, and resilient AST analysis in `solix-lsp`.
+- [Package Store](spec--toolchain--store--package_store) — Defines the `~/.solix/packages/` layout queried by `ClientModuleSolver` when `--pkg-dir` is default or overridden.
 
 ### Used By / Referenced From
-- [Commands Index](spec--toolchain--commands--README) — Parent CLI commands list.
+- [Commands Index](spec--toolchain--commands--README) — Indexes `solix lsp` as the Language Server Protocol daemon command.

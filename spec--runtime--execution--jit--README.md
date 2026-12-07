@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/runtime/execution/jit/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/execution/jit/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Cranelift JIT Engine Index
 
@@ -7,30 +7,39 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/jit/`](../../../../../../crates/solix-runtime/src/vm/jit/) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/jit/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/vm/jit) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
-Optional Cranelift `0.138` native JIT engine compiling hot eligible Solix bytecode functions on `x86_64` and `aarch64`.
+
+The Cranelift JIT engine is an optional native code generator built on Cranelift `0.138` that compiles hot, statically typable Solix bytecode functions into host machine code on `x86_64` and `aarch64` non-WebAssembly targets. Rather than replacing the [Interpreter Dispatch](spec--runtime--execution--interpreter) loop, the JIT operates as a selective accelerator: cold, variadic, exception-handling, or dynamically typed functions remain in the bytecode interpreter, while eligible hot functions transition transparently to native execution with zero source-level changes.
+
+At runtime, the JIT subsystem is divided into three tightly coordinated layers. First, [JIT Compilation Eligibility & Modes](spec--runtime--execution--jit--eligibility) governs target-architecture gating, `JitMode::{Off, Tiered, Eager}` compilation thresholds, `JitFunctionSlot` state transitions, and fixed-point register type inference. Second, [Cranelift `0.138` IR Translation & Optimizations](spec--runtime--execution--jit--codegen) lowers verified register operations into unboxed SSA Cranelift IR with inline bump allocation, inline ARC reference-counting fast paths, tail-recursion loops, and monomorphic vtable guards. Third, [JIT Slow-Path C-ABI Bridge (`JitContext`)](spec--runtime--execution--jit--slow_path_bridge) defines the `#[repr(C)]` execution context and `extern "C"` trampolines that synchronize bump-allocator state, delegate complex calls or cold deallocations back to `VirtualMachine`, and propagate `VmTrap` errors cleanly.
+
+> [!NOTE]
+> Source-level debugging sessions under [DAP Launch](spec--toolchain--services--dap--launch) disable JIT compilation (`JitMode::Off`) so breakpoints, step hooks, and frame inspection operate deterministically on bytecode instructions.
+
+---
 
 ## JIT Subsystems
 
 | Spec | Focus |
 | :--- | :--- |
-| [Eligibility & Modes](spec--runtime--execution--jit--eligibility) | `JitMode` policies & per-function eligibility checks |
-| [Cranelift Codegen](spec--runtime--execution--jit--codegen) | Cranelift `0.138` lowering, tail-recursion & inline ARC fast paths |
-| [Slow-Path Bridge](spec--runtime--execution--jit--slow_path_bridge) | `JitContext` C-ABI & slow-path runtime helpers |
+| [Eligibility & Modes](spec--runtime--execution--jit--eligibility) | Target gating, `JitMode` thresholds, `JitFunctionSlot` states, and register type inference |
+| [Cranelift Codegen](spec--runtime--execution--jit--codegen) | Cranelift `0.138` lowering, `BlockOptState`, inline bump allocation, ARC fast paths, and vtable guards |
+| [Slow-Path Bridge](spec--runtime--execution--jit--slow_path_bridge) | `JitContext` layout, heap synchronization, `solix_rt_*` C-ABI trampolines, and `VmTelemetry` |
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [JIT Compilation Eligibility & Modes](spec--runtime--execution--jit--eligibility) — Documents target-gating (`x86_64`/`aarch64` non-Wasm under `jit` feature), function eligib
-- [Cranelift `0.138` IR Translation & Optimizations](spec--runtime--execution--jit--codegen) — Specifies Cranelift `0.138` `FunctionBuilder` codegen (`MemFlagsData`, `BlockArg`, explici
-- [JIT Slow-Path C-ABI Bridge (`JitContext`)](spec--runtime--execution--jit--slow_path_bridge) — Defines `JitContext` struct fields (`has_trap`, `vm_ptr`, `heap_ptr`, `cycle_collector_ena
-- [Memory Model](spec--runtime--memory--README) — Inline ARC & cycle collector invariants.
+- [JIT Compilation Eligibility & Modes](spec--runtime--execution--jit--eligibility) — Specifies target/feature gating, `JitMode::{Off, Tiered, Eager}` thresholds, and `infer_signature_and_types` rules.
+- [Cranelift `0.138` IR Translation & Optimizations](spec--runtime--execution--jit--codegen) — Details Cranelift `0.138` `FunctionBuilder` lowering, inline bump allocation, ARC fast paths, and optimization passes.
+- [JIT Slow-Path C-ABI Bridge (`JitContext`)](spec--runtime--execution--jit--slow_path_bridge) — Defines `JitContext`, `solix_rt_*` runtime trampolines, trap propagation, and telemetry counters.
+- [Memory Model](spec--runtime--memory--README) — Defines `BlockHeader`, `BlockTag`, `MAX_REF_COUNT`, and cycle-collector invariants relied upon by JIT inline paths.
 
 ### Used By / Referenced From
-- [Execution Index](spec--runtime--execution--README) — Dispatches compiled functions when present.
-- [DAP Launch](spec--toolchain--services--dap--launch) — Disables JIT during source debugging.
+- [Execution Index](spec--runtime--execution--README) — Invokes `try_invoke_jit` and `try_run_entry_jit` from the VM execution pipeline.
+- [Interpreter Dispatch](spec--runtime--execution--interpreter) — Calls into the JIT engine at call boundaries and resumes interpretation on fallback.
+- [DAP Launch](spec--toolchain--services--dap--launch) — Forces `JitMode::Off` when attaching the Debug Adapter Protocol controller.

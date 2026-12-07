@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.4.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.4.0/docs/spec/toolchain/commands/check.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/toolchain/commands/check.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix check` — Semantic & Dependency Verification
 
@@ -7,28 +7,75 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | `crates/solix-toolchain/src/commands/compile.rs`, [`crates/solix-toolchain/src/cli.rs`](../../../../../crates/solix-toolchain/src/cli.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/workflow.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-toolchain/src/commands/workflow.rs), [`crates/solix-toolchain/src/commands/compile.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-toolchain/src/commands/compile.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-toolchain/src/cli.rs) |
+| **Last Verified** | `2026-12-04` |
 
 ## Summary
-Executes `CompilationPipeline::check()` (`DependencyResolution` -> `Lexer` -> `Parser` -> `Binder`) over a project profile without emitting bytecode containers.
 
-### Synopsis
+The `solix check` subcommand performs fast static verification of a Solix project without running bytecode optimization, bytecode emission, or native Cargo/CMake builds. It delegates to `CompilationPipeline::check()`, validating dependency resolution, lexing, parsing, symbol discovery, type checking, and `private`/`public` visibility rules across the selected manifest profile.
+
+> [!NOTE]
+> `solix check` exercises the front-end stages documented in the [Compilation Pipeline](spec--compilation--pipeline--README) specification and all six passes of the [Binder](spec--compilation--pipeline--binder--README). If you need phase timing or JSON metrics during a check run, pass `--check` to [`solix compile`](spec--toolchain--commands--compile).
+
+## Synopsis
+
 ```bash
-solix check [PATH] [-p, --profile <PROFILE>] [--pkg-dir <DIR>] [--no-verify]
+solix check [PATH] [OPTIONS]
 ```
-* **Defaults:** `PATH = .`, `--profile debug`. `--no-verify` (`--ignore-checksum`) skips SHA-256 verification.
+
+## Options & Flags
+
+Positional arguments:
+- `[PATH]`: Optional project root directory containing `manifest.yaml` (default: `.`).
+
+| Flag / Alias | Value | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `-p`, `--profile` | `<PROFILE>` | `debug` | Target manifest build profile to verify (`debug`, `release`, `test`, or custom). |
+| `--pkg-dir` | `<DIR>` | `~/.solix/packages` | Override the local package store root directory for dependency resolution. |
+| `--no-verify` (`--ignore-checksum`) | flag | `false` | Bypass cryptographic SHA-256 checksum verification on resolved dependencies and native libraries. |
+
+## Behavioral Workflow
+
+1. **Manifest Discovery & Source Collection:** Canonicalizes `[PATH]` and searches upward (stopping at `.git` or the user's home directory) for `manifest.yaml`, resolves `--profile` (default `debug`), and collects all `.slx` source files from the profile's `sources` directories.
+2. **Front-End Pipeline Execution:** Instantiates `ClientModuleSolver` against `--pkg-dir` (enforcing SHA-256 verification unless `--no-verify` or profile `verify_checksum: false` is set) and runs `CompilationPipeline::check()`, halting immediately after semantic binding without emitting `.slxb` bytecode.
+3. **Output & Exit Codes:** Prints `Check passed (0 errors)` and exits with code `0` when all passes succeed. Emits source-spanned diagnostics and exits non-zero if any manifest, dependency, lexer, parser, or binder error occurs.
+
+> [!CAUTION]
+> Passing `--no-verify` (`--ignore-checksum`) disables cryptographic SHA-256 verification of dependency packages and native libraries. Reserve it for local development and never enable it in untrusted CI or release verification pipelines; see [Checksum Verification](spec--compilation--dependency_system--checksum_verification).
+
+## Usage Examples
+
+Type-check the current project under the default `debug` profile:
+
+```bash
+solix check
+```
+
+```text
+Check passed (0 errors)
+```
+
+Verify the `release` profile of a project against an isolated CI package store:
+
+```bash
+solix check ./services/api --profile release --pkg-dir /ci/solix-store
+```
+
+```text
+Check passed (0 errors)
+```
 
 ---
 
 ## References
 
 ### Uses / Redirects To
-- [Commands Index](spec--toolchain--commands--README) — Parent CLI commands list.
-- [CLI Dispatcher](spec--toolchain--cli--dispatcher) — Global routing & `--version`.
-- [Pipeline Index](spec--compilation--pipeline--README) — Runs semantic check pipeline.
-- [Binder Index](spec--compilation--pipeline--binder--README) — Full semantic validation passes.
+- [Commands Index](spec--toolchain--commands--README) — Parent CLI subcommand registry indexing all 19 `solix` commands.
+- [CLI Dispatcher](spec--toolchain--cli--dispatcher) — Documents top-level `clap` parsing and command routing.
+- [Pipeline Index](spec--compilation--pipeline--README) — Specifies the full `CompilationPipeline::check()` phase sequence.
+- [Binder Index](spec--compilation--pipeline--binder--README) — Details the six semantic analysis passes executed during `solix check`.
+- [Checksum Verification](spec--compilation--dependency_system--checksum_verification) — Explains the SHA-256 integrity checks bypassed by `--no-verify`.
 
 ### Used By / Referenced From
-- [Commands Index](spec--toolchain--commands--README) — Parent CLI commands list.
-- [CLI Overview Guide](guide--02_cli_overview) — Introductory showcase.
+- [Commands Index](spec--toolchain--commands--README) — Lists `solix check` as the project semantic verification command.
+- [CLI Overview Guide](guide--02_cli_overview) — Demonstrates `solix check` in the everyday edit-check-build loop.
