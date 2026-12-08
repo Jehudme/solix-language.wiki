@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Semantic Binder Diagnostics (`E0201`–`E0299`, `E0315`–`E0328`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/diagnostics/binding.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/diagnostics/binding.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/diagnostics/binding.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/diagnostics/binding.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -130,6 +130,7 @@ All 113 binder diagnostics (`E0201`–`E0299`, `E0315`–`E0328`) are grouped in
 | **`E0317`** | `AssertMessageNotString` | Pass 3 | Optional second message argument of `assert(cond, msg)` is not `string`. |
 | **`E0322`** | `InexhaustiveEnumSwitch` | Pass 3 | `switch` over an `enum` neither covers every variant nor supplies a `default:` branch. |
 | **`E0324`** | `InvalidExpressionStatement` | Pass 3 | Pure side-effect-free expression (e.g., `tick;` or `a + b;`) used as a standalone statement. |
+| **`E0329`** | `UncatchableExceptionType` | Pass 3 | `catch` clause targets an uncatchable fatal error type such as `solix.core.ThreadAbortError`. |
 
 ### 6. Generics, Overloads & Call Resolution
 
@@ -284,6 +285,20 @@ public class ApiClient {
 ```
 
 **Fix:** Either promote `internal-codec` to `visibility: public` in `manifest.yaml` (via `solix add internal-codec --visibility public`), or restrict `parse` / wrap `Token` behind a `private` helper so the public library API only exposes owned or `public`-dependency types.
+
+### `E0329` — `UncatchableExceptionType`
+
+Stage 2 thread cancellation (`solix.core.ThreadAbortError`) is uncatchable by design so runaway `catch` / `finally` blocks cannot suppress forced VM shutdown. Any `catch (ThreadAbortError ...)` clause is rejected at compile time during Pass 3.
+
+```solix
+try {
+    do_work();
+} catch (ThreadAbortError err) {   // E0329: ThreadAbortError is uncatchable
+    // unreachable
+}
+```
+
+**Fix:** Catch `solix.core.ThreadInterruptedException` for cooperative Stage 1 cleanup instead of `ThreadAbortError`.
 
 ---
 

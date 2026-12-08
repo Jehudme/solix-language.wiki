@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/io/file.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/io/file.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — File
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/File.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/io/File.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/File.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/io/File.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `File` provides static, whole-file filesystem operations in `package solix.io;`, including existence checks, text and binary reads (`read_all_text`, `read_all_bytes`, `read_all_lines`), text writes and appends (`write_all_text`, `append_all_text`), file management (`delete`, `copy`, `move`), and metadata queries (`get_size`, `get_last_modified_time`). Every method is `public static`, allowing callers to perform one-shot file operations without manually opening or closing a [`FileStream`](spec--solixlib--io--file_stream).
 
-Under the hood, `File` normalizes `string` literals into ARC-managed `solix.core.String` instances, validates paths and `mount://` sandboxing in Solix, and delegates host I/O to ten `private static native` bindings in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). Native read operations allocate ARC-managed `char[]` or `int8[]` buffers inside the VM heap (`alloc_solix_chars` and `crate::alloc_solix_bytes`) and return them to Solix, where `File::read_all_lines` further splits lines into an ARC-managed `List<String>`.
+Under the hood, `File` normalizes `string` literals into ARC-managed `solix.core.String` instances, validates paths and `mount://` sandboxing in Solix, and delegates host I/O to ten `private static native` bindings in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). Native read operations allocate ARC-managed `char[]` or `int8[]` buffers inside the VM heap (`alloc_solix_chars` and `crate::alloc_solix_bytes`) and return them to Solix, where `File::read_all_lines` further splits lines into an ARC-managed `List<String>`.
 
 Crucially, `File` enforces read-only sandboxing for `mount://` virtual paths when running inside a packaged `.slxpac` archive container. Any write, append, or delete targeting `mount://` while `Environment::is_container_slxpac()` is true is rejected before reaching native code with an `IOException` carrying diagnostic code `[E0330]` ([`Stdlib Errors`](spec--solixlib--errors--stdlib_errors)).
 
@@ -32,7 +32,7 @@ public static String resolve_mount_path(String file_path, bool is_write_operatio
 
 `is_mount_path` returns `true` when `file_path != null` and `file_path.starts_with("mount://")`. `resolve_mount_path` returns `file_path` unchanged if it does not begin with `"mount://"`. When it does begin with `"mount://"`, it strips the 8-character prefix to obtain `relative_path`. If `is_write_operation && File::s_is_in_slxpac`, `resolve_mount_path` immediately throws `IOException("Virtual path '...' under 'mount://' is read-only inside an .slxpac archive container. [E0330]")`. For read operations inside `.slxpac`, it delegates to `Resource::get_path(relative_path)`; outside `.slxpac`, it resolves `mount://` to `"./resources/" + relative_path.to_string()`.
 
-In addition, [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs) resolves `res://` prefixes via `resolve_target_path()`, stripping `"res://"` and any leading `/` or `\` separators and joining the remainder onto `SOLIX_RESOURCE_ROOT` (if set and non-empty) or `<current_dir>/resources`. Overloads accepting `(String file_path, bool is_resource)` on `exists`, `read_all_text`, and `read_all_lines` delegate directly to [`Resource`](spec--solixlib--io--resource) when `is_resource` is `true`.
+In addition, [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs) resolves `res://` prefixes via `resolve_target_path()`, stripping `"res://"` and any leading `/` or `\` separators and joining the remainder onto `SOLIX_RESOURCE_ROOT` (if set and non-empty) or `<current_dir>/resources`. Overloads accepting `(String file_path, bool is_resource)` on `exists`, `read_all_text`, and `read_all_lines` delegate directly to [`Resource`](spec--solixlib--io--resource) when `is_resource` is `true`.
 
 ## Existence & Reading Methods
 

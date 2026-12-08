@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/io/file_stream.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/io/file_stream.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — File Stream
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/FileStream.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/io/FileStream.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/FileStream.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/io/FileStream.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `FileStream` in `package solix.io;` implements the [`IStream`](spec--solixlib--io--stream_interface) contract over an operating-system file descriptor, providing byte-level random-access reading, writing, seeking, and flushing. Applications construct a `FileStream` with a filesystem path and a [`FileMode`](spec--solixlib--io--enums) (`READ`, `WRITE`, `APPEND`, or `READ_WRITE`), then either interact with it directly via `int8[]` buffers or wrap it in higher-level text decorators such as [`BufferedReader`](spec--solixlib--io--buffered_reader), [`StreamReader`](spec--solixlib--io--stream_reader), and [`StreamWriter`](spec--solixlib--io--stream_writer).
 
-Under Solix's deterministic Automatic Reference Counting ([ARC](spec--runtime--memory--arc)) runtime, `FileStream` uses a RAII destructor (`~FileStream()`) to guarantee that OS file handles are closed when the last strong reference to the stream is released. The class holds an `int64 os_handle`, the active `FileMode`, and a `closed_flag`, delegating all OS I/O operations through `private static native` bindings into `__native_solixlib` (`solixlib_native`), implemented in [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs).
+Under Solix's deterministic Automatic Reference Counting ([ARC](spec--runtime--memory--arc)) runtime, `FileStream` uses a RAII destructor (`~FileStream()`) to guarantee that OS file handles are closed when the last strong reference to the stream is released. The class holds an `int64 os_handle`, the active `FileMode`, and a `closed_flag`, delegating all OS I/O operations through `private static native` bindings into `__native_solixlib` (`solixlib_native`), implemented in [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs).
 
 > [!NOTE]
 > **Unbuffered OS I/O:** `FileStream` performs direct, unbuffered reads and writes against Rust's `std::fs::File` in `solixlib_native` without an intermediate user-space byte buffer in Solix. For line-oriented or character-by-character text reading, wrap `FileStream` in [`BufferedReader`](spec--solixlib--io--buffered_reader) or [`StreamReader`](spec--solixlib--io--stream_reader) to avoid one FFI call per byte.
@@ -89,7 +89,7 @@ public bool is_closed()
 
 ## Native Bridge Mapping
 
-`FileStream` declares ten `private static native` methods (`native_open`, `native_close`, `native_read_byte`, `native_write_byte`, `native_read`, `native_write`, `native_seek`, `native_tell`, `native_length`, `native_flush`) registered by `register_console_io_natives` in [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs). See [Native Companion](spec--solixlib--packaging--native_companion) for the C-ABI `SolixCValue` calling convention.
+`FileStream` declares ten `private static native` methods (`native_open`, `native_close`, `native_read_byte`, `native_write_byte`, `native_read`, `native_write`, `native_seek`, `native_tell`, `native_length`, `native_flush`) registered by `register_console_io_natives` in [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs). See [Native Companion](spec--solixlib--packaging--native_companion) for the C-ABI `SolixCValue` calling convention.
 
 ## Example
 

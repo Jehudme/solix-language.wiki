@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/io/directory.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/io/directory.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — Directory
 
@@ -7,17 +7,17 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/Directory.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/io/Directory.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/Directory.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/io/Directory.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `Directory` provides static filesystem directory operations in `package solix.io;`, covering directory existence checks (`exists`), recursive directory creation (`create_directory`), empty and recursive removal (`delete`, `delete_with_recursive`), entry enumeration (`list_files`, `list_directories`), and process working-directory inspection and mutation (`get_current_directory`, `set_current_directory`). Every member on `Directory` is `public static`, so callers invoke them directly via `Directory::...`.
 
-Like [`File`](spec--solixlib--io--file), `Directory` normalizes `string` literals into ARC-managed `solix.core.String` objects, extracts `char[]` buffers via `.to_chars()`, and delegates OS directory operations through six `private static native` bindings into `__native_solixlib` ([`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs)). When listing entries, `directory_native_list_entries` joins matched entry paths with `\n` (normalizing `\` to `/`) into a single VM-allocated `char[]` buffer, and `Directory::list_entries_internal` splits those lines in pure Solix into an ARC-managed `List<String>`.
+Like [`File`](spec--solixlib--io--file), `Directory` normalizes `string` literals into ARC-managed `solix.core.String` objects, extracts `char[]` buffers via `.to_chars()`, and delegates OS directory operations through six `private static native` bindings into `__native_solixlib` ([`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs)). When listing entries, `directory_native_list_entries` joins matched entry paths with `\n` (normalizing `\` to `/`) into a single VM-allocated `char[]` buffer, and `Directory::list_entries_internal` splits those lines in pure Solix into an ARC-managed `List<String>`.
 
 > [!NOTE]
-> All `Directory` native functions except `directory_native_set_current` pass incoming paths through `resolve_target_path()` in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs), meaning `res://` prefixes resolve relative to `SOLIX_RESOURCE_ROOT` or `<cwd>/resources`. Unlike [`File`](spec--solixlib--io--file), `Directory` does not perform `mount://` `E0330` checks.
+> All `Directory` native functions except `directory_native_set_current` pass incoming paths through `resolve_target_path()` in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs), meaning `res://` prefixes resolve relative to `SOLIX_RESOURCE_ROOT` or `<cwd>/resources`. Unlike [`File`](spec--solixlib--io--file), `Directory` does not perform `mount://` `E0330` checks.
 
 ## Existence, Creation & Deletion
 
@@ -58,7 +58,7 @@ public static void set_current_directory(String directory_path)
 
 ## `__native_solixlib` Native Bindings
 
-`Directory.slx` declares six `private static native` bindings—`native_exists`, `native_create`, `native_delete`, `native_list_entries`, `native_get_current`, and `native_set_current`—all implemented in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs) and registered via `register_symbol_variants`. Refer to [`Native Companion`](spec--solixlib--packaging--native_companion) for the symbol resolution and `SolixCValue` marshaling contract.
+`Directory.slx` declares six `private static native` bindings—`native_exists`, `native_create`, `native_delete`, `native_list_entries`, `native_get_current`, and `native_set_current`—all implemented in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs) and registered via `register_symbol_variants`. Refer to [`Native Companion`](spec--solixlib--packaging--native_companion) for the symbol resolution and `SolixCValue` marshaling contract.
 
 ## Usage Example
 

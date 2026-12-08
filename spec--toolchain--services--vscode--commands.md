@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/toolchain/services/vscode/commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/toolchain/services/vscode/commands.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Extension Commands (`commands.ts`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`editors/vscode/src/commands.ts`](https://github.com/Jehudme/solix-language/blob/v3.5.0/editors/vscode/src/commands.ts) |
+| **Source Scope** | [`editors/vscode/src/commands.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/commands.ts) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The commands module in [`editors/vscode/src/commands.ts`](https://github.com/Jehudme/solix-language/blob/v3.5.0/editors/vscode/src/commands.ts) implements all interactive editor actions, status bar controls, and virtual inspection document providers exposed by the Solix VS Code extension. It bridges CodeLens triggers from `solix lsp`, editor title bar buttons, and Command Palette invocations to either the integrated VS Code terminal (for builds, package syncing, and program execution), the VS Code debug subsystem (for `F5` / CodeLens debugging), or background `solix info` invocations (for disassembly and synthesized public API previews).
+The commands module in [`editors/vscode/src/commands.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/commands.ts) implements all interactive editor actions, status bar controls, and virtual inspection document providers exposed by the Solix VS Code extension. It bridges CodeLens triggers from `solix lsp`, editor title bar buttons, and Command Palette invocations to either the integrated VS Code terminal (for builds, package syncing, and program execution), the VS Code debug subsystem (for `F5` / CodeLens debugging), or background `solix info` invocations (for disassembly and synthesized public API previews).
 
 Mechanically, `registerSolixCommands` maintains a module-scoped `activeBuildProfile` (defaulting to `'debug'`), creates two right-aligned status bar items for switching profiles and triggering builds, watches workspace manifests to keep the selected profile valid, and registers eleven commands (`solix.runMain`, `solix.debugMain`, `solix.runTest`, `solix.debugTest`, `solix.buildProject`, `solix.syncPackages`, `solix.selectProfile`, `solix.showDisassembly`, `solix.showSynthesizedApi`, `solix.restartServer`, and `solix.showReferences`). Terminal-backed commands reuse a single `vscode.Terminal` instance while it remains open and format shell-appropriate chained commands for PowerShell, `cmd.exe`, or POSIX shells.
 

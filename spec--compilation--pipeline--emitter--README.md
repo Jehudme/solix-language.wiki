@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/emitter) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/emitter) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -32,7 +32,7 @@ Cross-cutting runtime guarantees are woven directly into the emission pass rathe
 | [Static Layout](spec--compilation--pipeline--emitter--static_layout) | Module `VirtualHeap` static slot assignment and `@init` (Function ID `0`) synthesis |
 | [Register Allocator](spec--compilation--pipeline--emitter--register_allocator) | 16-bit per-frame virtual register allocation, scratch recycling, and contiguous call windows |
 | [Constant Pool](spec--compilation--pipeline--emitter--constant_pool) | Deduplicated `i64`, bit-exact `f64`, and UTF-8 `String` literal pool management |
-| [ARC Insertion](spec--compilation--pipeline--emitter--arc_insertion) | Deterministic `IncRef` / `DecRef` placement across assignments, overwrites, and scope exits |
+| [ARC Insertion](spec--compilation--pipeline--emitter--arc_insertion) | Deterministic `IncRef` / `DecRef` placement across assignments, overwrites, block-expression ownership transfers, and scope exits |
 | [Exception Tables](spec--compilation--pipeline--emitter--exception_tables) | Sorted `[try_start, try_end) -> handler_pc` `ExceptionHandlerEntry` emission |
 | [External Mangler](spec--compilation--pipeline--emitter--external_mangler) | `<pkg>#<sha256_16>` content-addressed symbol mangling for dynamic dependencies |
 | [Static Linker](spec--compilation--pipeline--emitter--static_linker) | Reachability pruning and standalone static dependency merging into unified `.slxb` modules |

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/cicd/workflows/dev_release.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/cicd/workflows/dev_release.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Rolling Dev Pre-Release Workflow (`dev-release.yml`)
 
@@ -7,17 +7,17 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/workflows/dev-release.yml`](https://github.com/Jehudme/solix-language/blob/v3.5.0/.github/workflows/dev-release.yml) |
+| **Source Scope** | [`.github/workflows/dev-release.yml`](https://github.com/Jehudme/solix-language/blob/v3.7.0/.github/workflows/dev-release.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Rolling Dev Pre-Release workflow (`.github/workflows/dev-release.yml`, named `Dev Release`) maintains the continuous nightly distribution channel for the Solix toolchain. Every time a commit lands on the `dev` integration trunk (or when a maintainer triggers `workflow_dispatch`), the workflow compiles fresh `x86_64-unknown-linux-gnu` release and debug binaries, packages standalone `.tar.gz` and `.tar.xz` archives alongside SHA-256 checksums and a shell installer, collects cross-language benchmark telemetry, code coverage, and sensitive-path audits, and force-updates the rolling `dev` Git tag and GitHub Pre-Release.
+The Rolling Dev Pre-Release workflow (`.github/workflows/dev-release.yml`, named `Dev Release`) maintains the continuous nightly distribution channel for the Solix toolchain. Every time a commit lands on the `dev` integration trunk (or when a maintainer triggers `workflow_dispatch`), the workflow compiles fresh `x86_64-unknown-linux-gnu` release/debug binaries and `x86_64-pc-windows-msvc` release binaries in parallel, packages standalone `.tar.gz`/`.tar.xz` (Linux) and `.zip` (Windows) archives alongside SHA-256 checksums plus `solix-toolchain-installer.sh` and `solix-toolchain-installer.ps1`, collects cross-language benchmark telemetry, code coverage, and sensitive-path audits, and force-updates the rolling `dev` Git tag and GitHub Pre-Release via `publish-dev-release`.
 
-Unlike pull request CI, `dev-release.yml` requires write access to repository tags and releases, so it restricts top-level `permissions:` to `contents: read` and elevates `contents: write` and `issues: write` solely on its single job (`build-and-publish-dev-release`). It pins `actions/checkout` and `actions/cache` to immutable 40-character commit SHAs enforced by `zizmor`, and uses `persist-credentials: true` on `actions/checkout` (alongside explicit `x-access-token:${GH_TOKEN}` push authentication) so the final step can force-push `refs/tags/dev`.
+Unlike pull request CI, `dev-release.yml` requires write access to repository tags and releases, so it restricts top-level `permissions:` to `contents: read` and elevates `contents: write` solely on `publish-dev-release` (with `issues: write` on `build-and-publish-dev-release`). It pins `actions/checkout`, `actions/upload-artifact`, `actions/download-artifact`, and `actions/cache` to immutable 40-character commit SHAs enforced by `zizmor`, and uses `persist-credentials: true` on `actions/checkout` (alongside explicit `x-access-token:${GH_TOKEN}` push authentication) so `publish-dev-release` can force-push `refs/tags/dev`.
 
 > [!NOTE]
-> The rolling `dev` pre-release is intentionally mutable and Linux-x86_64-scoped for rapid nightly validation; immutable multi-platform SemVer releases and crates.io publications are handled exclusively by [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release).
+> The rolling `dev` pre-release is intentionally mutable and covers Linux (`x86_64-unknown-linux-gnu`) and Windows (`x86_64-pc-windows-msvc`) for rapid nightly validation; immutable multi-platform SemVer releases and crates.io publications are handled exclusively by [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release).
 
 ## Triggers, Concurrency & Permissions
 
@@ -41,7 +41,7 @@ The single `build-and-publish-dev-release` job (`ubuntu-latest`) elevates `conte
 
 ## Job Execution, Artifacts & Telemetry Pipeline
 
-`build-and-publish-dev-release` checks out `dev` with `fetch-depth: 0` and `persist-credentials: true`, provisions Rust (`llvm-tools-preview`, `ci-linux` cache), Python, and `solix-bundled-dev-all` via [Composite Setup Action (`solix-setup`)](spec--cicd--workflows--solix_setup), and restores SHA-256-verified `cargo-llvm-cov` v0.9.1.
+`build-and-publish-dev-release` checks out `dev` with `fetch-depth: 0` and `persist-credentials: true`, provisions Rust (`llvm-tools-preview`, `ci-linux` cache), Python, and `solix-bundled-dev-all` via [Composite Setup Action (`solix-setup`)](spec--cicd--workflows--solix_setup), restores SHA-256-verified `cargo-llvm-cov` v0.9.1, and unconditionally installs `rust-src` plus `cross` so containerized native builds during workspace tests succeed even on a bundled-libs cache hit.
 
 | Stage | Key Commands / Tools | Outputs / Artifacts |
 | :--- | :--- | :--- |

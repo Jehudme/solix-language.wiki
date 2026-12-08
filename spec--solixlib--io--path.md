@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/io/path.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/io/path.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — Path
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/Path.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/io/Path.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/Path.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/io/Path.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `Path` is a dual-purpose path abstraction in `package solix.io;` that serves both as an ARC-managed, immutable-style object (`public class Path implements IStringable, IEquatable<Path>`) supporting `/` operator composition and as a collection of static (`::`) path-manipulation utilities. It provides cross-platform segment combining, parent/filename/stem/extension extraction, `.` and `..` component normalization, temporary directory discovery, and `res://` resource URI helpers.
 
-Internally, each `Path` instance stores a private `solix.core.String` field (`raw_value`), delegating heavy path parsing and OS-aware checks to nine `private static native` bindings in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). On the Rust side, `fs_path.rs` uses `std::path::Path` for component parsing and normalizes output separators to forward slashes (`/`), returning newly allocated `char[]` buffers via `alloc_solix_chars` that Solix wraps back into ARC-managed `String` or `Path` objects.
+Internally, each `Path` instance stores a private `solix.core.String` field (`raw_value`), delegating heavy path parsing and OS-aware checks to nine `private static native` bindings in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). On the Rust side, `fs_path.rs` uses `std::path::Path` for component parsing and normalizes output separators to forward slashes (`/`), returning newly allocated `char[]` buffers via `alloc_solix_chars` that Solix wraps back into ARC-managed `String` or `Path` objects.
 
 > [!NOTE]
 > `Path::is_resource_path` and `Path::to_resource_path` execute in pure Solix without native calls, whereas `Path::combine`, `normalize`, `get_directory_name`, `get_file_name`, `get_extension`, `get_file_name_without_extension`, `is_absolute`, `get_temp_path`, and `DIRECTORY_SEPARATOR` delegate to [`Native Companion`](spec--solixlib--packaging--native_companion).

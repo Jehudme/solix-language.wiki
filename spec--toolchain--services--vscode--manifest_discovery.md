@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/toolchain/services/vscode/manifest_discovery.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/toolchain/services/vscode/manifest_discovery.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Workspace Manifest & Profile Discovery (`manifest.ts`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`editors/vscode/src/manifest.ts`](https://github.com/Jehudme/solix-language/blob/v3.5.0/editors/vscode/src/manifest.ts) |
+| **Source Scope** | [`editors/vscode/src/manifest.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/manifest.ts) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The manifest discovery module in [`editors/vscode/src/manifest.ts`](https://github.com/Jehudme/solix-language/blob/v3.5.0/editors/vscode/src/manifest.ts) provides pure filesystem and text-parsing utilities that locate Solix project roots, extract declared build profiles, resolve compiled package artifacts, and construct profile-routed CLI argument arrays. Because commands, task providers, and debug launchers all need to map an arbitrary open `.slx` file or workspace folder back to its enclosing project configuration without spawning a subprocess on every UI interaction, `manifest.ts` keeps project discovery synchronous, deterministic, and independent of the Language Server.
+The manifest discovery module in [`editors/vscode/src/manifest.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/manifest.ts) provides pure filesystem and text-parsing utilities that locate Solix project roots, extract declared build profiles, resolve compiled package artifacts, and construct profile-routed CLI argument arrays. Because commands, task providers, and debug launchers all need to map an arbitrary open `.slx` file or workspace folder back to its enclosing project configuration without spawning a subprocess on every UI interaction, `manifest.ts` keeps project discovery synchronous, deterministic, and independent of the Language Server.
 
 Mechanically, `findProjectRoot` walks upward from a file or directory for up to ten ancestor levels looking for `manifest.yaml`, `manifest.yml`, or `manifest.toml` via `resolveManifestFile`. Once a manifest is located, `parseManifestProfiles` extracts custom or standard profile entries (falling back to `debug`, `release`, and `test` when none are declared), `resolveArtifactPath` locates `.slxp` or `.slxarc` build outputs under `build/<profile>/`, and `buildProfileCommandArgs` formats consistent `build`, `run`, and `test` argument vectors for [`Extension Commands`](spec--toolchain--services--vscode--commands) and [`DAP Debug Adapter Client`](spec--toolchain--services--vscode--debug_client).
 

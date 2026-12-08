@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/system/process.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/system/process.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.system` — Process
 
@@ -7,19 +7,19 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/system/Process.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/system/Process.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
+| **Source Scope** | [`libraries/solixlib/src/system/Process.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/system/Process.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `Process` is the child operating-system process controller in `package solix.system;`. It lets Solix programs configure a command and argument list, spawn an OS subprocess with captured standard output and standard error pipes, wait for completion, terminate running children, and collect outcomes into a [`ProcessResult`](spec--solixlib--system--process_result) record.
 
-When `start()` executes, `Process` serializes its `List<String>` arguments into a tab-delimited (`'\t'`) string via `StringBuilder` and passes the command and serialized arguments across `Process::native_start` into [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs). The native bridge constructs a `std::process::Command`, splits non-empty `\t`-delimited arguments, attaches `Stdio::piped()` to both `stdout` and `stderr`, applies any process-local environment overrides recorded by [`Environment::set_env`](spec--solixlib--system--environment), spawns the child, and stores a `ProcessHandleEntry` inside the global `PROCESS_TABLE` keyed by a monotonically increasing `int64` handle.
+When `start()` executes, `Process` serializes its `List<String>` arguments into a tab-delimited (`'\t'`) string via `StringBuilder` and passes the command and serialized arguments across `Process::native_start` into [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs). The native bridge constructs a `std::process::Command`, splits non-empty `\t`-delimited arguments, attaches `Stdio::piped()` to both `stdout` and `stderr`, applies any process-local environment overrides recorded by [`Environment::set_env`](spec--solixlib--system--environment), spawns the child, and stores a `ProcessHandleEntry` inside the global `PROCESS_TABLE` keyed by a monotonically increasing `int64` handle.
 
 To prevent orphaned OS subprocesses when a `Process` object leaves scope, `Process` defines a deterministic ARC destructor `~Process()` that checks `this.started_flag && !this.exited_flag` and calls `this.kill()`. For one-shot invocations, `Process::run(...)` static overloads construct a `Process`, call `execute()`, and return the resulting [`ProcessResult`](spec--solixlib--system--process_result) directly.
 
 > [!NOTE]
-> Native handle management and `std::process::Command` orchestration live in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) inside [`Native Companion`](spec--solixlib--packaging--native_companion).
+> Native handle management and `std::process::Command` orchestration live in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) inside [`Native Companion`](spec--solixlib--packaging--native_companion).
 
 ## Constructors & Deterministic Destructor
 

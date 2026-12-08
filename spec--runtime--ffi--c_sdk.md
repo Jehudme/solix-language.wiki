@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/ffi/c_sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/ffi/c_sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # C/C++ FFI SDK (`solix::ffi` / `solix_ffi.h`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.5.0/ffi/c/include/solix_ffi.h), [`ffi/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.5.0/ffi/c/CMakeLists.txt), [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/native/ffi.rs) |
+| **Source Scope** | [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.7.0/ffi/c/include/solix_ffi.h), [`ffi/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.7.0/ffi/c/CMakeLists.txt), [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/native/ffi.rs) |
 | **Last Verified** | `2026-12-05` |
 
 ## Summary
 
 The C/C++ FFI SDK (`SOLIX_FFI_VERSION` `"3.4.0"`) is a single-header C11 and C++17 interface library (`ffi/c/include/solix_ffi.h`) exposed via the CMake `INTERFACE` target `solix::ffi` (`solix_ffi`). It gives C and C++ native extensions binary-exact `SolixCValue` constructors and extractors, `SolixVmContext` sentinel validation, symbol-registration macros (`SOLIX_REGISTER_MODULE` and `SOLIX_EXPORT_NATIVES_BEGIN` / `SOLIX_EXPORT_NATIVE` / `SOLIX_EXPORT_NATIVES_END`), and 29 null-safe `static inline` `solix_vm_*` wrappers over the host runtime's C-ABI bridge.
 
-Because `solix_ffi.h` wraps every `SolixVmContext` function pointer in a `static inline` helper that checks `ctx != NULL`, verifies the underlying function pointer is non-null, and guards against zero guest addresses (`0`), C and C++ plugin authors avoid raw vtable indexing errors and unaligned layout bugs. At compile time, `solix_ffi.h` enforces `_Static_assert` (C11) or `static_assert` (C++17) invariants verifying `sizeof(SolixCValue) == 16` and exact byte offsets (`tag` at `0`, `flags` at `4`, `payload` at `8`), guaranteeing ABI parity with [ABI Contract](spec--runtime--ffi--abi_contract).
+Because `solix_ffi.h` wraps every `SolixVmContext` function pointer in a `static inline` helper that checks `ctx != NULL`, verifies the underlying function pointer is non-null, and guards against zero guest addresses (`0`), C and C++ plugin authors avoid raw vtable indexing errors and unaligned layout bugs. At compile time, `solix_ffi.h` enforces `_Static_assert` (C11) or `static_assert` (C++17) invariants verifying `sizeof(SolixCValue) == 16` and exact byte offsets (`tag` at `0`, `flags` at `4`, `payload` at `8`), guaranteeing ABI parity with [ABI Contract](spec--runtime--ffi--abi_contract), while `ffi/c/tests/test_c_ffi.c` verifies the 28-field `SolixVmContext` layout (`sizeof(void*) * 28`, including `is_stop_requested`).
 
 > [!IMPORTANT]
 > C/C++ native libraries compile as shared libraries prefixed `__native_<name>` (or `lib__native_<name>`) and link against `solix::ffi` via `ffi/c/CMakeLists.txt` so [Native Library Loader](spec--runtime--ffi--native_loader) discovers them automatically under `bin/<target_triple>/`.
@@ -141,6 +141,7 @@ All 29 `static inline` helpers declared in `ffi/c/include/solix_ffi.h` follow ex
 | `uint64_t solix_vm_get_metric(const SolixVmContext* ctx, uint32_t metric_id)` | Exported + Inline | Evaluates a runtime execution or environment metric (`0..=55`). |
 | `uint64_t solix_vm_collect_cycles(const SolixVmContext* ctx)` | Exported + Inline | Triggers synchronous Bacon & Rajan cycle collection and returns reclaimed count. |
 | `void solix_vm_set_cycle_threshold(const SolixVmContext* ctx, uint32_t threshold)` | Exported + Inline | Sets the cycle collector candidate threshold (clamped to `>= 1`). |
+| `bool solix_vm_is_stop_requested(const SolixVmContext* ctx)` | Exported | Returns `true` when the active Solix thread has a pending Stage 1 stop or Stage 2 abort request. |
 | `void solix_vm_set_error(void* raw_vm_context, SolixCValue* out_error, const char* message)` | Header Inline | Allocates a guest error string into `*out_error` (falls back to `false` bool tag). |
 
 ---
@@ -149,6 +150,7 @@ All 29 `static inline` helpers declared in `ffi/c/include/solix_ffi.h` follow ex
 
 ### Uses / Redirects To
 - [FFI Index](spec--runtime--ffi--README) — Parent FFI specification index.
+- [Native Registry](spec--runtime--execution--native_registry) — Resolves `solix.core` native built-ins, including generic-type-stripped monomorphized symbols via `NativeRegistry::resolve_symbol`.
 - [ABI Contract](spec--runtime--ffi--abi_contract) — Specifies `SolixCValue`, `SolixVmContext`, and `SOLIX_ARRAY_TAG_*` layouts mirrored in `solix_ffi.h`.
 - [Native Loader](spec--runtime--ffi--native_loader) — Discovers `__native_<name>` shared libraries and invokes `solix_register_natives`.
 - [Host Callbacks](spec--runtime--ffi--host_callbacks) — Explains `out_error` propagation triggered by `solix_vm_set_error`.
@@ -156,4 +158,4 @@ All 29 `static inline` helpers declared in `ffi/c/include/solix_ffi.h` follow ex
 ### Used By / Referenced From
 - [FFI Index](spec--runtime--ffi--README) — Parent FFI group indexing the C/C++ SDK.
 - [Native C Guide](guide--12_native_c) — Step-by-step tutorial for building a C11/C++17 extension with `solix_ffi.h`.
-- [FFI CI Runner](spec--cicd--verification--ffi_runner) — Executes C11 and C++17 `solix::ffi` test suites and `solix_vm_*` parity checks.
+- [FFI CI Runner](spec--cicd--verification--ffi_runner) — Executes C11 and C++17 `solix::ffi` test suites and `solix_vm_*` parity checks (aligned with `solix_ffi.h` `3.6.0`).

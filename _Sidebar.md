@@ -1,4 +1,4 @@
-## Solix v3.5.0
+## Solix v3.7.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**
@@ -16,6 +16,7 @@
 * [10 generics](guide--10_generics)
 * [11 native rust](guide--11_native_rust)
 * [12 native c](guide--12_native_c)
+* [13 multithreading](guide--13_multithreading)
 * [README](guide--README)
 * [README](architecture--README)
 * [cicd](architecture--cicd)
@@ -320,6 +321,7 @@
     * [bootstrap](spec--solixlib--packaging--bootstrap)
     * [layout](spec--solixlib--packaging--layout)
     * [native companion](spec--solixlib--packaging--native_companion)
+  * [sync](spec--solixlib--sync)
     * [README](spec--solixlib--system--README)
     * [environment](spec--solixlib--system--environment)
     * [process](spec--solixlib--system--process)

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/language/modifiers/private.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/language/modifiers/private.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Modifier: `private`
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass2_type_hierarchy.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/binder/passes/pass2_type_hierarchy.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/export_api.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass2_type_hierarchy.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/binder/passes/pass2_type_hierarchy.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/export_api.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -19,7 +19,7 @@ Enforcing `private` spans the lexer, parser, semantic binder, and API exporter w
 > [!IMPORTANT]
 > Because `private` is strictly a member-encapsulation modifier in Solix, it is **not** permitted on top-level `class`, `interface`, `enum`, or free function declarations. Use [`internal`](spec--language--modifiers--internal) when you want a top-level type or package function to remain invisible outside the declaring package.
 
-At the emission and binary packaging boundary, `private` suppresses symbol exposure while preserving binary object layout integrity. The [API exporter](spec--compilation--pipeline--emitter--api_export) omits `private` methods and constructors from Section-7 exported API headers in release builds, and the [pipeline emitter](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) sets `CompiledFunction::is_public = false` while tagging `DeclarationModifier::Private` in the `.slxb` `ExportManifest`. For instance fields, however, `export_api.rs` retains field slots (anonymizing type names where required) so external subclasses inherit accurate byte offsets in `ClassLayout`.
+At the emission and binary packaging boundary, `private` suppresses symbol exposure while preserving binary object layout integrity. The [API exporter](spec--compilation--pipeline--emitter--api_export) omits `private` methods and constructors from Section-7 exported API headers in release builds, and the [pipeline emitter](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) sets `CompiledFunction::is_public = false` while tagging `DeclarationModifier::Private` in the `.slxb` `ExportManifest`. For instance fields, however, `export_api.rs` retains field slots (anonymizing type names where required) so external subclasses inherit accurate byte offsets in `ClassLayout`.
 
 ## Syntax and Lexical Grammar
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/execution/jit/codegen.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/execution/jit/codegen.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Cranelift `0.138` IR Translation & Optimizations
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/jit/compiler.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/vm/jit/compiler.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/jit/compiler.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/vm/jit/compiler.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -124,6 +124,16 @@ IncRef(addr)                                      DecRef(addr)
 When `TailCallDirect` targets the current function (`self_clif_id`) with matching parameter count (`<= 4`) and matching `RegType`s, `translate_function` emits a zero-overhead tail loop: it evaluates the next arguments, overwrites the parameter `Variable`s, and jumps directly to `body_entry_block` without growing the native call stack. Other compiled `CallDirect`/`TailCallDirect` targets emit direct Cranelift `call` instructions followed by `emit_trap_return_check`, while uncompiled or native targets (`CallNativeDirect`, `CallSymbol`) emit `emit_slow_call_dispatch`.
 
 For `CallVirtual` and `CallVirtualDirect`, if `monomorphic_call_caches` provides an `expected_vtable_id` whose target function is already compiled (`clif_id.is_some()`), `emit_virtual_or_interface_call` loads the receiver's `vtable_id` at `heap_ptr + obj + 0` and guards a direct Cranelift `call` on `actual_vt == expected_vtable_id`. On a cache miss (or for `CallInterface`), execution branches to `resolve_blk`, calls `rt_resolve_jit_virtual_fn` or `rt_resolve_jit_interface_fn`, performs `call_indirect` if a non-null JIT function pointer is returned, or falls back to `rt_call_virtual_slow` / `rt_call_interface_slow`.
+
+---
+
+## Inline Synchronization Lowering (`Atomic<T>` & `Mutex<T>`)
+
+Inside `OpCode::CallSymbol`, `try_emit_sync_call_symbol` intercepts monomorphized `Atomic<...>::native_*`, `Mutex<...>::native_*`, `ReadLock<...>::native_read_unlock`, and `WriteLock<...>::native_write_unlock` calls:
+
+- **Primitive `Atomic<T>` (`bool`, `int8`–`int64`, `uint8`–`uint64`, `float32`, `float64`):** Emits Cranelift `atomic_load`, `atomic_store`, `atomic_cas`, and `atomic_rmw` directly on `heap_ptr + obj + 16` (with `bitcast` for floating-point types), bypassing `rt_call_symbol_slow`.
+- **Reference `Atomic<T>` (`Class`, `string`, `Array`):** Emits an inline 32-bit `atomic_cas` (`0 -> 1`) spin-lock at `heap_ptr + obj + 8` (falling back to `solix_rt_acquire_spin_lock_slow` with `spin_loop` + `yield_now` when contended) guarding tagged `u64` reference reads/swaps at `+16` plus `solix_rt_inc_ref` / `solix_rt_dec_ref` ARC barriers.
+- **Uncontended `Mutex<T>` Fast Paths:** `write_lock` emits `atomic_cas(&state, 0, WRITER_BIT)` + `owner_tid = JitContext.current_thread_id`; `read_lock` checks `(state & 0xE000_0000) == 0` and CAS-increments the reader count; `unlock` clears ownership/reader count when uncontended and falls back to `rt_call_symbol_slow` only when contended, poisoned, or waking parked waiters. All sync fast paths call `opt_state.invalidate_heap()`.
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/time/instant.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/time/instant.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.time` — Instant
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/time/Instant.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/time/Instant.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
+| **Source Scope** | [`libraries/solixlib/src/time/Instant.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/time/Instant.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `Instant` (`package solix.time;`) represents a point on a monotonically non-decreasing steady clock stored as an `int64` nanosecond offset (`nanoseconds`) from a process-wide origin. Unlike [`DateTime`](spec--solixlib--time--date_time), which reflects the host wall clock and can jump backward or forward during NTP synchronization or manual clock changes, `Instant` is designed exclusively for measuring elapsed intervals, timeouts, and latencies reliably.
 
-Under the hood, `Instant::now()` and `Instant::elapsed()` invoke `Instant::native_steady_nanos()`, which maps to `time_native_steady_nanos` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs). That native function initializes a single process-wide `LazyLock<std::time::Instant>` (`START_INSTANT`) on first call and returns `START_INSTANT.elapsed().as_nanos() as i64`, ensuring every `Instant` and [`Stopwatch`](spec--solixlib--time--stopwatch) sample within the VM shares the same monotonic baseline.
+Under the hood, `Instant::now()` and `Instant::elapsed()` invoke `Instant::native_steady_nanos()`, which maps to `time_native_steady_nanos` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs). That native function initializes a single process-wide `LazyLock<std::time::Instant>` (`START_INSTANT`) on first call and returns `START_INSTANT.elapsed().as_nanos() as i64`, ensuring every `Instant` and [`Stopwatch`](spec--solixlib--time--stopwatch) sample within the VM shares the same monotonic baseline.
 
 > [!NOTE]
 > Because `Instant` timestamps are anchored to a process-local `START_INSTANT`, raw `to_nanoseconds()` values are only meaningful within the same VM process and should not be persisted across restarts or compared against Unix-epoch [`DateTime`](spec--solixlib--time--date_time) values. For details on native symbol registration, see [Native Companion Library (`__native_solixlib`)](spec--solixlib--packaging--native_companion).

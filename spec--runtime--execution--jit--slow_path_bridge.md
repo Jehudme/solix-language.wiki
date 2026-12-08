@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/runtime/execution/jit/slow_path_bridge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/execution/jit/slow_path_bridge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # JIT Slow-Path C-ABI Bridge (`JitContext`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/jit/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/vm/jit/mod.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/vm/engine.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/jit/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/vm/jit/mod.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/vm/engine.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -37,7 +37,8 @@ At the start of a JIT invocation (`try_invoke_jit` or `try_run_entry_jit`), the 
 | `+0x38` (`56`) | `jit_alloc_bytes` | `usize` | Total bytes bump-allocated inline since the last `sync_to_vm` |
 | `+0x40` (`64`) | `has_trap` | `u8` | Non-zero (`1`) when a `VmTrap` has been raised and JIT execution must unwind |
 | `+0x41` (`65`) | `cycle_collector_enabled` | `u8` | Mirrors `vm.cycle_collector_enabled` (`1` disables inline `DecRef` fast path) |
-| `+0x48` (`72`) | `pending_trap` | `Option<VmTrap>` | Niche-optimized Rust trap payload (`Box<RuntimeError>`) inspected by `try_invoke_jit` on return |
+| `+0x48` (`72`) | `current_thread_id` | `u64` | Active guest `VmThreadHandle.thread_id` read by inline `Mutex` fast paths |
+| `+0x50` (`80`) | `pending_trap` | `Option<VmTrap>` | Niche-optimized Rust trap payload (`Box<RuntimeError>`) inspected by `try_invoke_jit` on return |
 
 When `JitContext::from_vm(vm)` calls `refresh_heap(vm)`, it sets `bump_limit` to `vm.heap.buffer.len().saturating_sub(static_size)` **only** when `static_size + vm.heap.bump_cursor >= vm.heap.high_water_zeroed()`. If `bump_cursor` lies below `high_water_zeroed()`, `bump_limit` is clamped to `bump_cursor`, forcing allocations onto `rt_alloc_object` / `rt_alloc_array` so inline JIT allocation never skips zero-initialization on reused or dirty heap regions ([Virtual Heap](spec--runtime--memory--virtual_heap)).
 
@@ -66,7 +67,7 @@ Before any slow-path helper touches `vm.heap`, it calls `ctx.sync_to_vm(vm)`, wh
 | `solix_rt_resolve_jit_interface_fn` | `(*mut JitContext, obj_addr: u32, target: u32, arg_count: u32) -> *const u8` | Resolves itable target and returns a compiled JIT code pointer via `resolve_jit_target_ptr` for `call_indirect` (or null to fall back to `solix_rt_call_interface_slow`). |
 | `solix_rt_set_field_ref` | `(*mut JitContext, obj_addr: u32, offset: u32, new_addr: u32, is_move: u8)` | Syncs heap, runs `vm.jit_set_field_ref` to enforce ARC retain/release write barriers (or ownership transfer when `is_move != 0`), refreshes heap. |
 | `solix_rt_get_array_slow` | `(*mut JitContext, arr_addr: u32, index_i64: i64, expected_ty_code: u32) -> u64` | Delegates to `vm.jit_get_array_slow` for strings, boxed types, or reference arrays and converts the element into raw 64-bit JIT bits. |
-| `solix_rt_set_array_slow` | `(*mut JitContext, arr_addr: u32, index_i64: i64, raw_val: u64, val_ty_code: u32, is_move: u8)` | Syncs heap, reconstructs `Value`, delegates to `vm.jit_set_array_slow` (covariant checks + ARC barriers), refreshes heap. |
+| `solix_rt_set_array_slow` | `(*mut JitContext, arr_addr: u32, index_i64: i64, raw_val: u64, val_ty_code: u32, is_move: u8)` | Syncs heap, reconstructs `Value`, delegates to `vm.jit_set_array_slow` (covariant checks, ARC barriers, and purple candidate registration preserving the full `tag_and_ref` header word), refreshes heap. |
 | `solix_rt_string_eq` | `(*mut JitContext, left_addr: u32, right_addr: u32) -> u8` | Fast-paths pointer equality and null checks, then compares UTF-8 bytes via `vm.heap.read_string`; returns `1` if equal, `0` otherwise. |
 | `solix_rt_trap_null` | `(*mut JitContext)` | Sets `has_trap = 1` and stores `VmTrap::null_reference()` in `pending_trap`. |
 | `solix_rt_trap_div_zero` | `(*mut JitContext)` | Sets `has_trap = 1` and stores `VmTrap::divide_by_zero()` in `pending_trap`. |

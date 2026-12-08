@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/language/expressions/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/language/expressions/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Expressions Specifications Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/statements/expressions.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/parser/statements/expressions.rs), [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/statements/expressions.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/parser/statements/expressions.rs), [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -68,7 +68,7 @@ Solix evaluates expression operators across `15` precedence tiers ordered below 
 | [Array Literal Expression (`[first, second, third]`)](array_literal.md) | Allocates and populates a homogeneous `ElementType[]` heap array inferred from element types or target context. |
 | [Array & String Indexing (`array[index]`)](array_access.md) | Reads or writes (when target of assignment or `++`/`--`) indexed array elements, tuple slots, or reads string `char` elements with runtime bounds checks (`R0004`). |
 | [Function Pointer Expression](spec--language--expressions--function_pointer) | Typed uncaptured callable value matching `ReturnType(*)(ParamTypes)` syntax; references a function without heap closure allocation. |
-| [Lambda & Closure Expression](spec--language--expressions--lambda) | Anonymous inline callable `[captures](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/language/expressions/params) => expr_or_block` or `(params) => expr`; zero-capture lambdas require no heap closure allocation. |
+| [Lambda & Closure Expression](spec--language--expressions--lambda) | Anonymous inline callable `[captures](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/language/expressions/params) => expr_or_block` or `(params) => expr`; zero-capture lambdas require no heap closure allocation. |
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/net/tcp_stream.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/net/tcp_stream.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.net` — Tcp Stream
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/net/TcpStream.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/net/TcpStream.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/net/TcpStream.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/net/TcpStream.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `TcpStream` (`package solix.net;`) represents a connected, bidirectional TCP socket stream for exchanging raw `int8[]` byte buffers and UTF-8 strings over IPv4 or IPv6 networks. Client applications create instances via `TcpStream::connect` or `TcpStream::connect_timeout`, while server applications receive connected `TcpStream` instances from [TcpListener::accept()](spec--solixlib--net--tcp_listener). Higher-level protocols such as [HttpClient](spec--solixlib--net--http_client) also build directly on `TcpStream`.
 
-Each `TcpStream` holds a `public int64 socket_id` referencing a `SocketHandle::TcpStream(std::net::TcpStream)` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs). Under Automatic Reference Counting (ARC), `~TcpStream()` invokes `this.close()`, which calls `TcpStream::native_close(this.socket_id)` when `this.socket_id > 0` and resets `this.socket_id` to `0`.
+Each `TcpStream` holds a `public int64 socket_id` referencing a `SocketHandle::TcpStream(std::net::TcpStream)` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs). Under Automatic Reference Counting (ARC), `~TcpStream()` invokes `this.close()`, which calls `TcpStream::native_close(this.socket_id)` when `this.socket_id > 0` and resets `this.socket_id` to `0`.
 
 Connection methods validate non-null `host_port` arguments and positive native handles in Solix bytecode, throwing a catchable `[E0333]` [NetworkException](spec--solixlib--net--network_exception) on failure. Subsequent read, write, and timeout operations check `this.socket_id <= 0` safely in Solix before delegating to `net_bridge.rs`, where OS-level socket failures invoke `signal_net_error` (`R0015`).
 

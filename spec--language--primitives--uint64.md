@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/language/primitives/uint64.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/language/primitives/uint64.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Primitive Type: `uint64`
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/types.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-common/src/types.rs), [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-runtime/src/value/model.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates/solix-runtime/src/value/model.rs) |
+| **Source Scope** | [`crates/solix-common/src/types.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-common/src/types.rs), [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/binder/passes/pass3_type_checking.rs), [`crates/solix-runtime/src/value/model.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/value/model.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary

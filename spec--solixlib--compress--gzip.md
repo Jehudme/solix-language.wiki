@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/compress/gzip.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/compress/gzip.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.compress` — Gzip
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/compress/Gzip.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/compress/Gzip.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/compress/Gzip.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/compress/Gzip.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The `Gzip` module in `solix.compress` provides RFC 1952 gzip compression and decompression for `int8[]` buffers and strings, alongside the package-wide `CompressionException` class. Unlike [`Deflate`](spec--solixlib--compress--deflate) (raw RFC 1951 streams) and [`Zlib`](spec--solixlib--compress--zlib) (RFC 1950 2-byte header with Adler-32), `Gzip` wraps compressed DEFLATE data in a standard 10-byte gzip header (`0x1F 0x8B` magic, deflate method `8`) and an 8-byte trailer containing a CRC-32 checksum and uncompressed input size (`ISIZE`).
 
-`Gzip` is a stateless static utility class whose pure Solix methods guard against `null` inputs and marshal `String`/`char[]` text conversions, delegating binary compression and decompression via `private static native` methods (`native_compress` and `native_decompress`) into [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) inside [`__native_solixlib`](spec--solixlib--packaging--native_companion).
+`Gzip` is a stateless static utility class whose pure Solix methods guard against `null` inputs and marshal `String`/`char[]` text conversions, delegating binary compression and decompression via `private static native` methods (`native_compress` and `native_decompress`) into [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) inside [`__native_solixlib`](spec--solixlib--packaging--native_companion).
 
 In `compress_bridge.rs`, `gzip_native_compress` and `gzip_native_decompress` use `flate2::write::GzEncoder` (`Compression::default()`) and `flate2::read::GzDecoder`. Result buffers are allocated on the VM's Automatic Reference Counting (ARC) heap via `alloc_solix_bytes`, so callers receive standard managed `int8[]` or `String` values with automatic memory reclamation and no native stream handles to close.
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/io/resource.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/io/resource.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — Resource
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/Resource.slx`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/src/io/Resource.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/Resource.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/io/Resource.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The `Resource` class in `package solix.io;` provides a static-only asset loading interface for reading bundled or workspace-local resource files without hardcoding host filesystem paths. Applications use `Resource` to locate the active resource root directory, resolve virtual asset paths, check whether an asset exists, and load UTF-8 text or line-split collections into memory. Because `Resource` exposes only `static` methods and holds no mutable instance state, callers do not allocate `Resource` objects or manage destructors; every returned [`String`](spec--solixlib--core--string) and [`List<String>`](spec--solixlib--collections--list) is managed by Solix's deterministic Automatic Reference Counting ([ARC](spec--runtime--memory--arc)) heap.
 
-Internally, `Resource` bridges pure Solix wrapper logic with the `__native_solixlib` (`solixlib_native`) Rust runtime library via four `private static native` declarations backed by [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). Before crossing the FFI boundary, `Resource` normalizes incoming paths by stripping any leading `mount://` scheme prefix and converting `String` values to `char[]` buffers. Inside `solixlib_native`, the resolver inspects the `res://` virtual scheme against the active resource root (`SOLIX_RESOURCE_ROOT` or `./resources`), while unprefixed paths are resolved directly against the host working directory.
+Internally, `Resource` bridges pure Solix wrapper logic with the `__native_solixlib` (`solixlib_native`) Rust runtime library via four `private static native` declarations backed by [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs). Before crossing the FFI boundary, `Resource` normalizes incoming paths by stripping any leading `mount://` scheme prefix and converting `String` values to `char[]` buffers. Inside `solixlib_native`, the resolver inspects the `res://` virtual scheme against the active resource root (`SOLIX_RESOURCE_ROOT` or `./resources`), while unprefixed paths are resolved directly against the host working directory.
 
 > [!NOTE]
 > **Package & Implementation Boundary:** `package solix.io;` declares `public class Resource`, which delegates host filesystem queries and UTF-8 reads to `solixlib_native` (`resource_native_*` functions in `fs_path.rs`). See [Native Companion](spec--solixlib--packaging--native_companion) for the `__native_solixlib` FFI marshaling contract and [Resource Staging](spec--compilation--bundling--resource_staging) for how `res://` assets are packaged into `.slxp` / `.slxpac` containers.
@@ -80,7 +80,7 @@ Loads the full resource text via `Resource::read_all_text(relative_path)`, split
 
 ## Native Bridge Mapping
 
-`Resource` declares four `private static native` bindings that map to exported C-ABI functions registered by `register_fs_path_natives` in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs): `native_get_resource_root()` maps to `resource_native_get_resource_root`, `native_get_path(char[])` maps to `resource_native_get_path`, `native_exists(char[])` maps to `resource_native_exists`, and `native_read_all_text(char[])` maps to `resource_native_read_all_text`. All string arguments cross the ABI as Solix `char[]` arrays and are allocated back onto the VM heap via `alloc_solix_chars`.
+`Resource` declares four `private static native` bindings that map to exported C-ABI functions registered by `register_fs_path_natives` in [`fs_path.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/fs_path.rs): `native_get_resource_root()` maps to `resource_native_get_resource_root`, `native_get_path(char[])` maps to `resource_native_get_path`, `native_exists(char[])` maps to `resource_native_exists`, and `native_read_all_text(char[])` maps to `resource_native_read_all_text`. All string arguments cross the ABI as Solix `char[]` arrays and are allocated back onto the VM heap via `alloc_solix_chars`.
 
 ## Example
 

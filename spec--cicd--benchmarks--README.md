@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/cicd/benchmarks/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/cicd/benchmarks/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Performance Benchmarks Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.5.0/scripts/bench/solix_bench.py), [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.5.0/benchmarks/config.json), [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/benchmarks/workloads) |
+| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/bench/solix_bench.py), [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.7.0/benchmarks/config.json), [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/benchmarks/workloads) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Solix performance benchmarking subsystem provides a unified, cross-platform framework for verifying cross-language algorithmic parity, measuring compiler and runtime performance, and gating pull requests and releases against regressions. Orchestrated by [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.5.0/scripts/bench/solix_bench.py), the suite executes isolated child-process benchmarks across sixteen standardized workloads, capturing precompilation latency (`solix compile`), VM/JIT execution throughput, cold-start overhead, and active peak resident set size (RSS) alongside host hardware telemetry.
+The Solix performance benchmarking subsystem provides a unified, cross-platform framework for verifying cross-language algorithmic parity, measuring compiler and runtime performance, and gating pull requests and releases against regressions. Orchestrated by [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/bench/solix_bench.py), the suite executes isolated child-process benchmarks across sixteen standardized workloads, capturing precompilation latency (`solix compile`), VM/JIT execution throughput, cold-start overhead, and active peak resident set size (RSS) alongside host hardware telemetry.
 
 Rather than mixing harness mechanics, workload algorithms, and report generation into a single monolithic document, this category separates the subsystem into three focused specifications. The [Benchmark Runner Harness (`solix_bench.py`)](spec--cicd--benchmarks--harness) defines engine discovery, process isolation, Linux CPU core pinning, 1 ms `/proc` memory polling, and CLI subcommands (`verify`, `run`, `compare`). The [Benchmark Workloads & Scenarios](spec--cicd--benchmarks--workloads) specification catalogs all sixteen workloads (`01_fib_recursive` through `16_multi_binary_link`) and their `RESULT:<value>` checksum parity contract across Solix, Python 3, Lua 5.4, LuaJIT, C (`-O3`), and Java. Finally, [Cross-Language & PR Baseline Reporting](spec--cicd--benchmarks--comparison) details geometric-mean regression math, multi-baseline trend tables, and the GitHub Actions reporting pipelines that publish sticky `<!-- solix-pr-benchmark -->` pull-request comments and release notes.
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solixlib Standard Library Specifications Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib) |
+| **Source Scope** | [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Solix standard library (`solixlib`) provides the managed and host-native runtime substrate for general-purpose Solix applications. Authored as package `solix` (`version: "2.3.0"`, `kind: library`) under [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib/manifest.yaml), the library organizes its public API across ten namespaces—`solix.core`, `solix.collections`, `solix.io`, `solix.json`, `solix.compress`, `solix.crypto`, `solix.math`, `solix.net`, `solix.system`, and `solix.time`—while delegating operating-system descriptors, codecs, cryptography, networking, and scalar intrinsics to its dedicated Rust companion crate `solixlib_native` (`__native_solixlib`).
+The Solix standard library (`solixlib`) provides the managed and host-native runtime substrate for general-purpose Solix applications. Authored as package `solix` (`version: "2.3.0"`, `kind: library`) under [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/manifest.yaml), the library organizes its public API across ten namespaces—`solix.core`, `solix.collections`, `solix.io`, `solix.json`, `solix.compress`, `solix.crypto`, `solix.math`, `solix.net`, `solix.system`, and `solix.time`—while delegating operating-system descriptors, codecs, cryptography, networking, and scalar intrinsics to its dedicated Rust companion crate `solixlib_native` (`__native_solixlib`).
 
 Unlike toolchains that hardcode standard-library symbols inside compiler internals, `solixlib` compiles through Solix's declarative package manifest and `.slxarc`/`.slxp` archive pipeline. Library profiles enforce `embed_ast: true` and `strip_dead_code: false` so every public generic class, interface, and exception survives into `binaries.slxb` alongside serialized `SLXAST01` metadata, while the CLI toolchain embeds the compiled `solix.slxarc` archive for offline first-run materialization into `~/.solix/packages/`.
 
@@ -53,6 +53,7 @@ Memory safety and deterministic resource cleanup across `solixlib` rest on Autom
 - [Math Index](spec--solixlib--math--README) — Documents `Math` constants, transcendental functions, and the `Random` PRNG.
 - [Net Index](spec--solixlib--net--README) — Documents `TcpListener`, `TcpStream`, `UdpSocket`, `HttpClient`, and `NetworkException`.
 - [System Index](spec--solixlib--system--README) — Documents `Environment`, `Process`, `ProcessResult`, `Console`, `Vm`, and `VmMetrics`.
+- [Synchronization Specification](spec--solixlib--sync) — Documents `Channel<T>`, `ThreadPool`, `Semaphore`, `Barrier`, `Once`, and `OnceLock<T>` in `solix.sync`.
 - [Time Index](spec--solixlib--time--README) — Documents `DateTime`, `Duration`, `Instant`, and `Stopwatch`.
 - [Errors Index](spec--solixlib--errors--README) — Documents structured `[E0330]`–`[E0334]` standard-library diagnostics and recovery paths.
 
@@ -69,5 +70,6 @@ Memory safety and deterministic resource cleanup across `solixlib` rest on Autom
 - [Math Index](spec--solixlib--math--README) — Child domain providing numerical constants, intrinsics, and PRNG facilities.
 - [Net Index](spec--solixlib--net--README) — Child domain providing socket and HTTP/1.1 networking.
 - [System Index](spec--solixlib--system--README) — Child domain providing host process and VM introspection APIs.
+- [Synchronization Specification](spec--solixlib--sync) — Child specification providing high-level `solix.sync` concurrency primitives.
 - [Time Index](spec--solixlib--time--README) — Child domain providing monotonic and calendar time types.
 - [Errors Index](spec--solixlib--errors--README) — Child domain cataloging standard-library diagnostic codes.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.5.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Specifications Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Specification Hub |
 | **Architecture** | All (`language`, `compilation`, `runtime`, `toolchain`, `solixlib`, `cicd`) |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/crates), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/ffi), [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/libraries/solixlib), [`scripts/`](https://github.com/Jehudme/solix-language/blob/v3.5.0/scripts) |
+| **Source Scope** | [`crates/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/ffi), [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib), [`scripts/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -16,7 +16,7 @@ The Solix Specifications Index is the normative reference hub uniting every sing
 
 Splitting specifications into six orthogonal trees keeps language semantics, compiler internals, VM execution, CLI/IDE tooling, standard library contracts, and CI/CD automation decoupled cleanly. Syntax rules and type-system semantics under [spec/language/](spec--language--README) govern surface code without leaking bytecode offsets; [spec/compilation/](spec--compilation--README) translates `manifest.yaml` configurations, SemVer dependencies, semantic binder passes, and native bridges into `.slxb` and `.slxp` containers; and [spec/runtime/](spec--runtime--README) specifies container verification, the 64-bit register ISA, Cranelift JIT tiers, deterministic ARC heap reclamation, and C/Rust FFI boundaries.
 
-Surrounding the core language and execution stack, [spec/toolchain/](spec--toolchain--README) defines the `solix` CLI dispatcher, `~/.solix/packages/` store, all 19 CLI subcommands, and LSP/DAP/VS Code protocol services; [spec/solixlib/](spec--solixlib--README) specifies the bundled standard library namespaces and `__native_solixlib` companion crate; and [spec/cicd/](spec--cicd--README) documents GitHub Actions workflows, verification gates, cross-language benchmarks, and release automation. Every page follows the prose-first standards in [GL-0010](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/guidelines/authoring-docs.md) and [GL-0005](https://github.com/Jehudme/solix-language/blob/v3.5.0/docs/guidelines/authoring-specs.md), weaving gradual contextual redirects directly into explanatory text alongside symmetric `Uses` / `Used By` links.
+Surrounding the core language and execution stack, [spec/toolchain/](spec--toolchain--README) defines the `solix` CLI dispatcher, `~/.solix/packages/` store, all 19 CLI subcommands, and LSP/DAP/VS Code protocol services; [spec/solixlib/](spec--solixlib--README) specifies the bundled standard library namespaces and `__native_solixlib` companion crate; and [spec/cicd/](spec--cicd--README) documents GitHub Actions workflows, verification gates, cross-language benchmarks, and release automation. Every page follows the prose-first standards in [GL-0010](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/guidelines/authoring-docs.md) and [GL-0005](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/guidelines/authoring-specs.md), weaving gradual contextual redirects directly into explanatory text alongside symmetric `Uses` / `Used By` links.
 
 > [!NOTE]
 > New contributors looking for hands-on walkthroughs before diving into formal contracts should start in [User Guides](guide--README), while systems engineers seeking end-to-end architectural flow should read the corresponding monograph in [Domain Architectures](architecture--README) first.
