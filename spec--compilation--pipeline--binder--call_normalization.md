@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/compilation/pipeline/binder/call_normalization.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/binder/call_normalization.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Overload & Operator Call Normalization (`call_normalizer.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/binder/call_normalizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/binder/call_normalizer.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/binder/call_normalizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/binder/call_normalizer.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

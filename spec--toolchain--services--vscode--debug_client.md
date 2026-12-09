@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/toolchain/services/vscode/debug_client.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/vscode/debug_client.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # DAP Debug Adapter Client (`debug.ts`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`editors/vscode/src/debug.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/debug.ts), [`editors/vscode/package.json`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/package.json) |
+| **Source Scope** | [`editors/vscode/src/debug.ts`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/src/debug.ts), [`editors/vscode/package.json`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/package.json) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The debug client module in [`editors/vscode/src/debug.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/debug.ts) connects VS Code's Debug Adapter Protocol UI to `solix dap`, enabling interactive breakpoints, stepping, call stack inspection, and inline variable overlays for Solix programs and test suites. It bridges a critical gap between source editing and VM execution: because `solix dap` debugs compiled `.slxb` or `.slxp`/`.slxarc` bytecode containers rather than uncompiled `.slx` text, the debug client automatically compiles the enclosing project before starting a debug session and rewrites the launch target to the freshly built archive.
+The debug client module in [`editors/vscode/src/debug.ts`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/src/debug.ts) connects VS Code's Debug Adapter Protocol UI to `solix dap`, enabling interactive breakpoints, stepping, call stack inspection, and inline variable overlays for Solix programs and test suites. It bridges a critical gap between source editing and VM execution: because `solix dap` debugs compiled `.slxb` or `.slxp`/`.slxarc` bytecode containers rather than uncompiled `.slx` text, the debug client automatically compiles the enclosing project before starting a debug session and rewrites the launch target to the freshly built archive.
 
 Mechanically, `debug.ts` exports three providers registered in [`VS Code Extension Entrypoint`](spec--toolchain--services--vscode--extension): `SolixDebugAdapterDescriptorFactory` (which spawns `solix dap` either in an integrated terminal over an ephemeral localhost TCP port or in headless `--stdio` mode), `SolixDebugConfigurationProvider` (which handles zero-configuration `F5` launches and pre-launch `solix build` orchestration), and `SolixInlineValuesProvider` (which scans visible source lines to render live variable values inline while paused at a breakpoint).
 

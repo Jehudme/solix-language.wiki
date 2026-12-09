@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/cicd/workflows/solix_setup.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/workflows/solix_setup.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Composite Setup Action (`solix-setup`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/actions/solix-setup/action.yml`](https://github.com/Jehudme/solix-language/blob/v3.7.0/.github/actions/solix-setup/action.yml) |
+| **Source Scope** | [`.github/actions/solix-setup/action.yml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/.github/actions/solix-setup/action.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -34,7 +34,7 @@ The composite action exposes ten optional string inputs and one output (`bundled
 | `enable-python` | `"true"` | Provisions Python `3.12` via `actions/setup-python` |
 | `enable-node` | `"false"` | Provisions Node.js `22` with `npm` cache keyed on `editors/vscode/package-lock.json` |
 | `restore-bundled-libs` | `"false"` | Restores `crates/solix-toolchain/assets/packages` via `actions/cache` |
-| `bundled-libs-key-prefix` | `"solix-bundled"` | Prefix for `${{ prefix }}-${{ runner.os }}-${{ hashFiles('libraries/**', 'crates/solix-common/src/**', 'crates/solix-compilation/src/**', 'crates/solix-toolchain/assets/scripts/**', 'scripts/release/build_default_libraries.py') }}` |
+| `bundled-libs-key-prefix` | `"solix-bundled"` | Prefix for `${{ prefix }}-${{ runner.os }}-${{ hashFiles('libraries/**', 'crates/solix-toolchain/assets/scripts/**', 'scripts/release/build_default_libraries.py') }}` |
 | **Output:** `bundled-libs-cache-hit` | — | Mirrors `steps.bundled-libs-cache.outputs.cache-hit` (`"true"` on cache hit) |
 
 ```yaml

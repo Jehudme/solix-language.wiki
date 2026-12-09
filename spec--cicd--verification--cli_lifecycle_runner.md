@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/cicd/verification/cli_lifecycle_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/verification/cli_lifecycle_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Lifecycle Test Matrix (`test_cli_lifecycle_matrix.py`, `test_scaffold.py`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/tests/test_cli_lifecycle_matrix.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/tests/test_cli_lifecycle_matrix.py), [`scripts/tests/test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/tests/test_scaffold.py) |
+| **Source Scope** | [`scripts/tests/test_cli_lifecycle_matrix.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_cli_lifecycle_matrix.py), [`scripts/tests/test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_scaffold.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The CLI lifecycle test matrix provides hermetic, end-to-end verification of the `solix` toolchain binary across Linux, macOS, and Windows runners. Rather than testing individual subcommands in isolation against mocked state, [`test_cli_lifecycle_matrix.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/tests/test_cli_lifecycle_matrix.py) executes a continuous 14-phase developer workflow in a fresh temporary directory—from scaffolding a new project and formatting source code through building, running on the VM, inspecting containers, exporting/installing/listing/uninstalling packages, generating offline documentation, cleaning caches, and checking daemon protocol entrypoints.
+The CLI lifecycle test matrix provides hermetic, end-to-end verification of the `solix` toolchain binary across Linux, macOS, and Windows runners. Rather than testing individual subcommands in isolation against mocked state, [`test_cli_lifecycle_matrix.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_cli_lifecycle_matrix.py) executes a continuous 14-phase developer workflow in a fresh temporary directory—from scaffolding a new project and formatting source code through building, running on the VM, inspecting containers, exporting/installing/listing/uninstalling packages, generating offline documentation, cleaning caches, and checking daemon protocol entrypoints.
 
-Complementing the full binary matrix, [`test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/tests/test_scaffold.py) unit-tests `solix_scaffold.py` directly to guarantee that newly scaffolded projects resolve and pin the active bundled `solix` standard library version accurately, honor `--no-std` freestanding mode, and respect explicit dependency version overrides.
+Complementing the full binary matrix, [`test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_scaffold.py) unit-tests `solix_scaffold.py` directly to guarantee that newly scaffolded projects resolve and pin the active bundled `solix` standard library version accurately, honor `--no-std` freestanding mode, and respect explicit dependency version overrides.
 
 > [!NOTE]
 > Every active subcommand defined in `crates/solix-toolchain/src/cli.rs` is required to appear in `test_cli_lifecycle_matrix.py`, a mandate enforced automatically by [Governance & Docs Unit Tests](spec--cicd--verification--governance_tests). For individual flag contracts, see the [Toolchain Commands Index](spec--toolchain--commands--README).
@@ -60,7 +60,7 @@ Phases 12 through 14 validate offline portal materialization, workspace hygiene,
 
 ## Bundled Standard Library Scaffold Unit Tests
 
-`TestSolixScaffold` in [`scripts/tests/test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/tests/test_scaffold.py) tests `solix_scaffold.py` independently of the compiled Rust binary. `test_parse_bundled_package_version_prefers_release_and_rejects_invalid` confirms that `parse_bundled_package_version` selects the `release` profile version over `debug` when both exist in `bundled_manifest.json` and returns `None` for malformed JSON or missing package names.
+`TestSolixScaffold` in [`scripts/tests/test_scaffold.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_scaffold.py) tests `solix_scaffold.py` independently of the compiled Rust binary. `test_parse_bundled_package_version_prefers_release_and_rejects_invalid` confirms that `parse_bundled_package_version` selects the `release` profile version over `debug` when both exist in `bundled_manifest.json` and returns `None` for malformed JSON or missing package names.
 
 `test_generate_project_pins_active_bundled_solix_version` creates a temporary `SOLIX_BUNDLED_PACKAGES_DIR` containing a synthetic `bundled_manifest.json`, invokes `generate_project(..., no_native=True)`, and asserts that the generated `manifest.yaml` pins the bundled `solix` version rather than a hardcoded fallback. Finally, `test_generate_project_no_std_and_explicit_override` verifies that `no_std=True` omits `solix:` from `manifest.yaml` entirely, whereas passing `dependencies=["solix@4.5.6"]` writes the explicit version override.
 

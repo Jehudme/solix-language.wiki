@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/net/network_exception.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/net/network_exception.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.net` — Network Exception
 
@@ -7,16 +7,16 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/net/NetworkException.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/net/NetworkException.slx) |
+| **Source Scope** | [`libraries/solixlib/src/net/NetworkException.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/net/NetworkException.slx) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `NetworkException` (`package solix.net;`) is the standard exception class raised when socket or HTTP/1.1 transport validation fails in `solix.net`. Extending `Exception` from `solix.core`, it gives Solix applications a dedicated, strongly typed catch target (`catch (NetworkException net_error)`) for connection failures, invalid endpoints, closed listeners, unsupported URL schemes, and empty HTTP responses.
 
-The class is implemented entirely in pure Solix bytecode in [`NetworkException.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/net/NetworkException.slx) with no `__native_solixlib` FFI declarations. Under Automatic Reference Counting (ARC), `NetworkException` inherits `public string message`, `public Exception cause`, and all accessor methods from [Exceptions](spec--solixlib--core--exceptions), requiring no custom destructor because its fields hold only managed references.
+The class is implemented entirely in pure Solix bytecode in [`NetworkException.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/net/NetworkException.slx) with no `__native_solixlib` FFI declarations. Under Automatic Reference Counting (ARC), `NetworkException` inherits `public string message`, `public Exception cause`, and all accessor methods from [Exceptions](spec--solixlib--core--exceptions), requiring no custom destructor because its fields hold only managed references.
 
-Across `solix.net`, pure-Solix argument checks and post-call handle checks prefix `NetworkException` messages with `[E0333]` so callers and diagnostic tooling can identify transport errors uniformly. However, failures that occur inside C-ABI callbacks in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) report `[E0333]` through `set_native_error`, which triggers an uncatchable VM trap (`R0015`) rather than a guest `NetworkException`.
+Across `solix.net`, pure-Solix argument checks and post-call handle checks prefix `NetworkException` messages with `[E0333]` so callers and diagnostic tooling can identify transport errors uniformly. However, failures that occur inside C-ABI callbacks in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) report `[E0333]` through `set_native_error`, which triggers an uncatchable VM trap (`R0015`) rather than a guest `NetworkException`.
 
 > [!NOTE]
 > For the full `Exception` base contract, causal chaining semantics, and sibling standard-library exception classes, see [Exceptions](spec--solixlib--core--exceptions). For the complete `[E0330]`–`[E0334]` diagnostic catalog, see [Stdlib Errors (`E0330`–`E0334`)](spec--solixlib--errors--stdlib_errors).

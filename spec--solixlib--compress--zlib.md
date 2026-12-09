@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/compress/zlib.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/compress/zlib.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.compress` — Zlib
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/compress/Zlib.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/compress/Zlib.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/compress/Zlib.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/compress/Zlib.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The `Zlib` class in `solix.compress` provides RFC 1950 zlib-framed compression and decompression for `int8[]` byte arrays and text strings. Positioned between [`Deflate`](spec--solixlib--compress--deflate) (unframed RFC 1951 bitstreams) and [`Gzip`](spec--solixlib--compress--gzip) (10-byte RFC 1952 file headers with CRC-32), `Zlib` wraps DEFLATE streams in a compact 2-byte `CMF`/`FLG` header and a 4-byte big-endian Adler-32 checksum trailer, making it well suited for network protocols, PNG/PDF streams, and compact in-memory envelopes that require fast integrity checking with minimal framing overhead.
 
-`Zlib` is a stateless static class without public constructors or instance state. Its pure Solix methods handle `null` buffer checks and `String`/`char[]`/`int8[]` conversions before invoking `private static native` entrypoints (`native_compress` and `native_decompress`) implemented in [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) inside [`__native_solixlib`](spec--solixlib--packaging--native_companion).
+`Zlib` is a stateless static class without public constructors or instance state. Its pure Solix methods handle `null` buffer checks and `String`/`char[]`/`int8[]` conversions before invoking `private static native` entrypoints (`native_compress` and `native_decompress`) implemented in [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) inside [`__native_solixlib`](spec--solixlib--packaging--native_companion).
 
 Inside `compress_bridge.rs`, `zlib_native_compress` and `zlib_native_decompress` delegate to `flate2::write::ZlibEncoder` (configured with `Compression::default()`) and `flate2::read::ZlibDecoder`. Decompressed and compressed byte arrays are allocated directly on the VM's Automatic Reference Counting (ARC) heap via `alloc_solix_bytes`, ensuring deterministic memory reclamation with no native handle leaks.
 

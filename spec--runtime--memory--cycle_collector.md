@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/memory/cycle_collector.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/memory/cycle_collector.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Synchronous Bacon-Rajan Cycle Collector
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/memory/cycle_collector.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/memory/cycle_collector.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/memory/cycle_collector.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/memory/cycle_collector.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -57,6 +57,8 @@ Immortal blocks (`ref_count == MAX_REF_COUNT`) and `Raw`/scalar blocks return an
 ## Destructor Shielding & Microsecond Budget Slicing
 
 Before iterating `valid_roots`, `collect_cycles_deferred` checks `collection_start_time.elapsed().as_micros() as u64 >= budget_limit` whenever `cycle_budget_us` is configured (`--cycle-budget-us`). If the budget is exhausted, remaining roots are pushed into `deferred_roots`, emitted with `[W0340]` diagnostic logging, and returned to `purple_buffer` for the next collection cycle.
+
+In multithreaded VMs (`heap.is_multithreaded()`), `Vm::collect_cycles` serializes collectors via `ThreadManager::begin_stw_pause` / `end_stw_pause` so concurrent worker threads cannot run `collect_cycles_deferred` simultaneously, sets `BIT_STW_PAUSE` on all alive peer threads (including `Waiting` / `Sleeping` threads so they park via `wait_if_stw_paused` upon wakeup), and skips the non-atomic zero-refcount `force_deallocate` shortcut because `atomic_dec_ref` already assigns deallocation ownership to the thread that decrements `ref_count` to `0`.
 
 When `Vm::collect_cycles` receives `CollectedCycleBatch`, it inspects each address in `reclaimed_addresses` for a `BlockTag::Object` with a custom `~ClassName()` destructor (`destructor_id`). If no destructors exist, every block is freed immediately via `VirtualHeap::force_deallocate`. If at least one cyclic object defines a destructor, the VM shields the entire batch before running any guest code:
 1. Any trial-decremented edge from a reclaimed cyclic parent to a surviving external child (`!reclaimed_set.contains(child_addr)`) has its `ref_count` restored so destructors inspecting external fields see valid counts.

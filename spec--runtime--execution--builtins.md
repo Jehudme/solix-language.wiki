@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/execution/builtins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/execution/builtins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # VM Built-in Intrinsics
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/builtins.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/native/builtins.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/native/builtins.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/native/builtins.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 VM built-in intrinsics provide core language operations—console output (`print`, `println`), runtime assertions (`assert`), Unix epoch timing (`clock`, `now`), and heap-allocated string concatenation (`__builtin_str_concat`)—directly inside the `solix-runtime` host process without loading external `__native_*` shared libraries. By registering these Rust callbacks during virtual machine initialization, Solix guarantees that every program and test harness has deterministic access to essential I/O, diagnostic, and timing primitives regardless of platform dynamic-linking configuration.
 
-Mechanically, [`register_all_builtins`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/native/builtins.rs) populates a [`NativeRegistry`](spec--runtime--execution--native_registry) with `NativeCallback::Rust` function pointers keyed by canonical and class-qualified names (`Console::print`, `Console::println`). When bytecode invokes a built-in via `CallNativeDirect` or `CallSymbol` in the [Interpreter Dispatch](spec--runtime--execution--interpreter) loop, the VM passes a mutable `VirtualMachine` reference and the argument slice from `register_stack` directly to the Rust handler, bypassing `SolixCValue` C-ABI marshaling. Additionally, the [Cranelift JIT](spec--runtime--execution--jit--README) compiler recognizes `Math::sqrt` and `sqrt` at `CallSymbol` sites with `float64` operands and lowers them directly to the hardware `fsqrt` instruction, as specified in [Cranelift Codegen](spec--runtime--execution--jit--codegen).
+Mechanically, [`register_all_builtins`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/native/builtins.rs) populates a [`NativeRegistry`](spec--runtime--execution--native_registry) with `NativeCallback::Rust` function pointers keyed by canonical and class-qualified names (`Console::print`, `Console::println`). When bytecode invokes a built-in via `CallNativeDirect` or `CallSymbol` in the [Interpreter Dispatch](spec--runtime--execution--interpreter) loop, the VM passes a mutable `VirtualMachine` reference and the argument slice from `register_stack` directly to the Rust handler, bypassing `SolixCValue` C-ABI marshaling. Additionally, the [Cranelift JIT](spec--runtime--execution--jit--README) compiler recognizes `Math::sqrt` and `sqrt` at `CallSymbol` sites with `float64` operands and lowers them directly to the hardware `fsqrt` instruction, as specified in [Cranelift Codegen](spec--runtime--execution--jit--codegen).
 
 > [!NOTE]
 > Built-in handlers operate entirely within `#![forbid(unsafe_code)]`. All heap reads for string formatting and heap allocations for concatenated strings pass through the bounds-checked `VirtualHeap` APIs documented in [Virtual Heap](spec--runtime--memory--virtual_heap).

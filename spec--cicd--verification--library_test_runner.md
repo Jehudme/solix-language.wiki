@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/cicd/verification/library_test_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/verification/library_test_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Standard Library Test Runner (`run_library_tests_with_recovery.py`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/run_library_tests_with_recovery.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/ci/run_library_tests_with_recovery.py) |
+| **Source Scope** | [`scripts/ci/run_library_tests_with_recovery.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/ci/run_library_tests_with_recovery.py) |
 | **Last Verified** | `2026-12-07` |
 
 ## Summary
 
 The standard library test runner executes `solix test ...` across every bundled Solix package under `libraries/` (including `solixlib` and `raylib`), building the `test` profile and running all discovered `test_*` / `TestRunner::test` entry points while automatically recovering from stale bytecode caches when compiler or VM runtime internals change. In multi-phase CI pipelines, cached library `build/` directories may have been compiled against an older bytecode layout or native ABI before a pull request modified `crates/solix-compilation` or `crates/solix-runtime`.
 
-Instead of forcing an unconditional clean rebuild on every run or failing noisily on harmless cache skew, [`run_library_tests_with_recovery.py`](https://github.com/Jehudme/solix-language/blob/v3.7.0/scripts/ci/run_library_tests_with_recovery.py) implements a two-phase execution and recovery loop per library. It first attempts to run tests with any existing cached artifacts; only if that initial attempt exits non-zero does it wipe the library's `build/` directory and recompile cleanly from source before deciding whether the test suite genuinely failed.
+Instead of forcing an unconditional clean rebuild on every run or failing noisily on harmless cache skew, [`run_library_tests_with_recovery.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/ci/run_library_tests_with_recovery.py) implements a two-phase execution and recovery loop per library. It first attempts to run tests with any existing cached artifacts; only if that initial attempt exits non-zero does it wipe the library's `build/` directory and recompile cleanly from source before deciding whether the test suite genuinely failed.
 
 > [!NOTE]
 > For how the `solix build` command compiles packages under `--profile test` and manages artifact caches, see the [Build Command Specification](spec--toolchain--commands--build) and [CI Workflow](spec--cicd--workflows--ci).

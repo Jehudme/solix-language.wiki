@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/toolchain/services/lsp/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/lsp/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Language Server Protocol (`solix-lsp`) Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src) |
+| **Source Scope** | [`crates/solix-lsp/src/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,15 +25,15 @@ The capabilities below form the foundation of `solix-lsp`—handling JSON-RPC li
 
 | Capability | Source Module | Primary JSON-RPC Methods | Specification |
 | :--- | :--- | :--- | :--- |
-| **Protocol & Lifecycle** | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/server.rs) | `initialize`, `initialized`, `shutdown`, `textDocument/didOpen`, `textDocument/didChange`, `textDocument/didSave`, `textDocument/didClose`, `workspace/didChangeWatchedFiles` | [protocol.md](spec--toolchain--services--lsp--protocol) |
-| **Workspace & Manifest** | [`workspace.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/workspace.rs) | Internal state (`WorkspaceManager`, `AnalysisSnapshot`, `BoundSemanticSnapshot`) | [workspace.md](spec--toolchain--services--lsp--workspace) |
-| **Diagnostics & Doc Anchors** | [`diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/diagnostics.rs) | `textDocument/publishDiagnostics` (push) | [diagnostics.md](spec--toolchain--services--lsp--diagnostics) |
-| **Context-Aware Completion** | [`completion.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/completion.rs) | `textDocument/completion`, `completionItem/resolve` | [completion.md](spec--toolchain--services--lsp--completion) |
-| **Type & Layout Hover** | [`hover.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/hover.rs) | `textDocument/hover` | [hover.md](spec--toolchain--services--lsp--hover) |
-| **Signature Help** | [`signature_help.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/signature_help.rs) | `textDocument/signatureHelp` | [signature_help.md](spec--toolchain--services--lsp--signature_help) |
-| **Navigation & Links** | [`navigation.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/navigation.rs) | `textDocument/definition`, `textDocument/typeDefinition`, `textDocument/implementation`, `textDocument/references`, `textDocument/documentHighlight`, `textDocument/documentLink` | [navigation.md](spec--toolchain--services--lsp--navigation) |
-| **Document & Workspace Symbols** | [`symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/symbols.rs) | `textDocument/documentSymbol`, `workspace/symbol` | [symbols.md](spec--toolchain--services--lsp--symbols) |
-| **Semantic Tokens** | [`semantic_tokens.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/semantic_tokens.rs) | `textDocument/semanticTokens/full`, `textDocument/semanticTokens/range` | [semantic_tokens.md](spec--toolchain--services--lsp--semantic_tokens) |
+| **Protocol & Lifecycle** | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/server.rs) | `initialize`, `initialized`, `shutdown`, `textDocument/didOpen`, `textDocument/didChange`, `textDocument/didSave`, `textDocument/didClose`, `workspace/didChangeWatchedFiles` | [protocol.md](spec--toolchain--services--lsp--protocol) |
+| **Workspace & Manifest** | [`workspace.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/workspace.rs) | Internal state (`WorkspaceManager`, `AnalysisSnapshot`, `BoundSemanticSnapshot`) | [workspace.md](spec--toolchain--services--lsp--workspace) |
+| **Diagnostics & Doc Anchors** | [`diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/diagnostics.rs) | `textDocument/publishDiagnostics` (push) | [diagnostics.md](spec--toolchain--services--lsp--diagnostics) |
+| **Context-Aware Completion** | [`completion.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/completion.rs) | `textDocument/completion`, `completionItem/resolve` | [completion.md](spec--toolchain--services--lsp--completion) |
+| **Type & Layout Hover** | [`hover.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/hover.rs) | `textDocument/hover` | [hover.md](spec--toolchain--services--lsp--hover) |
+| **Signature Help** | [`signature_help.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/signature_help.rs) | `textDocument/signatureHelp` | [signature_help.md](spec--toolchain--services--lsp--signature_help) |
+| **Navigation & Links** | [`navigation.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/navigation.rs) | `textDocument/definition`, `textDocument/typeDefinition`, `textDocument/implementation`, `textDocument/references`, `textDocument/documentHighlight`, `textDocument/documentLink` | [navigation.md](spec--toolchain--services--lsp--navigation) |
+| **Document & Workspace Symbols** | [`symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/symbols.rs) | `textDocument/documentSymbol`, `workspace/symbol` | [symbols.md](spec--toolchain--services--lsp--symbols) |
+| **Semantic Tokens** | [`semantic_tokens.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/semantic_tokens.rs) | `textDocument/semanticTokens/full`, `textDocument/semanticTokens/range` | [semantic_tokens.md](spec--toolchain--services--lsp--semantic_tokens) |
 
 ## Refactoring, Structural & Formatting Capabilities
 
@@ -41,14 +41,14 @@ In addition to core analysis and navigation, `solix-lsp` exposes editor producti
 
 | Capability | Source Module | Primary JSON-RPC Methods | Specification |
 | :--- | :--- | :--- | :--- |
-| **Inlay Hints** | [`inlay_hints.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/inlay_hints.rs) | `textDocument/inlayHint` | [inlay_hints.md](spec--toolchain--services--lsp--inlay_hints) |
-| **Code Actions** | [`code_actions.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/code_actions.rs) | `textDocument/codeAction` | [code_actions.md](spec--toolchain--services--lsp--code_actions) |
-| **CodeLens** | [`code_lens.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/code_lens.rs) | `textDocument/codeLens` | [code_lens.md](spec--toolchain--services--lsp--code_lens) |
-| **Workspace Rename** | [`rename.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/rename.rs) | `textDocument/prepareRename`, `textDocument/rename` | [rename.md](spec--toolchain--services--lsp--rename) |
-| **Call & Type Hierarchy** | [`hierarchy.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/hierarchy.rs) | `textDocument/prepareCallHierarchy`, `callHierarchy/incomingCalls`, `callHierarchy/outgoingCalls`, `textDocument/prepareTypeHierarchy`, `typeHierarchy/supertypes`, `typeHierarchy/subtypes` | [hierarchy.md](spec--toolchain--services--lsp--hierarchy) |
-| **Folding Ranges** | [`folding.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/folding.rs) | `textDocument/foldingRange` | [folding.md](spec--toolchain--services--lsp--folding) |
-| **Selection Ranges** | [`selection_range.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/selection_range.rs) | `textDocument/selectionRange` | [selection_range.md](spec--toolchain--services--lsp--selection_range) |
-| **Formatting Integration** | [`formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-lsp/src/formatter.rs) | `textDocument/formatting`, `textDocument/rangeFormatting`, `textDocument/onTypeFormatting` | [formatter_integration.md](spec--toolchain--services--lsp--formatter_integration) |
+| **Inlay Hints** | [`inlay_hints.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/inlay_hints.rs) | `textDocument/inlayHint` | [inlay_hints.md](spec--toolchain--services--lsp--inlay_hints) |
+| **Code Actions** | [`code_actions.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/code_actions.rs) | `textDocument/codeAction` | [code_actions.md](spec--toolchain--services--lsp--code_actions) |
+| **CodeLens** | [`code_lens.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/code_lens.rs) | `textDocument/codeLens` | [code_lens.md](spec--toolchain--services--lsp--code_lens) |
+| **Workspace Rename** | [`rename.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/rename.rs) | `textDocument/prepareRename`, `textDocument/rename` | [rename.md](spec--toolchain--services--lsp--rename) |
+| **Call & Type Hierarchy** | [`hierarchy.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/hierarchy.rs) | `textDocument/prepareCallHierarchy`, `callHierarchy/incomingCalls`, `callHierarchy/outgoingCalls`, `textDocument/prepareTypeHierarchy`, `typeHierarchy/supertypes`, `typeHierarchy/subtypes` | [hierarchy.md](spec--toolchain--services--lsp--hierarchy) |
+| **Folding Ranges** | [`folding.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/folding.rs) | `textDocument/foldingRange` | [folding.md](spec--toolchain--services--lsp--folding) |
+| **Selection Ranges** | [`selection_range.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/selection_range.rs) | `textDocument/selectionRange` | [selection_range.md](spec--toolchain--services--lsp--selection_range) |
+| **Formatting Integration** | [`formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/formatter.rs) | `textDocument/formatting`, `textDocument/rangeFormatting`, `textDocument/onTypeFormatting` | [formatter_integration.md](spec--toolchain--services--lsp--formatter_integration) |
 
 ---
 

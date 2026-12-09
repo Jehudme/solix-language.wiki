@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/runtime/memory/arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/memory/arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Deterministic Automatic Reference Counting (ARC)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/memory/arc.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-runtime/src/memory/arc.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/memory/arc.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/memory/arc.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -76,6 +76,10 @@ Case B — Freed Target or Recycled Address (ABA Prevention):
   3. Weak read checks live_targets[0x0200] != Some(42) ──► MISMATCH
      ──► clears slot_generations[slot] ──► returns Value::Null (no dangling pointer)
 ```
+
+## Multithreaded JIT `IncRef` / `DecRef` Guard
+
+In Cranelift-compiled functions, `OpCode::IncRef` and `OpCode::DecRef` check `JitContext::is_multithreaded_ptr` before using the inline non-atomic header-word fast path. Once `VirtualHeap::enable_multithreading()` sets the flag, JIT code branches directly to `rt_inc_ref` / `rt_dec_ref`, ensuring all reference-count updates across threads go through `SharedHeapBuffer::atomic_inc_ref` and `atomic_dec_ref`.
 
 ---
 

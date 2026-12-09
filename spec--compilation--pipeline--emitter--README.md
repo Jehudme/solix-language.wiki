@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.7.0/crates/solix-compilation/src/phases/emitter) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -52,7 +52,7 @@ Cross-cutting runtime guarantees are woven directly into the emission pass rathe
 - [Constant Pool](spec--compilation--pipeline--emitter--constant_pool) — Documents `ConstantPoolBuilder` deduplication for `i64`, `f64`, and UTF-8 strings within the 16-bit index limit.
 - [ARC Insertion](spec--compilation--pipeline--emitter--arc_insertion) — Explains deterministic `IncRef` and `DecRef` placement rules for reference-counted values.
 - [Exception Tables](spec--compilation--pipeline--emitter--exception_tables) — Details zero-cost exception handler table construction and `finally` block stack unwinding.
-- [External Mangler](spec--compilation--pipeline--emitter--external_mangler) — Specifies `<pkg>#<sha256_16>::<Symbol>` external link operand formatting.
+- [External Mangler](spec--compilation--pipeline--emitter--external_mangler) — Specifies `<pkg>#<sha256_16>::<Symbol>` external link operand formatting, prelude symbol exclusion (`is_builtin_prelude_symbol`), and `CallExtern` dispatch for leaf external classes.
 - [Static Linker](spec--compilation--pipeline--emitter--static_linker) — Documents reachability analysis and static dependency merging into standalone binaries.
 - [API Export](spec--compilation--pipeline--emitter--api_export) — Explains `ExportManifest` and compressed AST metadata serialization for downstream consumers.
 - [SLXB Format](spec--compilation--outputs--slxb_format) — Defines the binary container layout produced by the emitter pipeline.

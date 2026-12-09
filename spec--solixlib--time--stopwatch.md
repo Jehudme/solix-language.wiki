@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/time/stopwatch.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/time/stopwatch.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.time` — Stopwatch
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/time/Stopwatch.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/time/Stopwatch.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
+| **Source Scope** | [`libraries/solixlib/src/time/Stopwatch.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/time/Stopwatch.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `Stopwatch` (`package solix.time;`) is a mutable, start/stop/reset elapsed-time accumulator backed by the same monotonic nanosecond clock as [`Instant`](spec--solixlib--time--instant). Whereas `Instant` captures immutable point-in-time snapshots, `Stopwatch` maintains three private fields—`start_nanos`, `accumulated_nanos`, and `running_flag`—so callers can pause, resume, and inspect cumulative execution time across multiple intervals without manual timestamp bookkeeping.
 
-Both `Stopwatch::native_steady_nanos()` and `Stopwatch::native_sleep_millis(int64 millis)` delegate to [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) in `__native_solixlib`. `time_native_steady_nanos` samples the process-wide `START_INSTANT` monotonic clock, while `time_native_sleep_millis` suspends the current OS thread via `std::thread::sleep(Duration::from_millis(milliseconds as u64))`.
+Both `Stopwatch::native_steady_nanos()` and `Stopwatch::native_sleep_millis(int64 millis)` delegate to [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) in `__native_solixlib`. `time_native_steady_nanos` samples the process-wide `START_INSTANT` monotonic clock, while `time_native_sleep_millis` suspends the current OS thread via `std::thread::sleep(Duration::from_millis(milliseconds as u64))`.
 
 > [!NOTE]
 > Unlike `DateTime`, `Duration`, and `Instant`, `Stopwatch` is a mutable stateful helper and does not implement `IStringable`, `IEquatable`, `IComparable`, or `ICloneable`. For details on the native C-ABI bridge, see [Native Companion Library (`__native_solixlib`)](spec--solixlib--packaging--native_companion).

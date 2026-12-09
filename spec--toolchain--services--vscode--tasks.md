@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/toolchain/services/vscode/tasks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/vscode/tasks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Build & Run Task Provider (`tasks.ts`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`editors/vscode/src/tasks.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/tasks.ts), [`editors/vscode/package.json`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/package.json) |
+| **Source Scope** | [`editors/vscode/src/tasks.ts`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/src/tasks.ts), [`editors/vscode/package.json`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/package.json) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The task provider in [`editors/vscode/src/tasks.ts`](https://github.com/Jehudme/solix-language/blob/v3.7.0/editors/vscode/src/tasks.ts) integrates Solix project builds and execution into VS Code's native `Tasks: Run Task` and `tasks.json` automation framework. By exposing `SolixTaskProvider` under task type `'solix'`, developers can bind Solix builds to default keyboard shortcuts (`Ctrl+Shift+B`), run pre-launch build tasks from `launch.json`, and customize subcommand arguments per workspace without writing shell wrapper scripts.
+The task provider in [`editors/vscode/src/tasks.ts`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode/src/tasks.ts) integrates Solix project builds and execution into VS Code's native `Tasks: Run Task` and `tasks.json` automation framework. By exposing `SolixTaskProvider` under task type `'solix'`, developers can bind Solix builds to default keyboard shortcuts (`Ctrl+Shift+B`), run pre-launch build tasks from `launch.json`, and customize subcommand arguments per workspace without writing shell wrapper scripts.
 
 Mechanically, `SolixTaskProvider` receives the resolved `solixBinaryPath` from [`VS Code Extension Entrypoint`](spec--toolchain--services--vscode--extension) at activation time and implements both `provideTasks()` (to synthesize standard workspace tasks dynamically) and `resolveTask(task)` (to hydrate user-authored `tasks.json` definitions). Every generated `vscode.Task` executes `this.solixBinaryPath` directly via `vscode.ProcessExecution` rather than through an intermediate shell, ensuring consistent argument passing across Linux, macOS, and Windows.
 

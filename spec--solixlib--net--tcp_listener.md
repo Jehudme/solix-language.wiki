@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.7.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.7.0/docs/spec/solixlib/net/tcp_listener.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/net/tcp_listener.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.net` — Tcp Listener
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/net/TcpListener.slx`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/src/net/TcpListener.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/net/TcpListener.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/net/TcpListener.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
-`TcpListener` (`package solix.net;`) provides a managed TCP server socket capable of binding to a local host/port address and accepting incoming client connections as [TcpStream](spec--solixlib--net--tcp_stream) instances. Each `TcpListener` stores a single `public int64 socket_id` handle referencing a `std::net::TcpListener` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.7.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs).
+`TcpListener` (`package solix.net;`) provides a managed TCP server socket capable of binding to a local host/port address and accepting incoming client connections as [TcpStream](spec--solixlib--net--tcp_stream) instances. Each `TcpListener` stores a single `public int64 socket_id` handle referencing a `std::net::TcpListener` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs).
 
 Under Automatic Reference Counting (ARC), `TcpListener` guarantees deterministic OS descriptor reclamation through its `~TcpListener()` destructor, which calls `this.close()`. Calling `close()` explicitly or letting the last strong reference go out of scope invokes `TcpListener::native_close(this.socket_id)` whenever `this.socket_id > 0` and resets `this.socket_id` to `0` so subsequent `close()` calls are idempotent no-ops.
 
