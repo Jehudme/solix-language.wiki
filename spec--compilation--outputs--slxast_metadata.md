@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/outputs/slxast_metadata.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/outputs/slxast_metadata.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `.slxast` Embedded Library API Metadata (`SLXAST01`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/export_api.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/export_api.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-When Solix compiles a library or module, [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/export_api.rs) generates a namespace-qualified API header (`api_header`, stored in Section 6 `ExportManifest`) and a pre-parsed binary AST payload (`exported_ast_bytes`, stored in Section 7 of the `.slxb` container). Together, these artifacts enable downstream builds, `solix check`, and IDE language services to ingest a library's public surface in sub-millisecond time without re-lexing or re-parsing original `.slx` source files.
+When Solix compiles a library or module, [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/export_api.rs) generates a namespace-qualified API header (`api_header`, stored in Section 6 `ExportManifest`) and a pre-parsed binary AST payload (`exported_ast_bytes`, stored in Section 7 of the `.slxb` container). Together, these artifacts enable downstream builds, `solix check`, and IDE language services to ingest a library's public surface in sub-millisecond time without re-lexing or re-parsing original `.slx` source files.
 
 To prevent namespace collisions and protect internal implementation details, `generate_api_header` qualifies every exported type, alias, method, and field with its effective `pkg::Symbol` path, strips bodies from non-generic, non-inline methods, and erases types belonging to private dependencies from private fields. For larger libraries containing `>= 16` top-level declarations (`INDEXED_AST_THRESHOLD = 16`), `encode_indexed_program_ast` upgrades Section 7 to the `SLXAST01` indexed format so consumers can deserialize only the declarations actually referenced by the importing unit.
 

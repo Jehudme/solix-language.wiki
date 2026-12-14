@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # LSP Server Protocol & Lifecycle (`server.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/server.rs), [`crates/solix-lsp/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/lib.rs) |
+| **Source Scope** | [`crates/solix-lsp/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/server.rs), [`crates/solix-lsp/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/lib.rs) |
 | **Last Verified** | `2026-12-05` |
 
 ## Summary
 
-The `SolixLanguageServer` backend implements the Language Server Protocol 3.17 `LanguageServer` trait via `tower-lsp`, acting as the asynchronous JSON-RPC dispatcher between editor clients and the compiler-backed `WorkspaceManager`. Designed with `#![forbid(unsafe_code)]`, the server exposes two entrypoints in [`lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/lib.rs): `run_stdio_server`, which binds `tokio::io::stdin()` and `tokio::io::stdout()` for production CLI execution under [`solix lsp`](spec--toolchain--commands--lsp), and `build_lsp_service`, which constructs an in-memory `(LspService<SolixLanguageServer>, ClientSocket)` pair for zero-process integration testing.
+The `SolixLanguageServer` backend implements the Language Server Protocol 3.17 `LanguageServer` trait via `tower-lsp`, acting as the asynchronous JSON-RPC dispatcher between editor clients and the compiler-backed `WorkspaceManager`. Designed with `#![forbid(unsafe_code)]`, the server exposes two entrypoints in [`lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/lib.rs): `run_stdio_server`, which binds `tokio::io::stdin()` and `tokio::io::stdout()` for production CLI execution under [`solix lsp`](spec--toolchain--commands--lsp), and `build_lsp_service`, which constructs an in-memory `(LspService<SolixLanguageServer>, ClientSocket)` pair for zero-process integration testing.
 
 During session startup, `initialize` negotiates the full `ServerCapabilities` matrix—registering full-document text synchronization, completion and signature-help trigger characters, on-type formatting triggers, semantic token legends, and all navigation, hierarchy, and refactoring providers. Once initialized, document mutations (`didOpen`, `didChange`, `didSave`, `didClose`) manage an in-memory overlay and a per-URI debounce map (`debounce_tasks`) so rapid keystrokes update live text immediately without blocking the async runtime, while heavy compilation runs on Tokio's blocking thread pool and pushes results via `textDocument/publishDiagnostics`.
 

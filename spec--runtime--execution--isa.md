@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/execution/isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/execution/isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 64-Bit Register VM Instruction Set Architecture (ISA)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/opcodes.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/bytecode/opcodes.rs), [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/bytecode/instruction.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/opcodes.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/opcodes.rs), [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/instruction.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -177,7 +177,7 @@ Control-flow opcodes (`0x50`–`0x53`) manage intra-function jumps and switch di
 | `0x76` | `GetStaticDirect` | `GET_STATIC_DIRECT` | B | Read absolute static slot `imm32`. |
 | `0x77` | `SetStaticGlobal` | `SET_STATIC_GLOBAL` | B | Resolve extern static symbol at `imm32`; quicken to `SetStaticDirect`. |
 | `0x78` | `SetStaticDirect` | `SET_STATIC_DIRECT` | B | Write `dst` to absolute static slot `imm32`. |
-| `0x79` | `AllocObjectExtern` | `ALLOC_OBJECT_EXTERN` | B | Resolve extern class symbol at `imm32`, allocate, quicken to `AllocObject`. |
+| `0x79` | `AllocObjectExtern` | `ALLOC_OBJECT_EXTERN` | B | Resolve class symbol at `imm32` and allocate using full-width class metadata; quicken to `AllocObject` only when both the vtable ID and allocation size fit 16-bit operands. |
 | `0x80` | `AllocArray` | `ALLOC_ARRAY` | A | Allocate array payload (`BlockTag::ArrayRef`, alongside `ArrayU8`/`ArrayI32`/`ArrayI64`/`ArrayF64` layout tags) of length `src1`, stride/vtable `src2`, and element tag `flags`. |
 | `0x81` | `GetArray` | `GET_ARRAY` | A | Bounds-checked array element load at `src1[src2]`. |
 | `0x82` | `SetArray` | `SET_ARRAY` | A | Bounds-checked array element store `src1[src2] = dst`. |

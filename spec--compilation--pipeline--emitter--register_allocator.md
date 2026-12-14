@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/register_allocator.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/register_allocator.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Sliding Register Allocator (`register_allocator.rs`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/register_allocator.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/register_allocator.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/register_allocator.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/register_allocator.rs) |
+| **Last Verified** | `2026-12-12` |
 
 ## Summary
 
@@ -23,9 +23,9 @@ To support both lexical variable lifetimes and the Solix VM calling convention, 
 
 `RegisterAllocator::new(param_count)` initializes a function frame with `next_register = param_count`, `peak_count = param_count`, an empty `free_registers: BTreeSet<u16>`, and a root `ScopeLevel` in `scopes`. Incoming parameters are bound sequentially in `scopes[0]` via `alloc_param(name)`, assigning registers `0` through `param_count - 1` and verifying that the index remains below `MAX_REGISTERS_PER_FRAME`.
 
-As `Emitter<'ctx>` enters and exits `{ ... }` blocks or `for`-loop headers, it calls `enter_scope()` and `exit_scope()`. `enter_scope` pushes a new `ScopeLevel` containing `bindings: HashMap<String, u16>` and `allocated: Vec<u16>`. Variable declarations call `alloc_local(name)` (or `bind_local(name, reg)` when binding pre-allocated registers such as unpacked closure captures), while `lookup_local(name)` searches `scopes` in reverse order from innermost to outermost so inner declarations shadow outer bindings cleanly.
+As `Emitter<'ctx>` enters and exits `{ ... }` blocks or `for`-loop headers, it calls `enter_scope()` and `exit_scope()`. `enter_scope` pushes a new `ScopeLevel` containing `bindings: HashMap<String, u16>`, `allocated: Vec<u16>`, and `ref_allocated: BTreeSet<u16>`. Variable declarations call `alloc_local(name)` (or `bind_local(name, reg)` when binding pre-allocated registers such as unpacked closure captures), while `lookup_local(name)` searches `scopes` in reverse order from innermost to outermost so inner declarations shadow outer bindings cleanly.
 
-When `exit_scope()` pops a non-root `ScopeLevel`, every register in `scope.allocated` with `reg >= param_count` is inserted into `free_registers` for reuse by subsequent locals or temporaries. Helper queries `current_scope_allocated()` and `scopes_allocated_from(from_depth)` allow [Control Flow Lowering](spec--compilation--pipeline--emitter--control_flow) to emit `DecRef` instructions for reference locals before jumping out of nested scopes on `break`, `continue`, or `return`.
+When `exit_scope()` pops a non-root `ScopeLevel`, every register in `scope.allocated` with `reg >= param_count` is inserted into `free_registers` for reuse by subsequent locals or temporaries, and its `ref_allocated` entry is discarded so a recycled register reused for a primitive in a later scope is not treated as an active ARC reference. Helper queries `current_scope_allocated()`, `scopes_allocated_from(from_depth)`, `is_active_ref(reg)`, and `local_ref_alloc_history_since(mark)` allow [Control Flow Lowering](spec--compilation--pipeline--emitter--control_flow) and exception table emission to emit `DecRef` (followed by `LoadNull` on scope exit) strictly for registers that currently hold ARC references.
 
 ## Scratch Recycling & Contiguous Call Windows
 

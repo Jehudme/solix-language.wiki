@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/verification/dependabot_config.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/dependabot_config.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Dependabot Update & Grouping Policy (`.github/dependabot.yml`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/dependabot.yml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/.github/dependabot.yml) |
+| **Source Scope** | [`.github/dependabot.yml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/.github/dependabot.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Dependabot configuration in [`.github/dependabot.yml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/.github/dependabot.yml) governs automated dependency maintenance across Solix's three package ecosystems: Rust (`cargo`), CI automation (`github-actions`), and the VS Code extension (`npm` under `/editors/vscode`). Every ecosystem targets the `dev` integration branch on a weekly Monday schedule and enforces a mandatory 7-day release cooldown (`cooldown.default-days: 7`) so newly published upstream versions mature before pull requests are opened, reducing exposure to compromised or yanked releases.
+The Dependabot configuration in [`.github/dependabot.yml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/.github/dependabot.yml) governs automated dependency maintenance across Solix's three package ecosystems: Rust (`cargo`), CI automation (`github-actions`), and the VS Code extension (`npm` under `/editors/vscode`). Every ecosystem targets the `dev` integration branch on a weekly Monday schedule and enforces a mandatory 7-day release cooldown (`cooldown.default-days: 7`) so newly published upstream versions mature before pull requests are opened, reducing exposure to compromised or yanked releases.
 
 To prevent pull-request churn and avoid split-version conflicts across tightly coupled crates or actions, Dependabot consolidates related packages into named update groups and caps concurrent open pull requests per ecosystem. Pull requests opened under this policy carry standardized priority and governance labels (`dependencies`, `P2`, and `sensitive` for Cargo and GitHub Actions) and conventional commit prefixes (`chore(deps)` or `ci(deps)`), allowing downstream automation in [Dependabot Auto-Merge](spec--cicd--workflows--dependabot_auto_merge) and the [Code-to-Doc Sync & `GL-0011` Gate](spec--cicd--verification--doc_sync_gate) to classify, exempt, and merge routine bumps cleanly.
 

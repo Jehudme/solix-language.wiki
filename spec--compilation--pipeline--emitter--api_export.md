@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/api_export.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/api_export.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Library API Metadata Serializer (`export_api.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/export_api.rs), [`crates/solix-compilation/src/phases/emitter/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/export_api.rs), [`crates/solix-compilation/src/phases/emitter/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-Downstream Solix packages ingest compiled `.slxb` libraries without requiring original `.slx` source trees by reading two complementary export artifacts generated at the end of bytecode emission: the JSON-encoded Section 6 `ExportManifest` (including a synthesized `api_header: String`) and the Section 7 pre-parsed AST payload (`exported_ast_bytes: Vec<u8>`). When `CompilationOptions::emit_export_metadata` (`embed_ast`) is enabled, [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) invokes `generate_api_header_and_ast` in [`export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/export_api.rs) to emit clean, namespace-qualified declaration stubs and serialize their parsed ASTs.
+Downstream Solix packages ingest compiled `.slxb` libraries without requiring original `.slx` source trees by reading two complementary export artifacts generated at the end of bytecode emission: the JSON-encoded Section 6 `ExportManifest` (including a synthesized `api_header: String`) and the Section 7 pre-parsed AST payload (`exported_ast_bytes: Vec<u8>`). When `CompilationOptions::emit_export_metadata` (`embed_ast`) is enabled, [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/pipeline.rs) invokes `generate_api_header_and_ast` in [`export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/export_api.rs) to emit clean, namespace-qualified declaration stubs and serialize their parsed ASTs.
 
 For large libraries containing at least `16` top-level declarations (`INDEXED_AST_THRESHOLD = 16`), `encode_indexed_program_ast` wraps the serialized declarations in the `SLXAST01` lazy-indexed binary format. Rather than forcing every downstream consumer to deserialize an entire standard-library AST when importing a single class or function, `SLXAST01` pairs a compact `IndexedAstHeader` with per-declaration byte slices and `referenced_names` dependency lists so `DependencyResolutionPhase` can selectively load only the transitive closure of imported declarations.
 
@@ -42,10 +42,10 @@ Each entry in `IndexedAstHeader::entries` is an `IndexedDeclEntry` recording `si
 
 ## Section 6 `ExportManifest` and Section 7 Assembly
 
-In [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/pipeline.rs), the emitter populates `program.exported_ast_bytes`, sets `program.set_target_kind(context.options.target_kind)`, sets the `SLXB` header flag bit via `program.set_has_export_ast(context.options.emit_export_metadata)`, and constructs `ExportManifest` with `entry_point`, `package_name`, `package_version`, `package_description`, `build_profile`, `native_library_checksums`, `dependencies` (sorted by name in dynamic mode, or empty in `LinkMode::Static`), `dynamic_libraries`, `exported_classes`, `exported_enums`, `exported_functions`, `exported_statics`, `generic_templates`, `api_header`, `source_files`, `exported_ast_bytes`, and `target_kind`.
+In [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/pipeline.rs), the emitter populates `program.exported_ast_bytes`, sets `program.set_target_kind(context.options.target_kind)`, sets the `SLXB` header flag bit via `program.set_has_export_ast(context.options.emit_export_metadata)`, and constructs `ExportManifest` with `entry_point`, `package_name`, `package_version`, `package_description`, `build_profile`, `native_library_checksums`, `dependencies` (sorted by name in dynamic mode, or empty in `LinkMode::Static`), `dynamic_libraries`, `exported_classes`, `exported_enums`, `exported_functions`, `exported_statics`, `generic_templates`, `api_header`, `source_files`, `exported_ast_bytes`, and `target_kind`.
 
 > [!WARNING]
-> If a `.slxb` container's Section 6 JSON payload cannot be deserialized into `ExportManifest` during loading or linking, [`binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/bytecode/binary.rs) raises `EmissionError::MalformedExportManifest` (`E0313`).
+> If a `.slxb` container's Section 6 JSON payload cannot be deserialized into `ExportManifest` during loading or linking, [`binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs) raises `EmissionError::MalformedExportManifest` (`E0313`).
 
 ## References
 

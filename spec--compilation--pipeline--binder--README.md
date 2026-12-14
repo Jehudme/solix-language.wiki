@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/binder/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/binder/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Semantic Binder Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/binder/binder.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/binder.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Semantic Binder subsystem is Phase 4 of the Solix compilation pipeline, executing immediately after parsing via [`bind_context`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/binder/binder.rs) (and its alias `bind`) on a mutable `CompilationContext`. It transforms a forest of syntactic `ProgramAst` trees into a verified, type-annotated semantic graph encapsulated in `BindingArtifacts` (`symbol_table`, `layouts`, `node_types`, `resolved_symbols`, and `monomorphized_classes`) and summarizes execution metrics in `BindingMetaData`.
+The Semantic Binder subsystem is Phase 4 of the Solix compilation pipeline, executing immediately after parsing via [`bind_context`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/binder.rs) (and its alias `bind`) on a mutable `CompilationContext`. It transforms a forest of syntactic `ProgramAst` trees into a verified, type-annotated semantic graph encapsulated in `BindingArtifacts` (`symbol_table`, `layouts`, `node_types`, `resolved_symbols`, and `monomorphized_classes`) and summarizes execution metrics in `BindingMetaData`.
 
 Rather than performing a single fragile pass over source files, the binder decomposes semantic analysis into deterministic, ordered stages so forward references, cross-file inheritance, generic blueprint instantiation, and ABI layout calculation never depend on declaration order. First, [Symbol Discovery](spec--compilation--pipeline--binder--symbol_discovery) constructs the global `SymbolTable` outline, enforces root-package ownership (`E0326`), and validates imports and type aliases. Next, [Type Hierarchy](spec--compilation--pipeline--binder--type_hierarchy) resolves superclass and interface graphs, detects inheritance cycles (`E0204`, `E0323`), verifies `override` and `final` contracts, and computes field byte offsets and dispatch tables via [Class Layout](spec--compilation--pipeline--binder--layout).
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/core/string.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/core/string.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.core` — String
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/core/String.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/core/String.slx) |
+| **Source Scope** | [`libraries/solixlib/src/core/String.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/core/String.slx) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -16,7 +16,7 @@ The `String` class in `solix.core` provides an immutable, object-oriented UTF-8 
 
 Under deterministic Automatic Reference Counting (ARC), every `String` instance is a heap-allocated reference object whose single public field `public string data` holds the underlying immutable character sequence. Transformation methods such as `to_upper()`, `trim()`, `replace()`, and `operator+` never mutate the receiver in place; instead, they return a new `String` instance (or `this` when no change is required, such as `repeat(1)` or `replace` with `null` arguments), allowing safe sharing across threads and collections without defensive copying.
 
-`String` uses a hybrid execution model. Structural operations like `length()`, `char_at()`, `substring()`, `slice()`, `trim()`, `starts_with()`, `ends_with()`, `split()`, `hash_code()`, `equals()`, and `compare_to()` run in pure Solix bytecode, delegating multi-segment concatenation in `repeat()`, `pad_left()`, `pad_right()`, and `join()` to [`StringBuilder`](spec--solixlib--core--string_builder). Operations requiring Unicode-aware case folding, fast substring search, numeric formatting/parsing, UTF-8 byte conversion, and template formatting delegate via `private static native` into `__native_solixlib` ([`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs)).
+`String` uses a hybrid execution model. Structural operations like `length()`, `char_at()`, `substring()`, `slice()`, `trim()`, `starts_with()`, `ends_with()`, `split()`, `hash_code()`, `equals()`, and `compare_to()` run in pure Solix bytecode, delegating multi-segment concatenation in `repeat()`, `pad_left()`, `pad_right()`, and `join()` to [`StringBuilder`](spec--solixlib--core--string_builder). Operations requiring Unicode-aware case folding, fast substring search, numeric formatting/parsing, UTF-8 byte conversion, and template formatting delegate via `private static native` into `__native_solixlib` ([`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs)).
 
 > [!NOTE]
 > Formatting errors in `String::format` and `String::format_array` raise native runtime errors tagged with `[E0331]`. See [Standard Library Error Codes](spec--solixlib--errors--stdlib_errors) for the normative `E0330`–`E0334` catalog and [Native Companion (`__native_solixlib`)](spec--solixlib--packaging--native_companion) for the FFI registration boundary.

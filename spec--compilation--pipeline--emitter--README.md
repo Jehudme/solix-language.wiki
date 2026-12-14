@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -17,7 +17,7 @@ The bytecode emitter is the final code-generation stage of the Solix compiler, t
 Execution begins in the [Bytecode Emitter Driver](spec--compilation--pipeline--emitter--bytecode_emitter), which orchestrates dead-code pruning, static memory partitioning, module `@init` synthesis, class vtable/itable compilation, function body lowering, constant pool finalization, debug source-map calculation, static dependency linking, and public API export serialization. As each function body is lowered, the driver coordinates specialized subsystems for [Sliding Register Allocation](spec--compilation--pipeline--emitter--register_allocator), [Constant Pool Deduplication](spec--compilation--pipeline--emitter--constant_pool), [Control Flow & Loop Lowering](spec--compilation--pipeline--emitter--control_flow), [Object Model Lowering](spec--compilation--pipeline--emitter--object_model), and [Closure & Lambda Lowering](spec--compilation--pipeline--emitter--closures).
 
 > [!NOTE]
-> All emitted instructions target the 64-bit fixed-width instruction words defined in the [Runtime VM ISA](spec--runtime--execution--isa), and every compile-time capacity limit—such as constant pool overflow (`E0301`), frame register overflow (`E0302`), call argument overflow (`E0303`), and 32-bit jump offset overflow (`E0304`)—is documented in [Emission Diagnostics](spec--compilation--diagnostics--emission_errors).
+> All emitted instructions target the 64-bit fixed-width instruction words defined in the [Runtime VM ISA](spec--runtime--execution--isa), and every compile-time capacity limit—such as constant pool overflow (`E0301`), frame register overflow (`E0302`), call argument overflow (`E0303`), 32-bit jump offset overflow (`E0304`), and 16-bit direct-call function IDs (`E0311`)—is documented in [Emission Diagnostics](spec--compilation--diagnostics--emission_errors).
 
 Cross-cutting runtime guarantees are woven directly into the emission pass rather than deferred to post-processing. The emitter tracks reference-typed registers in `CompiledFunction::reference_registers`, inserts deterministic retain/release pairs through [Deterministic ARC Insertion](spec--compilation--pipeline--emitter--arc_insertion) (including discarded overloaded `Unary`/`Binary` statement results), lowers class binary/unary/subscript (`[]`) operator overloads via `CallDirect` or verified `CallExtern` while preserving `EqRef`/`NeqRef` for unoverloaded external classes, records zero-cost unwind ranges via [Zero-Cost Exception Handler Tables](spec--compilation--pipeline--emitter--exception_tables), and mangles external package references with content-addressed SHA-256 digests in the [Content-Addressed External Mangler](spec--compilation--pipeline--emitter--external_mangler).
 

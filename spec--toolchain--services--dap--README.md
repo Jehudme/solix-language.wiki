@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/dap/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/dap/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Debug Adapter Protocol (`solix-dap`) Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src) |
+| **Source Scope** | [`crates/solix-dap/src/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,11 +25,11 @@ Once execution is underway, `DapController` intercepts instruction dispatch and 
 
 | Specification | Source File(s) | Responsibility |
 | :--- | :--- | :--- |
-| [DAP Server & Message Transport](spec--toolchain--services--dap--protocol) | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/server.rs) | Manages `--stdio` and TCP `--port` DAP transport, capability negotiation, `Modules`/`Disassemble` queries, and session lifecycle. |
-| [Debuggee Compilation & Launch Pipeline](spec--toolchain--services--dap--launch) | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/server.rs) | Compiles `.slx` projects or loads `.slxb`/`.slxp`/`.slxarc` targets with debug symbols, configures `RuntimeOptions`, and initializes the entry frame. |
-| [Source Breakpoint Resolution & Execution Control](spec--toolchain--services--dap--breakpoints) | [`controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/controller.rs), [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/state.rs) | Resolves source lines to `SourceMapEntry` PCs and drives `DapController` for breakpoints, exceptions, logpoints, pause, and stepping. |
-| [Threads, Stack Frames, Scopes & Variables](spec--toolchain--services--dap--state) | [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/state.rs), [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/server.rs) | Exposes threads, `StackFrame` unwinding, `VariableReferenceManager` scopes, register/heap inspection, and `SetVariable` mutation. |
-| [Interactive Debug Expression Evaluator](spec--toolchain--services--dap--evaluator) | [`evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/evaluator.rs) | Evaluates Watch, Hover, and breakpoint condition expressions, hit-count predicates, and `{expr}` logpoint templates. |
+| [DAP Server & Message Transport](spec--toolchain--services--dap--protocol) | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/server.rs) | Manages `--stdio` and TCP `--port` DAP transport, capability negotiation, `Modules`/`Disassemble` queries, and session lifecycle. |
+| [Debuggee Compilation & Launch Pipeline](spec--toolchain--services--dap--launch) | [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/server.rs) | Compiles `.slx` projects or loads `.slxb`/`.slxp`/`.slxarc` targets with debug symbols, configures `RuntimeOptions`, and initializes the entry frame. |
+| [Source Breakpoint Resolution & Execution Control](spec--toolchain--services--dap--breakpoints) | [`controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/controller.rs), [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/state.rs) | Resolves source lines to `SourceMapEntry` PCs and drives `DapController` for breakpoints, exceptions, logpoints, pause, and stepping. |
+| [Threads, Stack Frames, Scopes & Variables](spec--toolchain--services--dap--state) | [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/state.rs), [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/server.rs) | Exposes threads, `StackFrame` unwinding, `VariableReferenceManager` scopes, register/heap inspection, and `SetVariable` mutation. |
+| [Interactive Debug Expression Evaluator](spec--toolchain--services--dap--evaluator) | [`evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/evaluator.rs) | Evaluates Watch, Hover, and breakpoint condition expressions, hit-count predicates, and `{expr}` logpoint templates. |
 
 ---
 

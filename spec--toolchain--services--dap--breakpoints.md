@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/dap/breakpoints.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/dap/breakpoints.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Source Breakpoint Resolution & Execution Control
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/controller.rs) |
+| **Source Scope** | [`crates/solix-dap/src/controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/controller.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-`DapController` in [`controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/controller.rs) implements the runtime's [`VmDebugHook`](spec--runtime--embedding--virtual_machine) trait to bridge source-level debugging requests with instruction-by-instruction VM execution. It maintains active line breakpoints (`BreakpointEntry`), function entry breakpoints (`FunctionBreakpointEntry`), exception filters, an atomic asynchronous pause flag, and the active `SteppingState` defined in [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-dap/src/state.rs).
+`DapController` in [`controller.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/controller.rs) implements the runtime's [`VmDebugHook`](spec--runtime--embedding--virtual_machine) trait to bridge source-level debugging requests with instruction-by-instruction VM execution. It maintains active line breakpoints (`BreakpointEntry`), function entry breakpoints (`FunctionBreakpointEntry`), exception filters, an atomic asynchronous pause flag, and the active `SteppingState` defined in [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap/src/state.rs).
 
 Because a single source line can compile to multiple bytecode instructions—and non-executable lines such as comments or blank lines emit no instructions—`solix-dap` resolves every requested breakpoint against the `SourceMapEntry` table of each compiled function. `resolve_breakpoint_location` snaps the user's requested line to the earliest executable `SourceMapEntry` at or after that line, recording the exact `function_id`, `verified_line`, and `instruction_pc` so `before_instruction` can match breakpoints with an integer comparison.
 

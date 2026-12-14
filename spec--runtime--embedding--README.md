@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/embedding/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/embedding/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Host VM Embedding Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/options.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/context.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/engine.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/options.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/context.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/engine.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,9 +25,9 @@ A host application begins by building a `RuntimeOptions` struct specifying heap 
 
 | Type | Responsibility | Source Module |
 | :--- | :--- | :--- |
-| [`RuntimeOptions`](spec--runtime--embedding--runtime_options) | Heap, stack, JIT, cycle collector, sandbox, checksum & `OutputSink` configuration | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/options.rs) |
-| [`RuntimeContext`](spec--runtime--embedding--runtime_context) | Multi-binary loading, SHA-256 validation, relocation, symbol tables & AOT verification | [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/context.rs) |
-| [`VirtualMachine`](spec--runtime--embedding--virtual_machine) | `@init`, `execute`, `invoke_entry`, ARC release, `VmTelemetry` & `shutdown` | [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/engine.rs) |
+| [`RuntimeOptions`](spec--runtime--embedding--runtime_options) | Heap, stack, JIT, cycle collector, sandbox, checksum & `OutputSink` configuration | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/options.rs) |
+| [`RuntimeContext`](spec--runtime--embedding--runtime_context) | Multi-binary loading, SHA-256 validation, relocation, symbol tables & AOT verification | [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/context.rs) |
+| [`VirtualMachine`](spec--runtime--embedding--virtual_machine) | `@init`, `execute`, `invoke_entry`, ARC release, `VmTelemetry` & `shutdown` | [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/engine.rs) |
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/guide/05_control_flow.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/05_control_flow.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 05. Control Flow
 
@@ -9,7 +9,7 @@ Solix control-flow statements use familiar C-style structure while enforcing str
 
 ## Conditional Branches & `switch`
 
-Use `if` / `else if` / `else` for ordered boolean checks and `switch` for multi-way dispatch on scalars, strings, enums, tuples, or runtime types. Each non-empty `case` terminates automatically at the end of its body (you may still include `break;` for early exit or readability), while empty stacked `case` labels share the next non-empty body:
+Use `if` / `else if` / `else` for ordered boolean checks and `switch` for multi-way dispatch on scalars, strings, enums, tuples, or runtime types. Each non-empty `case` and `default` body has its own lexical block scope (releasing any local references declared inside that branch on exit) and terminates automatically at the end of its body (you may still include `break;` for early exit or readability), while empty stacked `case` labels share the next non-empty body:
 
 ```solix
 package guide.control_flow;

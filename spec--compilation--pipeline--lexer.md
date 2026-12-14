@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/lexer.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/lexer.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Lexical Analysis Phase (`LexerPhase`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/standard.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/standard.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -21,7 +21,7 @@ To balance throughput with strict reproducibility, `LexerPhase` skips files whos
 
 ## Parallel Execution and Rayon Determinism
 
-When `LexerPhase::run` executes in [`standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/standard.rs), it first injects the embedded built-in compiler prelude (`BUILTIN_PRELUDE_NAME` / `BUILTIN_PRELUDE_SOURCE` from `prelude.slx`, providing `solix.core.Exception`, `RuntimeException`, and VM runtime exceptions) whenever no registered or external source already defines `class Exception`. It then ensures `context.tokens` has length at least `context.sources.len()` and builds `pending_indices` by scanning `0..sources_count`. At this stage it enforces the 16-bit `source_id` ceiling (`u16::try_from(source_index)`), returning `LexingError::source_limit_exceeded()` (`E0018`) immediately if more than `65,536` sources are registered. Any source whose `context.ast[source_index]` is already `Some(...)` is omitted from `pending_indices`, avoiding redundant tokenization of pre-deserialized external package headers.
+When `LexerPhase::run` executes in [`standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/standard.rs), it first injects the embedded built-in compiler prelude (`BUILTIN_PRELUDE_NAME` / `BUILTIN_PRELUDE_SOURCE` from `prelude.slx`, providing `solix.core.Exception`, `RuntimeException`, and VM runtime exceptions) whenever no registered or external source already defines `class Exception`. It then ensures `context.tokens` has length at least `context.sources.len()` and builds `pending_indices` by scanning `0..sources_count`. At this stage it enforces the 16-bit `source_id` ceiling (`u16::try_from(source_index)`), returning `LexingError::source_limit_exceeded()` (`E0018`) immediately if more than `65,536` sources are registered. Any source whose `context.ast[source_index]` is already `Some(...)` is omitted from `pending_indices`, avoiding redundant tokenization of pre-deserialized external package headers.
 
 If `pending_indices.len() < PARALLEL_FRONTEND_THRESHOLD` (where `PARALLEL_FRONTEND_THRESHOLD` is `4`), `LexerPhase` iterates sequentially over `pending_indices` and calls `lex_source(source_id, &context.sources[source_index])`. When four or more pending files are present, it dispatches `pending_indices.par_iter()` via `rayon`, running `lex_source` independently on each thread-safe `&str` slice and tagging each outcome with its `source_index`. Before committing any state, the collected `Vec<(usize, Result<Vec<Token>, Vec<LexingError>>)>` is sorted via `results.sort_by_key(|(source_index, _)| *source_index)`. Each `Ok(tokens)` is then written to `context.tokens[source_index]` and each `Err(errors)` is converted into `CompilationDiagnostic` entries tagged with `with_source_id(source_id)` in ascending `source_index` order.
 
@@ -30,7 +30,7 @@ If `pending_indices.len() < PARALLEL_FRONTEND_THRESHOLD` (where `PARALLEL_FRONTE
 
 ## Stateful Scanning and Tokenization Mechanics
 
-Single-buffer tokenization is implemented by `tokenize_source(source_id, source)` and the internal `LexerState` cursor in [`lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/lexing/lexer.rs). `LexerState` pre-allocates `tokens` with capacity `source.len() / 8 + 16` and begins by stripping an optional UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF`) by advancing `cursor` to byte offset `3`.
+Single-buffer tokenization is implemented by `tokenize_source(source_id, source)` and the internal `LexerState` cursor in [`lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/lexing/lexer.rs). `LexerState` pre-allocates `tokens` with capacity `source.len() / 8 + 16` and begins by stripping an optional UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF`) by advancing `cursor` to byte offset `3`.
 
 In its main loop, `LexerState` skips ASCII whitespace (`' '`, `'\t'`, `'\r'`, `'\n'`), sets `start_cursor = cursor`, advances one byte, and dispatches by character class. Identifiers and keywords (`[A-Za-z_][A-Za-z0-9_]*`) are scanned greedily and classified via `lookup_keyword(identifier_lexeme)`. Punctuation and multi-character operators use single-byte and two-byte lookahead (`match_byte`, `peek`, `peek_next`), including `[]` as `TokenKind::PunctuationArrayBrackets`, `...` as `TokenKind::PunctuationEllipsis`, `::` as `TokenKind::PunctuationDoubleColon`, `=>` as `TokenKind::OperatorFatArrow`, and compound assignment/shift operators (`<<`, `>>`, `+=`, `-=`, `*=`, `/=`, `%=`, `++`, `--`, `&&`, `||`, `==`, `!=`, `<=`, `>=`).
 

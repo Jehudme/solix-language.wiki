@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/time/date_time.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/time/date_time.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.time` — DateTime
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/time/DateTime.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/time/DateTime.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
+| **Source Scope** | [`libraries/solixlib/src/time/DateTime.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/time/DateTime.slx), [`libraries/solixlib/natives/solixlib_native/src/math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `DateTime` (`package solix.time;`) represents a calendar wall-clock timestamp measured as signed milliseconds relative to the Unix epoch (`1970-01-01T00:00:00.000Z`), paired with decomposed Gregorian calendar fields (`year`, `month`, `day`, `hour`, `minute`, `second`, `millisecond`) and a `is_utc` flag. Unlike [`Instant`](spec--solixlib--time--instant) and [`Stopwatch`](spec--solixlib--time--stopwatch), which sample a process-local monotonic clock for elapsed intervals, `DateTime` reads the host wall clock (`std::time::SystemTime`) so applications can record external timestamps, format ISO-8601 strings, and compute calendar offsets using [`Duration`](spec--solixlib--time--duration).
 
-Constructing a `DateTime` eagerly decomposes its `epoch_ms` value into seven `int32` calendar components by allocating a temporary `int64[7]` buffer and invoking either `DateTime::native_utc_parts` or `DateTime::native_local_parts` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs). Inside `solixlib_native`, `time_native_utc_parts` converts Unix-epoch milliseconds into civil date components via Euclidean division and the Hinnant civil-from-days algorithm, writing each component back into the guest array through `SolixVmContext::array_set_u64` after validating `SOLIX_VM_CONTEXT_MAGIC`.
+Constructing a `DateTime` eagerly decomposes its `epoch_ms` value into seven `int32` calendar components by allocating a temporary `int64[7]` buffer and invoking either `DateTime::native_utc_parts` or `DateTime::native_local_parts` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs). Inside `solixlib_native`, `time_native_utc_parts` converts Unix-epoch milliseconds into civil date components via Euclidean division and the Hinnant civil-from-days algorithm, writing each component back into the guest array through `SolixVmContext::array_set_u64` after validating `SOLIX_VM_CONTEXT_MAGIC`.
 
 > [!NOTE]
 > For deterministic portability across host environments, `time_native_local_parts` in `math_time.rs` delegates directly to `time_native_utc_parts` rather than querying OS timezone databases. The `is_utc` flag still controls ISO-8601 formatting behavior (`to_iso_string()` emits a trailing `Z` via `native_iso8601` only when `is_utc` is `true`). For details on the `SolixVmContext` array callback and `alloc_solix_chars`, see [Native Companion Library (`__native_solixlib`)](spec--solixlib--packaging--native_companion).
@@ -102,7 +102,7 @@ Formatting via `to_iso_string()` (and `to_string()`, which delegates to it) bran
 
 ## Native Bridge (`__native_solixlib`)
 
-`DateTime` declares four `private static native` methods registered by `register_math_time_natives` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs): `native_system_millis`, `native_utc_parts`, `native_local_parts`, and `native_iso8601`. `time_native_system_millis` queries `SystemTime::now().duration_since(UNIX_EPOCH)` and falls back to `0` if the host clock precedes the Unix epoch. Both `time_native_utc_parts` and `time_native_iso8601` use Euclidean division (`div_euclid` / `rem_euclid`) so pre-1970 negative timestamps decompose accurately without truncation bugs.
+`DateTime` declares four `private static native` methods registered by `register_math_time_natives` in [`math_time.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/math_time.rs): `native_system_millis`, `native_utc_parts`, `native_local_parts`, and `native_iso8601`. `time_native_system_millis` queries `SystemTime::now().duration_since(UNIX_EPOCH)` and falls back to `0` if the host clock precedes the Unix epoch. Both `time_native_utc_parts` and `time_native_iso8601` use Euclidean division (`div_euclid` / `rem_euclid`) so pre-1970 negative timestamps decompose accurately without truncation bugs.
 
 ## Usage Example
 

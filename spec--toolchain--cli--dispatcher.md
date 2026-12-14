@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/cli/dispatcher.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/cli/dispatcher.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Argument Dispatcher
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/main.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/main.rs), [`crates/solix-toolchain/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/lib.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/cli.rs), [`crates/solix-toolchain/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/diagnostics.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/main.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/main.rs), [`crates/solix-toolchain/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/lib.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs), [`crates/solix-toolchain/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/diagnostics.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -30,7 +30,7 @@ Positional arguments encountered before `--` are appended to `run_args.binaries`
 > [!IMPORTANT]
 > The fast-path parser enforces mutual exclusion among `--test`, `--debug`, and `--release` shorthand flags, returning `None` if more than one is supplied so `clap` emits its standard conflict diagnostic. It likewise returns `None` if `run_args.binaries` remains empty at the end of the scan, ensuring `solix run` with no targets falls through to `clap` usage output.
 
-Option flags are accepted in both `--flag=value` and `--flag value` forms for `--lib` (`-l`), `--entry` (`-e`), `--profile` (`-p`), `--inline-threshold`, `--heap-size`, `--max-stack`, `--cycle-collector` (`on`, `off`, `true`, `false`, `1`, `0`), `--cycle-threshold`, `--cycle-budget-us`, `--jit` (`off`, `tiered`, `eager`), `--metrics` (optional `text` or `json`, defaulting to `"text"` when omitted or followed by a non-format token), and `--pkg-dir`. Boolean switches handled directly include `--safe`, `--verbose` (`-v`, `--gc-stats`), and `--no-verify` (`--ignore-checksum`). Any unrecognized flag—including `--help` and `--version`—returns `None` and delegates seamlessly to `Cli::parse()`.
+Option flags are accepted in both `--flag=value` and `--flag value` forms for `--lib` (`-l`), `--entry` (`-e`), `--profile` (`-p`), `--inline-threshold`, `--heap-size`, `--max-stack`, `--cycle-collector` (`on`, `off`, `true`, `false`, `1`, `0`), `--cycle-threshold`, `--cycle-budget-us`, `--jit` (`off`, `tiered`, `eager`), `--metrics` (optional `text` or `json`, defaulting to `"text"` when omitted or followed by a non-format token), and `--pkg-dir`. Boolean switches handled directly include `--safe`, `--jit-strict`, `--verbose` (`-v`, `--gc-stats`), and `--no-verify` (`--ignore-checksum`). Any unrecognized flag—including `--help` and `--version`—returns `None` and delegates seamlessly to `Cli::parse()`.
 
 ## Root `clap` Parser & Subcommand Routing
 

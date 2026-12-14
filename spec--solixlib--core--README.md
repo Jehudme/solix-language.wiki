@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/core/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/core/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Core Types & Exceptions Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/core/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/core) |
+| **Source Scope** | [`libraries/solixlib/src/core/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/core) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -17,7 +17,7 @@ The `solix.core` package forms the foundational layer of the Solix Standard Libr
 Architecturally, `solix.core` separates pure Solix bytecode abstractions from native FFI-backed operations. Higher-level containers such as `Optional<T>`, `Result<T, E>`, `StringBuilder`, the five core behavioral interfaces (`IStringable`, `IHashable`, `IEquatable<T>`, `IComparable<T>`, `ICloneable<T>`), and the 25-class `Exception` hierarchy execute entirely in managed Solix bytecode under deterministic Automatic Reference Counting (ARC). By contrast, `Primitives` and `String` delegate performance-critical bitwise intrinsics, IEEE-754 bit-casting, UTF-8 transcoding, locale-independent case folding, numeric parsing, and `std::format`-style template interpolation to the Rust companion library `__native_solixlib` (`solixlib_native`).
 
 > [!NOTE]
-> Native callbacks declared with `private static native` in `Primitives.slx` and `String.slx` bind at runtime into [`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs) through the C-ABI registration table described in [Native Companion (`__native_solixlib`)](spec--solixlib--packaging--native_companion).
+> Native callbacks declared with `private static native` in `Primitives.slx` and `String.slx` bind at runtime into [`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs) through the C-ABI registration table described in [Native Companion (`__native_solixlib`)](spec--solixlib--packaging--native_companion).
 
 ## Module Types
 

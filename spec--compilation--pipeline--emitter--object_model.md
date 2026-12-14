@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/object_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/object_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Object Allocation, Fields & Dispatch Emission (`object_model.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/object_model.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/object_model.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/object_model.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/object_model.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -27,7 +27,7 @@ For runtime reflection, debugging, and cycle-collector traversal, `compile_class
 
 ## Object Allocation, Constructor Chaining & Weak Fields
 
-When lowering `Expression::NewInstance` in `emitter.rs`, the emitter checks whether a local `ClassLayout` exists with `!layout.is_extern`. For local classes, it emits `OpCode::AllocObject` (`Format A`) encoding `dst`, `layout.vtable_id as u16`, and `layout.instance_size_bytes as u16`. For external classes, it mangles the class symbol via [External Mangler](spec--compilation--pipeline--emitter--external_mangler), interns the string in [ConstantPoolBuilder](spec--compilation--pipeline--emitter--constant_pool), and emits `OpCode::AllocObjectExtern` (`Format B`).
+When lowering `Expression::NewInstance` in `emitter.rs`, the emitter checks whether a local `ClassLayout` exists with `!layout.is_extern` and both the vtable ID and instance size fit their 16-bit `AllocObject` operands. If so, it emits `OpCode::AllocObject` (`Format A`) with the exact operands. Otherwise—including local classes larger than `65,535` bytes—it mangles the class symbol via [External Mangler](spec--compilation--pipeline--emitter--external_mangler), interns the string in [ConstantPoolBuilder](spec--compilation--pipeline--emitter--constant_pool), and emits `OpCode::AllocObjectExtern` (`Format B`) so runtime metadata supplies the full-width size.
 
 Immediately after allocation, the emitter reserves a contiguous argument window of size `1 + arguments.len()` via [RegisterAllocator](spec--compilation--pipeline--emitter--register_allocator), moves the newly allocated object pointer `dst` into `arg_base` (slot `0`, representing `this`), and evaluates each constructor argument directly into `arg_base + 1 + index` before invoking the constructor. Both synthesized default constructors and explicit user-defined constructors chain to the base constructor (`: super(...)` or implicit zero-arg `super()`), then execute all non-static inline instance field initializers via `emit_instance_field_initializers` before running the constructor body.
 

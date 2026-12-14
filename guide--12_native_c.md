@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/guide/12_native_c.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/12_native_c.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 12. Native Extensions in C (`solix::ffi`)
 
@@ -69,7 +69,7 @@ SOLIX_REGISTER_MODULE(C_PLUGIN_DEMO_NATIVE_ENTRIES)
 ```
 
 > [!NOTE]
-> When targeting multiple architectures or operating systems, `solix build` can invoke CMake cross-compilation toolchains; see the [Cross Compilation Spec](spec--compilation--bundling--cross_compilation) for target triples and sysroot configuration.
+> When targeting multiple architectures or operating systems, `solix build` can invoke CMake cross-compilation toolchains; see the [Cross Compilation Spec](spec--compilation--bundling--cross_compilation) for target triples and sysroot configuration. Pure C-ABI native calls (`in_native_call && !in_vm_callback`) park safely during stop-the-world (STW) cycle collection, and `invoke_c_native` marshals up to 16 `SolixCValue` arguments on the stack without heap allocation.
 
 ## 4. Build & Execute
 

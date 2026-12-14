@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/pipeline/emitter/bytecode_emitter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/bytecode_emitter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Driver (`emitter.rs`, `pipeline.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/pipeline.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/pipeline.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -36,7 +36,7 @@ Following static initialization, the driver evaluates compile-time integer const
 When `emit_expression(&mut self, expr: &Expression, target_reg: Option<u16>)` lowers an expression, `resolve_dst(target_reg)` either reuses `target_reg` or allocates a fresh temporary register. Identifier lookups follow a deterministic resolution hierarchy: local variables in `RegisterAllocator` come first (returning `local_reg` directly when `target_reg` is `None`, or emitting `OpCode::Mov` when `dst != local_reg`), followed by first-class function references (`OpCode::PackClosure` with zero captures), local module static slots (`OpCode::GetStatic`), unresolved `Type::FunctionPointer` symbols (raising `E0312` `EmissionError::SymbolNotFound`), and finally external static symbols (`OpCode::GetStaticGlobal` with a mangled constant-pool string).
 
 > [!WARNING]
-> If an expression or statement exceeds architectural bounds during lowering—such as more than `65,535` constants (`E0301`), more than `65,535` registers in a frame (`E0302`), more than `255` arguments in a single call window (`E0303`), or a branch offset outside signed 32-bit range (`E0304`)—`Emitter<'ctx>` aborts immediately and propagates the corresponding `EmissionError`.
+> If an expression or compilation unit exceeds architectural bounds during lowering—such as more than `65,535` constants (`E0301`), more than `65,535` registers in a frame (`E0302`), more than `255` arguments in a single call window (`E0303`), a branch offset outside signed 32-bit range (`E0304`), or a function ID above the 16-bit direct-call limit (`E0311`)—`EmitterPhase` aborts and propagates the corresponding `EmissionError`.
 
 All instructions emitted through `emit_instruction` are recorded into `CompiledFunction::instructions` together with source-map entries when a `Span` is provided. Reference-typed registers are registered in `CompiledFunction::reference_registers` via `track_reference_register`, keeping the sorted list exact for runtime [ARC insertion](spec--compilation--pipeline--emitter--arc_insertion) and frame unwinding.
 

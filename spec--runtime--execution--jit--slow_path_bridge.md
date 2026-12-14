@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/execution/jit/slow_path_bridge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/execution/jit/slow_path_bridge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # JIT Slow-Path C-ABI Bridge (`JitContext`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/jit/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/jit/mod.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/engine.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/jit/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/jit/mod.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/engine.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -82,7 +82,7 @@ Before any slow-path helper touches `vm.heap`, it calls `ctx.sync_to_vm(vm)`, wh
 
 Both `try_invoke_jit` (used at call instructions) and `try_run_entry_jit` (used when entering top-level `call_frames`) marshal arguments via `value_to_jit_bits`, invoke the transmuted `unsafe extern "C" fn(*mut JitContext, u64, u64, u64, u64) -> u64`, and immediately call `jit_ctx.sync_to_vm(vm)` upon return. If `vm.halted` is set, execution returns `Some(Ok(()))`. If `jit_ctx.has_trap != 0`, `try_invoke_jit` extracts `pending_trap` and returns `Some(Err(trap))` to [Interpreter Dispatch](spec--runtime--execution--interpreter) for stack unwinding ([Unwinding](spec--runtime--memory--unwinding)). Otherwise, `jit_bits_to_value` reconstructs the return `Value` and writes it to `caller_dst` (or `vm.last_return_value` when `caller_dst == u16::MAX`).
 
-`VirtualMachine::telemetry()` ([Interpreter Dispatch](spec--runtime--execution--interpreter)) exposes JIT compilation metrics via `VmTelemetry::jit_compiled_functions` (populated from `JitEngine.compiled_count`) and `VmTelemetry::jit_compile_time_ns` (accumulated from `Instant::now()` elapsed nanoseconds across `ensure_compiled` runs), reporting `(0, 0)` when `jit_engine` was never initialized or JIT is disabled at compile time.
+`VirtualMachine::telemetry()` ([Interpreter Dispatch](spec--runtime--execution--interpreter)) exposes JIT compilation metrics via `VmTelemetry::jit_compiled_functions` (populated from `JitEngine.compiled_count`), `VmTelemetry::jit_compile_time_ns` (accumulated from `Instant::now()` elapsed nanoseconds across `ensure_compiled` runs), and `VmTelemetry::jit_unsupported_functions` (populated from `JitEngine.unsupported_count`, incremented once per function when it transitions to `JitCompileState::Unsupported`), reporting `(0, 0, 0)` when `jit_engine` was never initialized or JIT is disabled at compile time.
 
 ---
 

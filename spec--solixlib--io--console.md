@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/io/console.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/io/console.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — Console
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/io/Console.slx), [`libraries/solixlib/src/system/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/system/Console.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/io/Console.slx), [`libraries/solixlib/src/system/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/system/Console.slx) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `Console` is the static terminal I/O utility class in `package solix.io;`, providing overloaded output methods (`print`, `println`, `printf`), colorized diagnostic logging (`error`, `warning`, `info`, `success`), synchronous standard-input readers and parsers (`read_line`, `read_char`, `input_int`, `input_double`, `input_bool`), and ANSI terminal control (`clear`, `flush`, `set_color`, `reset_color`, `set_cursor_position`, `set_title`). Because all members on `Console` are `public static`, callers invoke them directly via `Console::...` without instantiating an object.
 
-To bridge Solix's ARC-managed string and array types to host standard streams (`stdout`, `stderr`, and `stdin`), `Console` wraps primitive `string` literals into `solix.core.String` instances, extracts their underlying `char[]` buffers via `.to_chars()`, and passes those ARC-managed character arrays across `private static native` calls into `__native_solixlib` ([`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs)). For `Console::read_line()`, the native side reads from `std::io::stdin()`, strips trailing `\n` and `\r` characters, allocates a new Solix `char[]` via `alloc_solix_chars`, and returns it to Solix to be wrapped in an ARC-managed `String`.
+To bridge Solix's ARC-managed string and array types to host standard streams (`stdout`, `stderr`, and `stdin`), `Console` wraps primitive `string` literals into `solix.core.String` instances, extracts their underlying `char[]` buffers via `.to_chars()`, and passes those ARC-managed character arrays across `private static native` calls into `__native_solixlib` ([`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs)). For `Console::read_line()`, the native side reads from `std::io::stdin()`, strips trailing `\n` and `\r` characters, allocates a new Solix `char[]` via `alloc_solix_chars`, and returns it to Solix to be wrapped in an ARC-managed `String`.
 
 > [!NOTE]
 > Formatting in `Console::printf` and numeric/boolean parsing in `Console::input_int`, `Console::input_double`, and `Console::input_bool` execute in pure Solix on top of `solix.core.String`, delegating only raw character output and line reading to [`Native Companion`](spec--solixlib--packaging--native_companion).
@@ -126,7 +126,7 @@ In `solixlib_native`, `console_io.rs` registers the 22 `private static native` m
 
 ## `solix.system.Console` Namespace Alias
 
-For CLI ergonomics, [`libraries/solixlib/src/system/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/system/Console.slx) re-exports `solix.io.Console` into `package solix.system;` using a compile-time namespace alias:
+For CLI ergonomics, [`libraries/solixlib/src/system/Console.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/system/Console.slx) re-exports `solix.io.Console` into `package solix.system;` using a compile-time namespace alias:
 
 ```solix
 package solix.system;

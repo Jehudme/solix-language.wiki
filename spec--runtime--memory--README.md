@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/memory/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/memory/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Memory & ARC Management Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/memory/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/memory) |
+| **Source Scope** | [`crates/solix-runtime/src/memory/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/memory) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Solix runtime memory subsystem provides deterministic, pause-free object lifecycle management without a stop-the-world tracing garbage collector. All guest allocations reside inside a byte-addressed [`VirtualHeap`](spec--runtime--memory--virtual_heap) that partitions a contiguous Rust `Vec<u8>` buffer into an immutable static global region at the base and a lazily committed dynamic heap above it, capped by a configurable `dynamic_capacity` (`DEFAULT_HEAP_SIZE = 64 MiB`). Because every memory module in `crates/solix-runtime/src/memory/` and `crates/solix-runtime/src/exceptions/unwinder.rs` compiles under `#![forbid(unsafe_code)]`, all guest pointer arithmetic, header decoding, and slot bounds checks are enforced through safe Rust slice indexing and explicit [`RuntimeError`](spec--runtime--errors--runtime_traps) traps rather than raw host pointers.
+The Solix runtime memory subsystem provides deterministic, pause-free object lifecycle management without a stop-the-world tracing garbage collector. All guest allocations reside inside a byte-addressed [`VirtualHeap`](spec--runtime--memory--virtual_heap) that partitions a fixed-address, zero-initialized `SharedHeapBuffer` into a static global region and a dynamic heap region capped by configurable `dynamic_capacity` (`DEFAULT_HEAP_SIZE = 64 MiB`). Most memory logic, including `VirtualHeap`, forbids unsafe code; the isolated `shared_buffer.rs` storage boundary contains the `UnsafeCell` and pointer operations needed to share stable storage with worker heaps. `SharedHeapBuffer` does not expose mutable slices, and bounded range writes preserve the allocator's disjoint-TLAB and synchronized-shared-access invariants.
 
 Every dynamic allocation is 8-byte aligned and prefixed by an 8-byte [`BlockHeader`](spec--runtime--memory--object_layout) that packs a 32-bit payload size, a 4-bit `BlockTag` classification, a 2-bit `GcColor` marker, and a 26-bit `ref_count` (`MAX_REF_COUNT = 0x03FF_FFFF` as the immortal sentinel). Assignments, argument passing, and scope exits maintain reference counts deterministically via [`arc`](spec--runtime--memory--arc) primitives (`inc_ref` and `dec_ref`), executing `~ClassName()` destructors synchronously on the exact instruction where the strong count reaches zero and draining nested object graphs iteratively through `release_worklist` to prevent host stack overflow. Non-owning `weak` fields are tracked separately by a lazily allocated `WeakTracker` using monotonic 64-bit generation tokens so dangling weak references yield `null` even after address reuse.
 
@@ -37,7 +37,7 @@ When cyclic object graphs prevent strong reference counts from reaching zero nat
 ## References
 
 ### Uses / Redirects To
-- [Virtual Heap (`VirtualHeap`)](spec--runtime--memory--virtual_heap) — Specifies the partitioned static and dynamic byte buffer, lazy commit growth, quick-lists, and `OutOfMemory` (`R0001`) enforcement.
+- [Virtual Heap (`VirtualHeap`)](spec--runtime--memory--virtual_heap) — Specifies the fixed-capacity static and dynamic byte buffer, thread-local allocation buffers, quick-lists, and `OutOfMemory` (`R0001`) enforcement.
 - [8-Byte `BlockHeader` & Object Memory Layout](spec--runtime--memory--object_layout) — Specifies the 8-byte aligned payload layout, 64-bit `BlockHeader` bitfields, `BlockTag` variants, `GcColor` states, and `MAX_REF_COUNT` immortal sentinel.
 - [Deterministic Automatic Reference Counting (ARC)](spec--runtime--memory--arc) — Specifies `inc_ref`, `dec_ref`, `release_reference` worklist traversal, immediate `~ClassName()` destructor invocation, and `WeakTracker` generation validation.
 - [Segregated Free-List Deallocator & Leak Audit](spec--runtime--memory--deallocator) — Specifies `FreeListManager` O(1) bitmask bin lookup, block splitting, bidirectional neighbor coalescing, and `verify_clean_memory` (`R0019`) shutdown checks.

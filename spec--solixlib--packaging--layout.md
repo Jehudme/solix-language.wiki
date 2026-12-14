@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/packaging/layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/packaging/layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solixlib Package & Root Manifest Layout
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/manifest.yaml), [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/lib.slx) |
+| **Source Scope** | [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/manifest.yaml), [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/lib.slx) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
-The Solix standard library is structured as a standard declarative Solix package rooted at `libraries/solixlib/`. Its package identity, versioning, build profiles, source roots, and native companion bindings are declared in [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/manifest.yaml), while its root namespace entrypoint lives in [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/lib.slx). By participating directly in the same manifest resolution and archive pipeline as user packages, `solixlib` guarantees that its compiled artifacts obey identical ABI, checksum, and dependency-resolution contracts.
+The Solix standard library is structured as a standard declarative Solix package rooted at `libraries/solixlib/`. Its package identity, versioning, build profiles, source roots, and native companion bindings are declared in [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/manifest.yaml), while its root namespace entrypoint lives in [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/lib.slx). By participating directly in the same manifest resolution and archive pipeline as user packages, `solixlib` guarantees that its compiled artifacts obey identical ABI, checksum, and dependency-resolution contracts.
 
 Compiling `solixlib` under its `release` or `debug` profile binds the build to `kind: library`. As enforced by `ResolvedProfile::apply_target_kind_defaults` in the compiler configuration layer, library targets automatically lock `embed_ast` to `true` and `strip_dead_code` to `false`. Preserving unreferenced declarations ensures that every public generic class, interface, and exception subclass remains intact inside `binaries.slxb` even though a library has no `Main::main` entrypoint, while embedding the serialized `SLXAST01` block allows downstream applications to type-check and specialize generics from prebuilt archives alone.
 
@@ -23,7 +23,7 @@ When packaged for distribution, the build pipeline emits byte-identical `solix.s
 
 ## Root Package Identity and Source Tree
 
-The `configuration` block of [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/manifest.yaml) sets `name: solix`, `version: "2.3.0"`, `description: Solix Standard Library`, `license: Apache-2.0`, and an empty `authors: []` list. At the root of the `src/` directory, [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/lib.slx) declares `package solix;` and exports a single public class `Solix` containing one static method returning `1` as the library API generation marker:
+The `configuration` block of [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/manifest.yaml) sets `name: solix`, `version: "2.3.0"`, `description: Solix Standard Library`, `license: Apache-2.0`, and an empty `authors: []` list. At the root of the `src/` directory, [`libraries/solixlib/src/lib.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/lib.slx) declares `package solix;` and exports a single public class `Solix` containing one static method returning `1` as the library API generation marker:
 
 ```solix
 package solix;

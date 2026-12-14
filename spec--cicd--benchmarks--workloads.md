@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/benchmarks/workloads.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/benchmarks/workloads.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Benchmark Workloads & Scenarios
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/benchmarks/workloads), [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/bench/solix_bench.py) |
+| **Source Scope** | [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/benchmarks/workloads), [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/bench/solix_bench.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/benchmarks/workloads) directory houses sixteen self-contained benchmark suites (`01_fib_recursive` through `16_multi_binary_link`) designed to stress distinct subsystems of the Solix compiler, bytecode optimizer, register VM, Cranelift JIT, and ARC memory manager. Each workload directory contains functionally equivalent implementations across five source languages—Solix (`.slx`), C (`.c`), Java (`.java`), Lua (`.lua`), and Python 3 (`.py`)—allowing [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/bench/solix_bench.py) to benchmark Solix against six execution engines on identical algorithms.
+The [`benchmarks/workloads/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/benchmarks/workloads) directory houses sixteen self-contained benchmark suites (`01_fib_recursive` through `16_multi_binary_link`) designed to stress distinct subsystems of the Solix compiler, bytecode optimizer, register VM, Cranelift JIT, and ARC memory manager. Each workload directory contains functionally equivalent implementations across five source languages—Solix (`.slx`), C (`.c`), Java (`.java`), Lua (`.lua`), and Python 3 (`.py`)—allowing [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/bench/solix_bench.py) to benchmark Solix against six execution engines on identical algorithms.
 
 To guarantee that compiler optimizations, quickening, or JIT lowering never silently miscompile a benchmark, every workload implementation must print a deterministic `RESULT:<value>` checksum line to standard output. During `solix_bench.py verify`, `extract_result_checksum` extracts this value from every engine and fails the gate if any available runtime disagrees with Solix. Execution mechanics, precompilation caching, and RSS telemetry collection are detailed in [Benchmark Runner Harness (`solix_bench.py`)](spec--cicd--benchmarks--harness).
 

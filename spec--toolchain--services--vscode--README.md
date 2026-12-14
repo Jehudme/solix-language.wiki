@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/services/vscode/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/vscode/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # VS Code Extension Specifications Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`editors/vscode/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode) |
+| **Source Scope** | [`editors/vscode/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/editors/vscode) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Solix Visual Studio Code extension (`solix`, version `3.4.0` under [`editors/vscode/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/editors/vscode)) integrates the Solix compiler, package manager, Language Server Protocol server, and Debug Adapter Protocol runtime into a unified editor experience. Rather than reimplementing lexing, semantic analysis, or bytecode execution in TypeScript, the extension acts as a thin, resilient orchestration client over the native `solix` toolchain binary, delegating language intelligence to `solix lsp`, interactive debugging to `solix dap`, and project builds or artifact inspection to `solix build`, `solix run`, and `solix info`.
+The Solix Visual Studio Code extension (`solix`, version `3.4.0` under [`editors/vscode/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/editors/vscode)) integrates the Solix compiler, package manager, Language Server Protocol server, and Debug Adapter Protocol runtime into a unified editor experience. Rather than reimplementing lexing, semantic analysis, or bytecode execution in TypeScript, the extension acts as a thin, resilient orchestration client over the native `solix` toolchain binary, delegating language intelligence to `solix lsp`, interactive debugging to `solix dap`, and project builds or artifact inspection to `solix build`, `solix run`, and `solix info`.
 
 During activation, the extension discovers the local `solix` executable across user-configured settings, standard installation directories, and `PATH`, validates SemVer compatibility against the configured major and minimum version constraints, and starts a `vscode-languageclient` (`^11.0.1`) session over standard I/O. It simultaneously registers client-side workspace commands, virtual read-only document providers for bytecode disassembly and synthesized public APIs, integrated build/run task definitions, zero-configuration debug launchers, and TextMate syntax grammars for `.slx` and `.slxdasm` files.
 

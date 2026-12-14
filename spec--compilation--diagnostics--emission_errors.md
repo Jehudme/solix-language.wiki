@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/diagnostics/emission_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/diagnostics/emission_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emission & Custom Phase Diagnostics (`E0301`–`E0314`, `E9001`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/diagnostics/emission.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/diagnostics/emission.rs), [`crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs) |
+| **Source Scope** | [`crates/solix-common/src/diagnostics/emission.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/diagnostics/emission.rs), [`crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -66,6 +66,10 @@ Custom compilation phases—such as lint passes, policy gates, or instrumentatio
 ### `E0310` — MissingEntryPoint
 
 `E0310` (`solix::emitter::missing_entry_point`) is emitted when an executable build or runner cannot resolve the configured `{entry_symbol}` in the compiled module. To resolve `E0310`, declare a valid `main` function or specify an existing entry point via `profiles.<profile>.entrypoint` or `--entry`.
+
+### `E0311` — FunctionIdOverflow
+
+`E0311` (`solix::emitter::function_id_overflow`) is emitted when a compilation unit assigns a function ID greater than `65,535`, the largest target encodable by direct-call instructions. The compiler rejects the unit before emitting instructions so a narrowed target cannot call an unrelated function. To resolve `E0311`, reduce the function count or split the compilation unit into smaller modules.
 
 ### `E0312` — SymbolNotFound
 

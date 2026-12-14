@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/core/primitives.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/core/primitives.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.core` — Primitives
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/core/Primitives.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/core/Primitives.slx) |
+| **Source Scope** | [`libraries/solixlib/src/core/Primitives.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/core/Primitives.slx) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -17,7 +17,7 @@ The `Primitives` module in `solix.core` establishes the canonical C-style primit
 Because all members of `Primitives` are static constants or static functions operating on unboxed value types (`int32`, `int64`, `float64`, `bool`, `char`)—with the sole exception of `hash_any<T>(T value)`, which casts its generic argument payload to `int64`—calling into `Primitives` does not allocate heap blocks or increment ARC reference counts. The module splits cleanly between pure Solix bytecode and native Rust execution: pure Solix handles ASCII character predicates, case conversion, `highest_one_bit32`, `lowest_one_bit32`, and power-of-two checks, whereas hardware-accelerated bit counting, byte swapping, rotations, unsigned shifts, IEEE-754 special constants, and raw bit-casts delegate via `private static native` into `__native_solixlib` (`string_prim.rs`).
 
 > [!NOTE]
-> The native implementations backing `Primitives` are registered in [`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs) under both `Primitives::native_*` and legacy `Int_native_*` / `Double_native_*` symbol variants. See [Native Companion (`__native_solixlib`)](spec--solixlib--packaging--native_companion) for the FFI registration contract.
+> The native implementations backing `Primitives` are registered in [`string_prim.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/string_prim.rs) under both `Primitives::native_*` and legacy `Int_native_*` / `Double_native_*` symbol variants. See [Native Companion (`__native_solixlib`)](spec--solixlib--packaging--native_companion) for the FFI registration contract.
 
 ## Method Summary
 

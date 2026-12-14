@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/toolchain/tools/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/tools/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Developer Tools Specifications Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/fmt.rs), [`crates/solix-toolchain/src/commands/doc.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/doc.rs), [`crates/solix-toolchain/src/commands/wiki.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/wiki.rs), [`scripts/docs/build_docs_site.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/docs/build_docs_site.py) |
+| **Source Scope** | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/fmt.rs), [`crates/solix-toolchain/src/commands/doc.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/doc.rs), [`crates/solix-toolchain/src/commands/wiki.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/wiki.rs), [`scripts/docs/build_docs_site.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/docs/build_docs_site.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,9 +25,9 @@ Documentation distribution is completed by the [Offline HTML Portal Generator](s
 
 | Tool Engine | Primary Consumers | Source Implementation | Specification |
 | :--- | :--- | :--- | :--- |
-| **Source Formatter Engine** | [`solix fmt`](spec--toolchain--commands--fmt), LSP `textDocument/formatting` & `textDocument/rangeFormatting` | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/fmt.rs) | [formatter.md](spec--toolchain--tools--formatter) |
-| **API Documentation Extractor** | [`solix doc`](spec--toolchain--commands--doc), `--api-dir` portal integration | [`crates/solix-toolchain/src/commands/doc.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/doc.rs) | [doc_generator.md](spec--toolchain--tools--doc_generator) |
-| **Offline HTML Portal Generator** | [`solix wiki`](spec--toolchain--commands--wiki), `build.rs` asset staging | [`scripts/docs/build_docs_site.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/docs/build_docs_site.py), [`crates/solix-toolchain/src/commands/wiki.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/commands/wiki.rs) | [wiki_generator.md](spec--toolchain--tools--wiki_generator) |
+| **Source Formatter Engine** | [`solix fmt`](spec--toolchain--commands--fmt), LSP `textDocument/formatting` & `textDocument/rangeFormatting` | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/fmt.rs) | [formatter.md](spec--toolchain--tools--formatter) |
+| **API Documentation Extractor** | [`solix doc`](spec--toolchain--commands--doc), `--api-dir` portal integration | [`crates/solix-toolchain/src/commands/doc.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/doc.rs) | [doc_generator.md](spec--toolchain--tools--doc_generator) |
+| **Offline HTML Portal Generator** | [`solix wiki`](spec--toolchain--commands--wiki), `build.rs` asset staging | [`scripts/docs/build_docs_site.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/docs/build_docs_site.py), [`crates/solix-toolchain/src/commands/wiki.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/wiki.rs) | [wiki_generator.md](spec--toolchain--tools--wiki_generator) |
 
 ---
 

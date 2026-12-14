@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/system/environment.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/system/environment.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.system` — Environment
 
@@ -7,19 +7,19 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/system/Environment.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/system/Environment.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
+| **Source Scope** | [`libraries/solixlib/src/system/Environment.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/system/Environment.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `Environment` is the static host-environment utility class in `package solix.system;`, providing access to process environment variables, operating system and CPU architecture metadata, process identifiers, working and temporary directory paths, process termination, and Solix container format detection. Every member of `Environment` is `public static`, so applications invoke operations directly via `Environment::...` without instantiating an object.
 
-To keep environment mutation thread-safe inside multi-threaded or embedded VM hosts, `Environment` does not call POSIX `setenv` on the host process `environ` block. Instead, [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) maintains a process-wide `RwLock<BTreeMap<String, String>>` overlay named `VIRTUAL_ENV_OVERRIDES`. Lookups via `get_env` consult `VIRTUAL_ENV_OVERRIDES` first and fall back to `std::env::var`, writes via `set_env` insert into `VIRTUAL_ENV_OVERRIDES`, `get_all_env` merges host variables with virtual overrides, and [`Process`](spec--solixlib--system--process) automatically injects all virtual overrides into every spawned child process.
+To keep environment mutation thread-safe inside multi-threaded or embedded VM hosts, `Environment` does not call POSIX `setenv` on the host process `environ` block. Instead, [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) maintains a process-wide `RwLock<BTreeMap<String, String>>` overlay named `VIRTUAL_ENV_OVERRIDES`. Lookups via `get_env` consult `VIRTUAL_ENV_OVERRIDES` first and fall back to `std::env::var`, writes via `set_env` insert into `VIRTUAL_ENV_OVERRIDES`, `get_all_env` merges host variables with virtual overrides, and [`Process`](spec--solixlib--system--process) automatically injects all virtual overrides into every spawned child process.
 
 Pure Solix delegations handle filesystem-adjacent queries—`get_current_directory()` forwards to [`Directory::get_current_directory()`](spec--solixlib--io--directory) and `get_temp_directory()` forwards to [`Path::get_temp_path()`](spec--solixlib--io--path)—while container inspection methods (`is_slxpac`, `is_container_slxpac`, `is_container_slxarc`, `get_container_kind`) read VM telemetry channels `36`, `37`, and `38` through [`SolixVmContext`](spec--solixlib--packaging--native_companion) with a `SOLIX_CONTAINER_KIND` environment variable fallback.
 
 > [!NOTE]
-> All `private static native` declarations on `Environment` bind to `env_native_*` functions in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) via `register_symbol_variants` in [`Native Companion`](spec--solixlib--packaging--native_companion).
+> All `private static native` declarations on `Environment` bind to `env_native_*` functions in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) via `register_symbol_variants` in [`Native Companion`](spec--solixlib--packaging--native_companion).
 
 ## Environment Variables (`get_env`, `set_env`, `get_all_env`)
 

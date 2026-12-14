@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/io/enums.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/io/enums.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.io` — Enums
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/io/Enums.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/io/Enums.slx) |
+| **Source Scope** | [`libraries/solixlib/src/io/Enums.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/io/Enums.slx) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -17,7 +17,7 @@ The `Enums` module under `package solix.io;` defines three core enumerations sha
 All three enumerations are pure Solix declarations compiled directly into bytecode without any `__native_solixlib` FFI bindings. At runtime, enum values behave as unboxed 32-bit integer discriminants with zero ARC heap allocation or destructor overhead. When passed to native-backed APIs such as `Console::set_color` or `FileStream` constructors, the Solix wrapper casts the enum value to `int32` before crossing the native boundary into `solixlib_native`.
 
 > [!NOTE]
-> Although `Enums.slx` contains zero native calls, the integer values of `FileMode`, `SeekOrigin`, and `ConsoleColor` form an implicit ABI contract with [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs). Changing any discriminant in `Enums.slx` requires updating the corresponding `match` arms in `solixlib_native`.
+> Although `Enums.slx` contains zero native calls, the integer values of `FileMode`, `SeekOrigin`, and `ConsoleColor` form an implicit ABI contract with [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs). Changing any discriminant in `Enums.slx` requires updating the corresponding `match` arms in `solixlib_native`.
 
 ## `FileMode`
 
@@ -63,7 +63,7 @@ public enum ConsoleColor {
 ```
 
 > [!WARNING]
-> In [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs), `console_native_set_color` maps integer codes using a Windows-console-ordered table (`0` = Black, `1` = Blue, `2` = Green, `3` = Cyan, `4` = Red, `5` = Magenta, `6` = Yellow, `7` = White, `8` = Gray, `_` = `\x1b[0m`), which differs from the `ConsoleColor` enum discriminants for `RED`/`BLUE` and `YELLOW`/`CYAN` as well as `RESET` (`8`). Use `Console::reset_color()` to reliably emit `\x1b[0m`, and prefer `Console::error`, `Console::warning`, `Console::info`, or `Console::success` for semantic diagnostic coloring.
+> In [`console_io.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/console_io.rs), `console_native_set_color` maps integer codes using a Windows-console-ordered table (`0` = Black, `1` = Blue, `2` = Green, `3` = Cyan, `4` = Red, `5` = Magenta, `6` = Yellow, `7` = White, `8` = Gray, `_` = `\x1b[0m`), which differs from the `ConsoleColor` enum discriminants for `RED`/`BLUE` and `YELLOW`/`CYAN` as well as `RESET` (`8`). Use `Console::reset_color()` to reliably emit `\x1b[0m`, and prefer `Console::error`, `Console::warning`, `Console::info`, or `Console::success` for semantic diagnostic coloring.
 
 ## Usage Example
 

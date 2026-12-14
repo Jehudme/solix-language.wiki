@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/errors/runtime_traps.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/errors/runtime_traps.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Runtime Trap Codes (`R0000`–`R0027`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/exceptions/errors.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-runtime/src/exceptions/errors.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/exceptions/errors.rs) |
+| **Last Verified** | `2026-12-10` |
 
 ## Summary
 
@@ -64,7 +64,7 @@ During bytecode execution, trappable conditions such as division by zero (`R0003
 
 ### `R0001` — `OutOfMemory`
 
-`RuntimeError::OutOfMemory { requested, available }` (exit code `1`) is raised by [`VirtualHeap`](spec--runtime--memory--virtual_heap) when an allocation request (object, array, string, tuple, closure, or constant-pool string interning during `VirtualMachine::try_new`) cannot be satisfied within the configured `heap_size` capacity even after free-block coalescing. To recover, either increase `RuntimeOptions::heap_size` (default `64 MiB`), break reference cycles earlier via [`Cycle Collector`](spec--runtime--memory--cycle_collector) tuning, or reduce peak live object retention in guest code.
+`RuntimeError::OutOfMemory { requested, available }` (exit code `1`) is raised by [`VirtualHeap`](spec--runtime--memory--virtual_heap) when an allocation request (object, array, string, tuple, closure, or constant-pool string interning during `VirtualMachine::try_new`) cannot be satisfied within the configured `heap_size` capacity even after free-block coalescing. `VirtualMachine::try_new` also rejects a combined static and dynamic address space above `0x8000_0000` bytes because the JIT uses the high reference bit to tag function pointers. To recover, either increase `RuntimeOptions::heap_size` only within that address limit (default `64 MiB`), break reference cycles earlier via [`Cycle Collector`](spec--runtime--memory--cycle_collector) tuning, or reduce peak live object retention in guest code.
 
 ### `R0002` — `StackOverflow`
 
@@ -168,11 +168,11 @@ During bytecode execution, trappable conditions such as division by zero (`R0003
 
 ### `R0030` — `ThreadStateError`
 
-`RuntimeError::ThreadStateError { reason }` (exit code `30`) triggers on invalid `Thread` lifecycle transitions such as double `start()`/`run()`, `join()` on a detached or unstarted thread, or self-join (`Thread::current().join()`). Catchable as `solix.core.ThreadStateException`.
+`RuntimeError::ThreadStateError { reason }` (exit code `30`) triggers on invalid `Thread` lifecycle transitions such as double `start()`/`run()`, `join()` on a detached or unstarted thread, self-join (`Thread::current().join()`), a worker that remains alive after `stop()` escalates to Stage 2 and its bounded grace period expires, or a worker panic caught by the thread boundary. Catchable as `solix.core.ThreadStateException`.
 
 ### `R0031` — `ThreadSpawnFailed`
 
-`RuntimeError::ThreadSpawnFailed { reason }` (exit code `31`) triggers when the underlying OS thread cannot be spawned (for example, due to OS thread limits or invalid stack size). Catchable as `solix.core.ThreadStateException`.
+`RuntimeError::ThreadSpawnFailed { reason }` (exit code `31`) triggers when the configured active-thread limit is reached or the underlying OS thread cannot be spawned (for example, due to OS thread limits or invalid stack size). Any argument references retained before the spawn attempt are released on failure; cleanup errors are included in the reported reason. Catchable as `solix.core.ThreadStateException`.
 
 ### `R0032` — `ThreadDeadlock`
 

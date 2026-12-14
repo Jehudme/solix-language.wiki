@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/net/udp_socket.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/net/udp_socket.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.net` — Udp Socket
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/net/UdpSocket.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/net/UdpSocket.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/net/UdpSocket.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/net/UdpSocket.slx), [`libraries/solixlib/natives/solixlib_native/src/net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
 
 `UdpSocket` (`package solix.net;`) provides connectionless UDP datagram networking for Solix applications. Unlike [TcpStream](spec--solixlib--net--tcp_stream) and [TcpListener](spec--solixlib--net--tcp_listener), a `UdpSocket` binds to a local `host:port` endpoint and exchanges discrete datagram packets with arbitrary remote target addresses without establishing a persistent connection.
 
-Each `UdpSocket` holds a `public int64 socket_id` handle pointing to a `SocketHandle::UdpSocket(std::net::UdpSocket)` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs). Under Automatic Reference Counting (ARC), `~UdpSocket()` calls `this.close()` deterministically, removing the socket from `SOCKET_MAP` via `UdpSocket::native_close(this.socket_id)` and resetting `this.socket_id` to `0`.
+Each `UdpSocket` holds a `public int64 socket_id` handle pointing to a `SocketHandle::UdpSocket(std::net::UdpSocket)` entry inside `SOCKET_MAP` in [`net_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/net_bridge.rs). Under Automatic Reference Counting (ARC), `~UdpSocket()` calls `this.close()` deterministically, removing the socket from `SOCKET_MAP` via `UdpSocket::native_close(this.socket_id)` and resetting `this.socket_id` to `0`.
 
 `UdpSocket::bind` validates non-null `host_port` inputs and positive native handles in Solix bytecode, throwing a catchable `[E0333]` [NetworkException](spec--solixlib--net--network_exception) on invalid arguments. Datagram I/O (`send_to`, `recv_from`) and timeout methods guard against closed handles or invalid lengths in Solix before delegating to `net_bridge.rs`.
 

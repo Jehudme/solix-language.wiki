@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/verification/ffi_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/ffi_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native FFI End-to-End Test Runner (`run_ffi_suite.py`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/tests/run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/run_ffi_suite.py), [`scripts/tests/test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_raylib_bindgen.py) |
+| **Source Scope** | [`scripts/tests/run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/run_ffi_suite.py), [`scripts/tests/test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/test_raylib_bindgen.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The native FFI end-to-end test runner validates Solix's cross-language foreign function interface across C11 (`solix_ffi.h`), C++17, Rust (`solix-ffi`), dual-backend Solix packages, and freshly scaffolded polyglot projects on Linux, macOS, and Windows. Because native plugins cross the boundary between managed ARC VM execution and unmanaged C/C++/Rust ABIs, [`run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/run_ffi_suite.py) verifies both standalone host library builds (via CMake/CTest and `cargo test`) and full Solix plugin compilation and runtime execution.
+The native FFI end-to-end test runner validates Solix's cross-language foreign function interface across C11 (`solix_ffi.h`), C++17, Rust (`solix-ffi`), dual-backend Solix packages, and freshly scaffolded polyglot projects on Linux, macOS, and Windows. Because native plugins cross the boundary between managed ARC VM execution and unmanaged C/C++/Rust ABIs, [`run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/run_ffi_suite.py) verifies both standalone host library builds (via CMake/CTest and `cargo test`) and full Solix plugin compilation and runtime execution.
 
-Alongside the end-to-end runner, [`test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_raylib_bindgen.py) unit-tests `libraries/raylib/scripts/generate_bindings.py` to guarantee that automated FFI binding generators emit canonical PascalCase Solix declarations, valid `solix-ffi` Rust bridges using `solix_export!`, and hardened `extern "C-unwind"` marshalling without legacy helper regressions.
+Alongside the end-to-end runner, [`test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/test_raylib_bindgen.py) unit-tests `libraries/raylib/scripts/generate_bindings.py` to guarantee that automated FFI binding generators emit canonical PascalCase Solix declarations, valid `solix-ffi` Rust bridges using `solix_export!`, and hardened `extern "C-unwind"` marshalling without legacy helper regressions.
 
 > [!NOTE]
 > For the normative binary ABI, C SDK headers, and Rust `solix-ffi` macro contracts verified by this suite, see [ABI Contract](spec--runtime--ffi--abi_contract), [C SDK Specification](spec--runtime--ffi--c_sdk), and [Rust SDK Specification](spec--runtime--ffi--rust_sdk).
@@ -56,7 +56,7 @@ Stage 5 invokes `verify_new_native_smoke` to scaffold a fresh `smoke_polyglot_ap
 
 ## Raylib Binding Generator Unit Tests
 
-`TestRaylibBindgen` in [`scripts/tests/test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/tests/test_raylib_bindgen.py) validates `generate_bindings.py` across five unit tests using synthetic API schemas. `test_solix_output_emits_root_pascal_case_without_wrapper_or_snake_case` asserts that constants, doc comments, and `public native` functions are emitted at package root in PascalCase without generating a `Raylib` wrapper class or `snake_case` duplicates.
+`TestRaylibBindgen` in [`scripts/tests/test_raylib_bindgen.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/test_raylib_bindgen.py) validates `generate_bindings.py` across five unit tests using synthetic API schemas. `test_solix_output_emits_root_pascal_case_without_wrapper_or_snake_case` asserts that constants, doc comments, and `public native` functions are emitted at package root in PascalCase without generating a `Raylib` wrapper class or `snake_case` duplicates.
 
 `test_rust_bridge_uses_solix_ffi_and_canonical_exports` verifies that the generated Rust bridge imports `SolixCValue`, `SolixVmContext`, and `solix_export!` from `solix_ffi` and registers canonical `"raylib::<Symbol>"` and `"<Symbol>"` keys rather than hand-rolled FFI structs or `Raylib::` class prefixes. `test_rust_bridge_hardened_marshalling_large_struct_utf8_and_c_unwind` exercises structs with eight or more fields, unsigned integers, and `char[N]` buffers, asserting `pub unsafe extern "C-unwind"` signatures, null and arity guards, explicit `*_by_index` field accessors (`set_field_i32_by_index`, `write_field_u64_by_index`, `read_field_u64_by_index`), and UTF-8 lossy string conversion.
 

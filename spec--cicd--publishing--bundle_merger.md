@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/cicd/publishing/bundle_merger.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/publishing/bundle_merger.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bundled Packages Merger (`merge_bundled_packages.py`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/release/merge_bundled_packages.py`](https://github.com/Jehudme/solix-language/blob/v3.8.0/scripts/release/merge_bundled_packages.py) |
+| **Source Scope** | [`scripts/release/merge_bundled_packages.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/release/merge_bundled_packages.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

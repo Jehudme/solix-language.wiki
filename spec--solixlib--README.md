@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solixlib Standard Library Specifications Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib) |
+| **Source Scope** | [`libraries/solixlib/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Solix standard library (`solixlib`) provides the managed and host-native runtime substrate for general-purpose Solix applications. Authored as package `solix` (`version: "2.3.0"`, `kind: library`) under [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/manifest.yaml), the library organizes its public API across ten namespaces—`solix.core`, `solix.collections`, `solix.io`, `solix.json`, `solix.compress`, `solix.crypto`, `solix.math`, `solix.net`, `solix.system`, and `solix.time`—while delegating operating-system descriptors, codecs, cryptography, networking, and scalar intrinsics to its dedicated Rust companion crate `solixlib_native` (`__native_solixlib`).
+The Solix standard library (`solixlib`) provides the managed and host-native runtime substrate for general-purpose Solix applications. Authored as package `solix` (`version: "2.3.0"`, `kind: library`) under [`libraries/solixlib/manifest.yaml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/manifest.yaml), the library organizes its public API across ten namespaces—`solix.core`, `solix.collections`, `solix.io`, `solix.json`, `solix.compress`, `solix.crypto`, `solix.math`, `solix.net`, `solix.system`, and `solix.time`—while delegating operating-system descriptors, codecs, cryptography, networking, and scalar intrinsics to its dedicated Rust companion crate `solixlib_native` (`__native_solixlib`).
 
 Unlike toolchains that hardcode standard-library symbols inside compiler internals, `solixlib` compiles through Solix's declarative package manifest and `.slxarc`/`.slxp` archive pipeline. Library profiles enforce `embed_ast: true` and `strip_dead_code: false` so every public generic class, interface, and exception survives into `binaries.slxb` alongside serialized `SLXAST01` metadata, while the CLI toolchain embeds the compiled `solix.slxarc` archive for offline first-run materialization into `~/.solix/packages/`.
 

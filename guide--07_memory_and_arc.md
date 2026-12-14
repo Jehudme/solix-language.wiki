@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/guide/07_memory_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/07_memory_and_arc.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 07. Memory Management & ARC
 
@@ -9,7 +9,7 @@
 
 Every class instance in Solix is allocated on the managed heap and tracked by a strong reference count. When a local variable goes out of scope, is reassigned, or is popped during stack unwinding, the virtual machine decrements its reference count immediately. Once an object's strong count reaches zero, its destructor (`~ClassName()`) executes deterministically before the backing memory is reclaimed.
 
-Because destructors are invoked automatically by the runtime rather than called directly by user code, Solix forbids access modifiers, `static`, and parameters on `~ClassName()`. If you want the exact byte layout of object headers and reference-count transitions, read the [ARC Memory Model](spec--runtime--memory--arc) and the [Destructor Specification](spec--language--statements--declarations--destructor).
+Because destructors are invoked automatically by the runtime rather than called directly by user code, Solix forbids access modifiers, `static`, and parameters on `~ClassName()`. In an inheritance hierarchy, subclass destructors automatically chain to their superclass destructor even on an early `return;` inside `~Derived()`. If you want the exact byte layout of object headers and reference-count transitions, read the [ARC Memory Model](spec--runtime--memory--arc) and the [Destructor Specification](spec--language--statements--declarations--destructor).
 
 ## 2. Breaking Reference Cycles with `weak`
 

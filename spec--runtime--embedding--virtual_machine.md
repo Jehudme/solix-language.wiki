@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/runtime/embedding/virtual_machine.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/embedding/virtual_machine.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Virtual Machine Lifecycle (`VirtualMachine`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/engine.rs), [`crates/solix-runtime/src/vm/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-runtime/src/vm/mod.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/engine.rs), [`crates/solix-runtime/src/vm/mod.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/mod.rs) |
+| **Last Verified** | `2026-12-10` |
 
 ## Summary
 
@@ -21,7 +21,7 @@ Unlike `options.rs` and `context.rs`, `vm/engine.rs` operates under `#![deny(uns
 
 ## Construction, Constant Interning & `FunctionCodeSpan` Layout
 
-Calling `VirtualMachine::try_new(context)` initializes a `VirtualHeap` sized to `context.total_static_space` plus `context.options.heap_size` (propagating `safe_mode`), allocates `static_slots` initialized to `Value::Null`, and eagerly interns every `ConstantPoolValue` across `context.loaded_binaries`. For each `ConstantPoolValue::String`, `try_new` allocates a `BlockTag::String` block on the heap, writes its UTF-8 bytes, pins its `BlockHeader::ref_count` to `MAX_REF_COUNT` so ARC operations treat literal strings as immortal, and records its address in `interned_string_addrs`. Allocation or header-write failures propagate as `RuntimeError::OutOfMemory` ([`R0001`](spec--runtime--errors--runtime_traps#r0001--outofmemory)) or heap corruption errors; `VirtualMachine::new(context)` is a convenience wrapper that panics on failure.
+Calling `VirtualMachine::try_new(context)` initializes a `VirtualHeap` sized to `context.total_static_space` plus `context.options.heap_size` (propagating `safe_mode`), allocates `static_slots` initialized to `Value::Null`, and eagerly interns every `ConstantPoolValue` across `context.loaded_binaries`. The combined static and dynamic address space may not exceed `0x8000_0000` bytes because the JIT reserves the high bit of a 32-bit reference as a function-pointer tag; larger configurations return `RuntimeError::OutOfMemory` before allocating the heap. For each `ConstantPoolValue::String`, `try_new` allocates a `BlockTag::String` block on the heap, writes its UTF-8 bytes, pins its `BlockHeader::ref_count` to `MAX_REF_COUNT` so ARC operations treat literal strings as immortal, and records its address in `interned_string_addrs`. Allocation or header-write failures propagate as `RuntimeError::OutOfMemory` ([`R0001`](spec--runtime--errors--runtime_traps#r0001--outofmemory)) or heap corruption errors; `VirtualMachine::new(context)` is a convenience wrapper that panics on failure.
 
 For `O(1)` frame setup without pointer chasing, `try_new` packs each function's dispatch metadata into a `#[repr(C)]` 32-byte `FunctionCodeSpan` (compile-time asserted on 64-bit targets to `size_of::<FunctionCodeSpan>() == 32` for `shl $5` indexing):
 
@@ -82,7 +82,7 @@ pub fn run_embedded_calculator(binary_path: &str) -> Result<Value, RuntimeError>
 
 During `collect_cycles()`, if any reclaimed cyclic `Object` defines a destructor, `VirtualMachine` shields the cycle batch by setting `ref_count = 1`, `GcColor::Black`, and inserting all batch addresses into `active_destructors`, temporarily restores trial-decremented edges to surviving external objects, runs each destructor, releases external children, and force-deallocates the batch.
 
-Execution metrics are exposed via `telemetry() -> VmTelemetry` (`pure_execution_time_ns`, `instructions_dispatched`, `peak_call_stack_depth`, `native_calls_count`, `quickened_instructions_count`, `jit_compiled_functions`, `jit_compile_time_ns`) and `get_metric_by_id(0..=55)`. Calling `shutdown()` (idempotent via `is_shut_down`, and automatically invoked by `Drop`) releases every non-null `Value::Ref` in `static_slots`, while `verify_clean_memory()` frees `interned_string_addrs` and audits the heap for leaks ([`R0019`](spec--runtime--errors--runtime_traps#r0019--memoryleak)).
+Execution metrics are exposed via `telemetry() -> VmTelemetry` (`pure_execution_time_ns`, `instructions_dispatched`, `peak_call_stack_depth`, `native_calls_count`, `quickened_instructions_count`, `jit_compiled_functions`, `jit_compile_time_ns`, `jit_unsupported_functions`) and `get_metric_by_id(0..=55)`. Calling `shutdown()` (idempotent via `is_shut_down`, and automatically invoked by `Drop`) releases every non-null `Value::Ref` in `static_slots`, while `verify_clean_memory()` frees `interned_string_addrs` and audits the heap for leaks ([`R0019`](spec--runtime--errors--runtime_traps#r0019--memoryleak)).
 
 ---
 

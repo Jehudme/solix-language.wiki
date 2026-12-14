@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/compilation/outputs/slxb_format.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/outputs/slxb_format.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `.slxb` Bytecode Container Format (`SLXB` v1.1)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/bytecode/binary.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `.slxb` container format is Solix's self-describing binary artifact for both standalone executables (`kind: executable`) and reusable libraries (`kind: library`). Implemented by `BinaryProgram` in [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-common/src/bytecode/binary.rs), it serializes all static storage requirements, deduplicated literal constants, class object layouts, register-based bytecode functions, package manifests, and optional pre-parsed API ASTs into a single little-endian byte stream.
+The `.slxb` container format is Solix's self-describing binary artifact for both standalone executables (`kind: executable`) and reusable libraries (`kind: library`). Implemented by `BinaryProgram` in [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs), it serializes all static storage requirements, deduplicated literal constants, class object layouts, register-based bytecode functions, package manifests, and optional pre-parsed API ASTs into a single little-endian byte stream.
 
 Solix enforces strict structural invariants on `.slxb` containers so that both the [Runtime Binary Loader](spec--runtime--loader--binary_loader) and compiler dependency ingestion can process binaries safely under `#![forbid(unsafe_code)]`. Every variable-length section is prefixed by a `u32` count or byte length, every boolean or option discriminant is restricted to `0x00` or `0x01`, and `ByteReader` validates remaining stream capacity before allocating vectors. During deserialization, `BinaryProgram::from_bytes` and `BinaryProgram::from_bytes_manifest_only` compute the container's cryptographic SHA-256 digest in a single pass over the raw input bytes and cache it in `content_sha256`.
 

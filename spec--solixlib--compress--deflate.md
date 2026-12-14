@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/compress/deflate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/compress/deflate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.compress` — Deflate
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/compress/Deflate.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/compress/Deflate.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
+| **Source Scope** | [`libraries/solixlib/src/compress/Deflate.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/compress/Deflate.slx), [`libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The `Deflate` class in `solix.compress` provides static methods for compressing and decompressing raw DEFLATE (RFC 1951) byte streams and text strings. Unlike [`Gzip`](spec--solixlib--compress--gzip) (RFC 1952) and [`Zlib`](spec--solixlib--compress--zlib) (RFC 1950), `Deflate` emits and consumes unframed DEFLATE bitstreams without container headers, magic bytes, or trailing CRC-32/Adler-32 integrity checksums, making it suitable for protocols and archive formats (such as ZIP entries or custom framed payloads) that supply their own metadata and verification.
 
-`Deflate` is a stateless utility class with no public constructors or instance fields. Its pure Solix methods handle `null` argument normalization and `String`/`char[]`/`int8[]` conversions, then delegate binary stream encoding and decoding through `private static native int8[] native_compress(int8[] data)` and `private static native int8[] native_decompress(int8[] data)` into [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) in [`__native_solixlib`](spec--solixlib--packaging--native_companion).
+`Deflate` is a stateless utility class with no public constructors or instance fields. Its pure Solix methods handle `null` argument normalization and `String`/`char[]`/`int8[]` conversions, then delegate binary stream encoding and decoding through `private static native int8[] native_compress(int8[] data)` and `private static native int8[] native_decompress(int8[] data)` into [`compress_bridge.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/compress_bridge.rs) in [`__native_solixlib`](spec--solixlib--packaging--native_companion).
 
 Inside `compress_bridge.rs`, `deflate_native_compress` and `deflate_native_decompress` wrap `flate2::write::DeflateEncoder` (using `Compression::default()`) and `flate2::read::DeflateDecoder`. Output buffers are allocated directly on the VM's Automatic Reference Counting (ARC) heap via `alloc_solix_bytes`, returning a managed `int8[]` array owned by the caller with no native handle cleanup required.
 

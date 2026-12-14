@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/system/vm.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/system/vm.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix.system` — Vm
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`libraries/solixlib/src/system/Vm.slx`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/src/system/Vm.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
+| **Source Scope** | [`libraries/solixlib/src/system/Vm.slx`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/src/system/Vm.slx), [`libraries/solixlib/natives/solixlib_native/src/sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 `Vm` is the static virtual machine introspection and cycle-collector control class in `package solix.system;`. It gives running Solix programs direct, read-only visibility into 56 integer telemetry channels spanning heap allocation, ARC reference counting, call-stack depth, bytecode execution, container packaging context, and host OS resource usage, alongside explicit hooks to tune or trigger the VM's cycle collector.
 
-For single-channel reads, `Vm::get_metric(int32 metric_id)` delegates directly to `Vm::native_get_metric(metric_id)`, which forwards the channel ID through `SolixVmContext.get_vm_metric` via `vm_native_get_metric` in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs). For full-state inspection, `Vm::metrics()` allocates a [`VmMetrics`](spec--solixlib--system--vm_metrics) instance and populates all 56 `int64` fields (`0` through `55`) sequentially from `Vm::native_get_metric`.
+For single-channel reads, `Vm::get_metric(int32 metric_id)` delegates directly to `Vm::native_get_metric(metric_id)`, which forwards the channel ID through `SolixVmContext.get_vm_metric` via `vm_native_get_metric` in [`sys_process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/libraries/solixlib/natives/solixlib_native/src/sys_process.rs). For full-state inspection, `Vm::metrics()` allocates a [`VmMetrics`](spec--solixlib--system--vm_metrics) instance and populates all 56 `int64` fields (`0` through `55`) sequentially from `Vm::native_get_metric`.
 
 To complement deterministic ARC reclamation when object graphs form reference cycles, `Vm` also exposes `Vm::collect_cycles()` and `Vm::set_cycle_threshold(int32 threshold)`. Both methods cross [`SolixVmContext`](spec--solixlib--packaging--native_companion) into the VM runtime's [`Cycle Collector`](spec--runtime--memory--cycle_collector), enabling latency-sensitive workloads to trigger synchronous trial-deletion sweeps or adjust the `purple_buffer` collection threshold dynamically.
 

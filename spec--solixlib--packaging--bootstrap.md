@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.8.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.8.0/docs/spec/solixlib/packaging/bootstrap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/solixlib/packaging/bootstrap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Toolchain Store Auto-Bootstrap
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `solixlib` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/assets.rs`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/src/assets.rs), [`crates/solix-toolchain/assets/packages/bundled_manifest.json`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/assets/packages/bundled_manifest.json) |
+| **Source Scope** | [`crates/solix-toolchain/src/assets.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/assets.rs), [`crates/solix-toolchain/assets/packages/bundled_manifest.json`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/assets/packages/bundled_manifest.json) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The toolchain store auto-bootstrap mechanism guarantees that every `solix` CLI installation can compile and run standard-library projects offline without a separate package-download step. At toolchain compile time, `build.rs` reads [`crates/solix-toolchain/assets/packages/bundled_manifest.json`](https://github.com/Jehudme/solix-language/blob/v3.8.0/crates/solix-toolchain/assets/packages/bundled_manifest.json) (`schema_version: 1`, which pins `solix` at `version: "2.3.0"` and `profile: "release"` via `archive_rel_path: "solix-release@2.3.0/solix.slxarc"`) and packs the archive bytes directly into the `solix` executable.
+The toolchain store auto-bootstrap mechanism guarantees that every `solix` CLI installation can compile and run standard-library projects offline without a separate package-download step. At toolchain compile time, `build.rs` reads [`crates/solix-toolchain/assets/packages/bundled_manifest.json`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/assets/packages/bundled_manifest.json) (`schema_version: 1`, which pins `solix` at `version: "2.3.0"` and `profile: "release"` via `archive_rel_path: "solix-release@2.3.0/solix.slxarc"`) and packs the archive bytes directly into the `solix` executable.
 
 During CLI startup, `PackageRegistry::load_or_sync` invokes `assets::ensure_bundled_packages_installed` before resolving project dependencies. On the first invocation for a given toolchain version, the bootstrapper locates or materializes the bundled archives, unpacks them into `~/.solix/packages/<name>-<profile>@<version>/` with strict Zip-Slip path sanitization, updates `registry.json`, and writes a version-stamped sentinel file named `.bundled_bootstrapped_v<CARGO_PKG_VERSION>`.
 
