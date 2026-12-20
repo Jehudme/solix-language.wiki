@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/store/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/store/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Local Package Store Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src), [`crates/solix-common/src/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src) |
+| **Source Scope** | [`crates/solix-toolchain/src/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src), [`crates/solix-common/src/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -20,10 +20,10 @@ Every artifact entering the store passes through strict structural and cryptogra
 
 | Component | Purpose | Backing Source |
 | :--- | :--- | :--- |
-| [Local Package & Binary Store Layout](spec--toolchain--store--package_store) | Governs `~/.solix/packages/<name>-<profile>@<version>/`, `~/.solix/bin/`, environment overrides, and ZIP-Slip extraction guards. | [`solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/solver.rs), [`pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/pkg.rs) |
-| [Extracted Archive & Native Build Caches](spec--toolchain--store--package_cache) | Specifies `PackageCache`, `InMemoryPackageCache`, `FilesystemPackageCache`, `NoopPackageCache`, and `meta.json` sidecar validation. | [`cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/cache.rs), [`toolchain/cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cache.rs) |
-| [Local Package Registry Index (`registry.json`)](spec--toolchain--store--registry) | Documents `PackageRegistry`, `PackageRecord`, atomic persistence, self-healing backfill, and `parse_package_spec`. | [`registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/registry.rs) |
-| [Store & Registry SHA-256 Utilities](spec--toolchain--store--sha256_utils) | Defines the dependency-free `#![forbid(unsafe_code)]` FIPS 180-4 `Sha256Hasher` and streaming `sha256_file` helpers. | [`hash.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/hash.rs) |
+| [Local Package & Binary Store Layout](spec--toolchain--store--package_store) | Governs `~/.solix/packages/<name>-<profile>@<version>/`, `~/.solix/bin/`, environment overrides, and ZIP-Slip extraction guards. | [`solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/solver.rs), [`pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src/commands/pkg.rs) |
+| [Extracted Archive & Native Build Caches](spec--toolchain--store--package_cache) | Specifies `PackageCache`, `InMemoryPackageCache`, `FilesystemPackageCache`, `NoopPackageCache`, and `meta.json` sidecar validation. | [`cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/cache.rs), [`toolchain/cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src/cache.rs) |
+| [Local Package Registry Index (`registry.json`)](spec--toolchain--store--registry) | Documents `PackageRegistry`, `PackageRecord`, atomic persistence, self-healing backfill, and `parse_package_spec`. | [`registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src/registry.rs) |
+| [Store & Registry SHA-256 Utilities](spec--toolchain--store--sha256_utils) | Defines the dependency-free `#![forbid(unsafe_code)]` FIPS 180-4 `Sha256Hasher` and streaming `sha256_file` helpers. | [`hash.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/hash.rs) |
 
 ---
 

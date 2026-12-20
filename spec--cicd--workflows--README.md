@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/workflows/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/workflows/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # GitHub Actions Workflows Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/workflows/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows), [`.github/actions/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/actions) |
+| **Source Scope** | [`.github/workflows/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows), [`.github/actions/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/actions) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -17,7 +17,7 @@ This category specifies the five GitHub Actions workflows and one composite setu
 The orchestration topology separates untrusted pull request execution from privileged repository mutations. Primary validation runs in [Continuous Integration Workflow (`ci.yml`)](spec--cicd--workflows--ci) using the shared [Composite Setup Action (`solix-setup`)](spec--cicd--workflows--solix_setup) to provision Rust, Cargo caches, and Python. [Dependabot Auto-Merge Workflow (`dependabot-auto-merge.yml`)](spec--cicd--workflows--dependabot_auto_merge) uses `workflow_run` and `secrets.RELEASE_TOKEN` to approve, rebase, and auto-merge dependency updates safely without exposing `pull_request_target`.
 
 > [!IMPORTANT]
-> Production promotion follows a strict `dev -> master` topology defined in [Branching Conventions](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guidelines/branching-conventions.md). Continuous integration gates changes into `dev`, [Rolling Dev Pre-Release Workflow (`dev-release.yml`)](spec--cicd--workflows--dev_release) publishes nightly snapshots on every push to `dev`, and [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release) promotes verified `dev` commits to `master` with immutable SemVer tags and crates.io releases.
+> Production promotion follows a strict `dev -> master` topology defined in [Branching Conventions](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guidelines/branching-conventions.md). Continuous integration gates changes into `dev`, [Rolling Dev Pre-Release Workflow (`dev-release.yml`)](spec--cicd--workflows--dev_release) publishes nightly snapshots on every push to `dev`, and [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release) promotes verified `dev` commits to `master` with immutable SemVer tags and crates.io releases.
 
 ## Workflows
 
@@ -40,10 +40,10 @@ The table below indexes every workflow and composite action specification in thi
 | Subject | Source File | Primary Triggers & Operational Scope | Specification |
 | :--- | :--- | :--- | :--- |
 | **Continuous Integration** | `.github/workflows/ci.yml` | `pull_request` (`dev`), weekly `schedule`, `workflow_dispatch`; path gating, security/CodeQL, lint/docs, 3-OS test matrix, coverage, and PR benchmarks | [ci.md](spec--cicd--workflows--ci) |
-| **Reusable Package Release** | `.github/workflows/reusable-package-release.yml` | `workflow_call` invoked by `solix new --ci` user repositories to build `.slxp` packages and attach versioned release assets | [publishing](spec--cicd--publishing--README) |
+| **Reusable Package Release** | `.github/workflows/reusable-package-release.yml` | `workflow_call` invoked by `solix new --ci` user repositories to download `.tar.(xz|gz)` Linux toolchains, build `.slxp` packages, and attach versioned release assets | [publishing](spec--cicd--publishing--README) |
 | **Composite Setup Action** | `.github/actions/solix-setup/action.yml` | Composite action configuring Rust, `Swatinem/rust-cache`, Python 3.12, Node.js 22, and bundled `.slxp`/`.slxarc` caches | [solix_setup.md](spec--cicd--workflows--solix_setup) |
-| **Rolling Dev Pre-Release** | `.github/workflows/dev-release.yml` | `push` (`dev`), `workflow_dispatch`; Linux release/debug builds, telemetry benchmarks, coverage, and rolling `dev` tag/pre-release update | [dev_release.md](spec--cicd--workflows--dev_release) |
-| **Production Release** | `.github/workflows/release.yml` | `workflow_dispatch`; CI check verification, `release/vX.Y.Z` pre-release branch, `cargo-dist` Draft Release gate, `master` promotion, crates.io publish, Wiki sync, and `master -> dev` sync | [production_release.md](spec--cicd--workflows--production_release) |
+| **Rolling Dev Pre-Release** | `.github/workflows/dev-release.yml` | `push` (`dev`), `workflow_dispatch`; Linux, Windows, and macOS (Apple Silicon & Intel) dev builds, telemetry benchmarks, coverage, and rolling `dev` tag/pre-release update | [dev_release.md](spec--cicd--workflows--dev_release) |
+| **Production Release** | `.github/workflows/release.yml` | `workflow_dispatch`; CI check verification, `release/vX.Y.Z` pre-release branch, `cargo-dist` Draft Release gate with 1-liner install commands & checksum table, `master` promotion, crates.io publish, Wiki sync, and `master -> dev` sync | [production_release.md](spec--cicd--workflows--production_release) |
 | **Dependabot Auto-Merge** | `.github/workflows/dependabot-auto-merge.yml` | `workflow_run` (`Solix Continuous Integration` completed), `push` (`dev`), `workflow_dispatch`; approves, arms `--auto --squash`, and rebases behind Dependabot PRs | [dependabot_auto_merge.md](spec--cicd--workflows--dependabot_auto_merge) |
 
 ---
@@ -56,8 +56,8 @@ The table below indexes every workflow and composite action specification in thi
 - [Rolling Dev Pre-Release Workflow (`dev-release.yml`)](spec--cicd--workflows--dev_release) — Specifies the automated rolling `dev` pre-release pipeline.
 - [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release) — Specifies the maintainer-dispatched `dev -> release/vX.Y.Z -> master` production release pipeline.
 - [Dependabot Auto-Merge Workflow (`dependabot-auto-merge.yml`)](spec--cicd--workflows--dependabot_auto_merge) — Specifies `RELEASE_TOKEN`-authenticated approval, auto-merge arming, and branch updates for Dependabot PRs.
-- [PR & Release Governance](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guidelines/pr-and-release-governance.md) — Normative `GL-0014` policy governing CI gates, SHA pinning, and release promotion.
-- [Branching Conventions](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guidelines/branching-conventions.md) — Defines the `dev -> master` branch topology enforced by CI and release workflows.
+- [PR & Release Governance](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guidelines/pr-and-release-governance.md) — Normative `GL-0014` policy governing CI gates, SHA pinning, and release promotion.
+- [Branching Conventions](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guidelines/branching-conventions.md) — Defines the `dev -> master` branch topology enforced by CI and release workflows.
 
 ### Used By / Referenced From
 - [CICD Index](spec--cicd--README) — Parent CICD specification catalog.

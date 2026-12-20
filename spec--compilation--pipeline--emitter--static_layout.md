@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/emitter/static_layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/pipeline/emitter/static_layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Static Partition & `@init` Layout (`static_layout.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/static_layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/static_layout.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/binder.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/static_layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter/static_layout.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/binder/binder.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-Solix allocates all module-level globals and class `static` fields inside a contiguous per-binary static memory partition managed at runtime by `VirtualHeap` and populated before `main()` executes. During bytecode emission, [`static_layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/static_layout.rs) assigns each static symbol a deterministic, zero-based `u32` slot index via `StaticLayout` and synthesizes the module initializer function (`@init`, or `<pkg>::@init` when package-qualified) at function index `0`.
+Solix allocates all module-level globals and class `static` fields inside a contiguous per-binary static memory partition managed at runtime by `VirtualHeap` and populated before `main()` executes. During bytecode emission, [`static_layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter/static_layout.rs) assigns each static symbol a deterministic, zero-based `u32` slot index via `StaticLayout` and synthesizes the module initializer function (`@init`, or `<pkg>::@init` when package-qualified) at function index `0`.
 
 Because static field initializers may reference other static variables declared later in the same file or across separate compilation units, emitting initializers in source order would observe uninitialized zero/null slots. To guarantee deterministic initialization order, `BinderPhase` first validates that static initializer dependencies form a directed acyclic graph—rejecting cycles with diagnostic `E0319`—and `static_layout.rs` then topologically sorts `StaticVariableDecl` entries before emitting `OpCode::SetStatic` instructions into `@init`.
 
@@ -27,7 +27,7 @@ Because static field initializers may reference other static variables declared 
 
 ## Topological Ordering and `E0319` Cycle Detection
 
-Each static variable or class `static` field collected for initialization is represented as a `StaticVariableDecl` containing `symbol: String`, `span: Span`, `initializer: Option<Expression>`, and `is_top_level: bool`. Before emission begins, `BinderPhase` in [`binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/binder.rs) constructs a dependency graph among declared static fields and runs a depth-first cycle detector (`detect_static_dependency_cycle`). If any static field initializer transitively depends on itself, `BinderPhase` emits `BindingError::CyclicStaticFieldDependency` (`E0319`) carrying the formatted `cycle_path` (for example, `Config::alpha -> Config::beta -> Config::alpha`) and halts compilation.
+Each static variable or class `static` field collected for initialization is represented as a `StaticVariableDecl` containing `symbol: String`, `span: Span`, `initializer: Option<Expression>`, and `is_top_level: bool`. Before emission begins, `BinderPhase` in [`binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/binder/binder.rs) constructs a dependency graph among declared static fields and runs a depth-first cycle detector (`detect_static_dependency_cycle`). If any static field initializer transitively depends on itself, `BinderPhase` emits `BindingError::CyclicStaticFieldDependency` (`E0319`) carrying the formatted `cycle_path` (for example, `Config::alpha -> Config::beta -> Config::alpha`) and halts compilation.
 
 > [!WARNING]
 > Cyclic static field initialization (`E0319`) is a compile-time error in Solix. Unlike languages that leave cyclic statics partially zero-initialized, Solix rejects cyclic static initializer graphs during binding so `@init` always has a well-defined topological order.

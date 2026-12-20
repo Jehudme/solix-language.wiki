@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/workflows/dependabot_auto_merge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/workflows/dependabot_auto_merge.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Dependabot Auto-Merge Workflow (`dependabot-auto-merge.yml`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/workflows/dependabot-auto-merge.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows/dependabot-auto-merge.yml) |
+| **Source Scope** | [`.github/workflows/dependabot-auto-merge.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows/dependabot-auto-merge.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -77,7 +77,7 @@ If `secrets.RELEASE_TOKEN` is missing or revoked, automated approvals and auto-m
 - [Workflows Index](spec--cicd--workflows--README) — Parent category index for all GitHub Actions workflows.
 - [Continuous Integration Workflow (`ci.yml`)](spec--cicd--workflows--ci) — Emits the `Solix Continuous Integration` `workflow_run` completion events that trigger Dependabot evaluation.
 - [Dependabot Configuration](spec--cicd--verification--dependabot_config) — Defines the Cargo, npm, and GitHub Actions update schedules that open Dependabot PRs.
-- [PR & Release Governance](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guidelines/pr-and-release-governance.md) — Normative `GL-0014` policy covering `strict_required_status_checks_policy` and `RELEASE_TOKEN`.
+- [PR & Release Governance](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guidelines/pr-and-release-governance.md) — Normative `GL-0014` policy covering `strict_required_status_checks_policy` and `RELEASE_TOKEN`.
 
 ### Used By / Referenced From
 - [Workflows Index](spec--cicd--workflows--README) — Lists `dependabot-auto-merge.yml` as the automated dependency maintenance workflow.

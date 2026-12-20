@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/services/dap/state.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/services/dap/state.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Threads, Stack Frames, Scopes & Variables
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/state.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-dap/src/state.rs) |
+| **Source Scope** | [`crates/solix-dap/src/state.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/state.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-When a debugged Solix program pauses, [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-dap/src/state.rs) and [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-dap/src/server.rs) expose the virtual machine's live call stack, registers, static slots, and heap-allocated objects to the DAP client. Because the Solix VM executes on a single managed thread with register-windowed `CallFrame` records and a tagged heap, the adapter translates raw VM structures into hierarchical DAP `Thread`, `StackFrame`, `Scope`, and `Variable` payloads without requiring `unsafe` code.
+When a debugged Solix program pauses, [`state.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/state.rs) and [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/server.rs) expose the virtual machine's live call stack, registers, static slots, and heap-allocated objects to the DAP client. Because the Solix VM executes on a single managed thread with register-windowed `CallFrame` records and a tagged heap, the adapter translates raw VM structures into hierarchical DAP `Thread`, `StackFrame`, `Scope`, and `Variable` payloads without requiring `unsafe` code.
 
 To support lazy tree expansion in IDE Variables and Watch panes, `VariableReferenceManager` issues positive 64-bit integer handles (`i64`, starting at `1000`) mapped to `VariableScopeType` variants. Whenever execution resumes in `run_until_stop` ([breakpoints.md](spec--toolchain--services--dap--breakpoints)), `reset_transient_references()` clears `id_to_scope_map` and resets `next_reference_id` to `1000`, ensuring stale heap or frame handles cannot be dereferenced after the VM advances.
 

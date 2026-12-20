@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/project_config/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/project_config/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Project Configuration Specifications Index
 
@@ -7,14 +7,14 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs), [`crates/solix-common/src/diagnostics/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/diagnostics/manifest.rs) |
+| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/project.rs), [`crates/solix-common/src/diagnostics/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/diagnostics/manifest.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The Project Configuration category defines how Solix discovers, parses, validates, and resolves project manifests into deterministic compiler settings before any source file is lexed or bound. Implemented in `solix-common`, this layer establishes the canonical `manifest.yaml` contract (`ProjectManifest`), enforces strict schema validation with `#[serde(deny_unknown_fields)]`, and translates high-level user preferences into an explicit `ResolvedProfile` consumed by `CompilationOptions` and `ProjectBuilder`.
 
-Every build configuration in Solix is organized around self-contained named profiles (`release`, `debug`, `test`, or custom profile names) that resolve independently without cross-profile inheritance. Within each profile, [Target Kinds](spec--compilation--project_config--target_kinds) determine whether the compiler produces a pruned standalone `executable` or an API-preserving `library`, while [Optimization Presets](spec--compilation--project_config--optimization_presets) map `optimization_level` (`0..=3`) onto deterministic defaults for inlining, debug symbols, static linking, disassembly emission, JIT mode, and checksum verification (validating decoded `bin/*.slxb` binaries before native library checksum checks).
+Every build configuration in Solix is organized around self-contained named profiles (`release`, `debug`, `test`, or custom profile names) that resolve independently without cross-profile inheritance. Within each profile, [Target Kinds](spec--compilation--project_config--target_kinds) determine whether the compiler produces a pruned standalone `executable` or an API-preserving `library`, while [Optimization Presets](spec--compilation--project_config--optimization_presets) map `optimization_level` (`0..=3`) onto deterministic defaults for inlining, debug symbols, static linking, disassembly emission, JIT mode, and checksum verification (validating decoded `bin/*.slxb` binaries before native library checksum checks and caching extracted `.slxb` bytes verbatim via `LoadedSlxp::raw_binary_bytes` so `content_sha256` remains identical across cache miss and cache hit).
 
 > [!IMPORTANT]
 > Transitive dependency exposure is also governed at the manifest boundary: [Visibility Rules](spec--compilation--project_config--visibility_rules) isolate `private` dependencies from downstream consumers and prevent private types from leaking into public library signatures (`E0327`, `E0328`). Schema, syntax, and I/O failures during manifest loading are reported through [Manifest Errors](spec--compilation--project_config--manifest_errors) (`E0401`–`E0405`).

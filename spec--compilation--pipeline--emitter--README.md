@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,14 +7,14 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The bytecode emitter is the final code-generation stage of the Solix compiler, transforming semantically bound and optimized ASTs into fixed 8-byte 64-bit register virtual machine bytecode packaged inside a [`BinaryProgram`](spec--compilation--outputs--slxb_format). Rather than emitting stack-machine instructions that require repeated operand pushing and popping, Solix targets a register-based ISA where every function operates on a private frame of 16-bit virtual registers, enabling direct expression destination targeting, compact instruction encoding, and deterministic automatic reference counting (ARC).
 
-Execution begins in the [Bytecode Emitter Driver](spec--compilation--pipeline--emitter--bytecode_emitter), which orchestrates dead-code pruning, static memory partitioning, module `@init` synthesis, class vtable/itable compilation, function body lowering, constant pool finalization, debug source-map calculation, static dependency linking, and public API export serialization. As each function body is lowered, the driver coordinates specialized subsystems for [Sliding Register Allocation](spec--compilation--pipeline--emitter--register_allocator), [Constant Pool Deduplication](spec--compilation--pipeline--emitter--constant_pool), [Control Flow & Loop Lowering](spec--compilation--pipeline--emitter--control_flow), [Object Model Lowering](spec--compilation--pipeline--emitter--object_model), and [Closure & Lambda Lowering](spec--compilation--pipeline--emitter--closures).
+Execution begins in the [Bytecode Emitter Driver](spec--compilation--pipeline--emitter--bytecode_emitter), which orchestrates dead-code pruning, static memory partitioning (collecting static declarations from local compilation units only), module `@init` synthesis, class vtable/itable compilation (skipping external non-prelude non-generic interfaces), function body lowering, constant pool finalization, debug source-map calculation, static dependency linking, and public API export serialization. As each function body is lowered, the driver coordinates specialized subsystems for [Sliding Register Allocation](spec--compilation--pipeline--emitter--register_allocator), [Constant Pool Deduplication](spec--compilation--pipeline--emitter--constant_pool), [Control Flow & Loop Lowering](spec--compilation--pipeline--emitter--control_flow), [Object Model Lowering](spec--compilation--pipeline--emitter--object_model), and [Closure & Lambda Lowering](spec--compilation--pipeline--emitter--closures).
 
 > [!NOTE]
 > All emitted instructions target the 64-bit fixed-width instruction words defined in the [Runtime VM ISA](spec--runtime--execution--isa), and every compile-time capacity limit—such as constant pool overflow (`E0301`), frame register overflow (`E0302`), call argument overflow (`E0303`), 32-bit jump offset overflow (`E0304`), and 16-bit direct-call function IDs (`E0311`)—is documented in [Emission Diagnostics](spec--compilation--diagnostics--emission_errors).

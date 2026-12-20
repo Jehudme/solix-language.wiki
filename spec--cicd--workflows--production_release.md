@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/workflows/production_release.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/workflows/production_release.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Production Release Workflow (`release.yml`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/workflows/release.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows/release.yml) |
+| **Source Scope** | [`.github/workflows/release.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows/release.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/outputs/slxb_symbols.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/outputs/slxb_symbols.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Content-Addressed Symbol & External Name Schema
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/symbols.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/symbols.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-Every function, class, static variable, operator overload, constructor, destructor, and closure emitted into an `.slxb` binary requires a canonical, unambiguous symbol string. Implemented in [`crates/solix-common/src/bytecode/symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/symbols.rs), this schema standardizes `::`-delimited package qualification, `@`-prefixed compiler-synthesized member names, and `<pkg>#<sha256_16>::<Symbol>` content-addressed external relocation descriptors.
+Every function, class, static variable, operator overload, constructor, destructor, and closure emitted into an `.slxb` binary requires a canonical, unambiguous symbol string. Implemented in [`crates/solix-common/src/bytecode/symbols.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/symbols.rs), this schema standardizes `::`-delimited package qualification, `@`-prefixed compiler-synthesized member names, and `<pkg>#<sha256_16>::<Symbol>` content-addressed external relocation descriptors.
 
 Content-addressed symbol mangling prevents silent symbol collisions when a dependency graph links multiple packages—or multiple distinct builds of the same package name—whose internal or exported symbols would otherwise share identical `pkg::Symbol` paths. By embedding the first 16 lowercase hexadecimal characters of the target `.slxb` binary's SHA-256 digest directly into external relocation symbols, both the static linker and the runtime loader can distinguish symbols by exact binary content rather than package name alone.
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/execution/jit/codegen.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/execution/jit/codegen.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Cranelift `0.138` IR Translation & Optimizations
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/jit/compiler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/vm/jit/compiler.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/jit/compiler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/vm/jit/compiler.rs) |
 | **Last Verified** | `2026-12-12` |
 
 ## Summary
@@ -20,6 +20,8 @@ Mechanically, `translate_function` builds basic blocks at every jump target and 
 
 > [!NOTE]
 > Cranelift `0.138` requires explicit `MemFlagsData::new()` on memory loads/stores, `BlockArg::Value(...)` for block parameters, and signed/unsigned immediate variants (`iadd_imm_s`, `imul_imm_s`, `icmp_imm_s`, `band_imm_u`, `sshr_imm_u`, `ushr_imm_u`, `ishl_imm_u`).
+>
+> For `CallVirtual` / `CallInterface`, return-type inference requires consensus across all candidate overrides in `flat_vtables` / `flat_itables` (otherwise falling back to `RegType::Boxed`), `ReturnValue` lookahead requires `next.dst() == inst.call_dst()`, unmonomorphized `resolve_jit_ref` calls pass a null 7th `pic_slot_ptr` argument, and `osr_ret_types` encodes `bool` as `5` and void as `6` (keeping `4` exclusively for `RegType::Boxed`).
 
 ---
 

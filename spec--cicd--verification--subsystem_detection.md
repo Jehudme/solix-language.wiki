@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/verification/subsystem_detection.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/verification/subsystem_detection.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Changed Subsystem Detector (`detect_changed_subsystems.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/detect_changed_subsystems.py) |
+| **Source Scope** | [`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/ci/detect_changed_subsystems.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Changed Subsystem Detector ([`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/detect_changed_subsystems.py)) is the path-gating front door for Solix's [CI Workflow](spec--cicd--workflows--ci). It inspects the set of files modified in a pull request or branch run and classifies them into coarse subsystem flags—`has_crates`, `has_libraries`, `has_vscode`, `has_docs`, `benchmarks_needed`, and `docs_only`—so downstream workflow jobs can skip expensive Rust compilation, standard library testing, VS Code packaging, and benchmark comparisons when a change only touches documentation.
+The Changed Subsystem Detector ([`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/ci/detect_changed_subsystems.py)) is the path-gating front door for Solix's [CI Workflow](spec--cicd--workflows--ci). It inspects the set of files modified in a pull request or branch run and classifies them into coarse subsystem flags—`has_crates`, `has_libraries`, `has_vscode`, `has_docs`, `benchmarks_needed`, and `docs_only`—so downstream workflow jobs can skip expensive Rust compilation, standard library testing, VS Code packaging, and benchmark comparisons when a change only touches documentation.
 
 By default, the detector compares `HEAD` against `origin/dev` via `git diff --name-only`, falling back cleanly when a three-dot diff is unavailable or accepting an explicit JSON file list via `--files-json`. When no changed files are detected (such as on scheduled runs or manual `workflow_dispatch` invocations), it fails open by enabling every build and test flag (`has_crates: True`, `has_libraries: True`, `has_vscode: True`, `has_docs: True`, `benchmarks_needed: True`, `docs_only: False`), ensuring manual or nightly runs always exercise the full suite.
 

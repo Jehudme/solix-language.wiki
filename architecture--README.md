@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/architecture/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/architecture/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix Domain Architectures
 
@@ -7,7 +7,7 @@
 | **Tier** | Architecture Index |
 | **Architecture** | All (`language`, `compilation`, `runtime`, `toolchain`, `cicd`) |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/ffi), [`.github/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github) |
+| **Source Scope** | [`crates/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/ffi), [`.github/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -56,4 +56,4 @@ flowchart LR
 
 ### Used By / Referenced From
 - [Master Documentation Hub](Home) — Routes contributors and readers from the documentation entry portal into all six domain architectures.
-- [Repository Root README](https://github.com/Jehudme/solix-language/blob/v3.10.0/README.md) — Links repository visitors directly to the core architectural pillars.
+- [Repository Root README](https://github.com/Jehudme/solix-language/blob/v3.10.1/README.md) — Links repository visitors directly to the core architectural pillars.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/benchmarks/comparison.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/benchmarks/comparison.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Cross-Language & PR Baseline Reporting
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/bench/solix_bench.py), [`.github/workflows/ci.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows/ci.yml), [`.github/workflows/release.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows/release.yml) |
+| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/bench/solix_bench.py), [`.github/workflows/ci.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows/ci.yml), [`.github/workflows/release.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows/release.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The comparison and reporting subsystem in [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/bench/solix_bench.py) transforms raw JSON baselines produced by `solix_bench.py run` into regression gates, multi-release trend tables, and cross-language performance matrices. It powers both local developer comparisons and automated CI/CD telemetry across pull requests, rolling `dev` pre-releases, and production releases.
+The comparison and reporting subsystem in [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/bench/solix_bench.py) transforms raw JSON baselines produced by `solix_bench.py run` into regression gates, multi-release trend tables, and cross-language performance matrices. It powers both local developer comparisons and automated CI/CD telemetry across pull requests, rolling `dev` pre-releases, and production releases.
 
 Under `solix_bench.py compare`, the tool supports two primary modes: a **2-way CI gate** (`--current` vs `--previous`, `--download-previous`, or local fallback) that evaluates per-workload execution deltas, compile-time deltas, and peak RSS deltas; and a **multi-baseline comparison** (`compare <b1> <b2> ...` or `--baselines`) that tracks latency progression across two or more labeled releases or branches side-by-side. When `--cross-language` is enabled, rendered Markdown reports also append a comparative table contrasting Solix VM (`solix_fast`) against Python 3, `luac`-precompiled Lua 5.4, LuaJIT, and C (`gcc -O3`).
 

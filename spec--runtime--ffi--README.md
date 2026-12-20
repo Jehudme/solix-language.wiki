@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native FFI Interoperability Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/native), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/ffi), [`crates/solix-ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-ffi), [`embed/c/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/embed/c) |
+| **Source Scope** | [`crates/solix-runtime/src/native/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/native), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/ffi), [`crates/solix-ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-ffi), [`embed/c/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c) |
 | **Last Verified** | `2026-12-14` |
 
 ## Summary

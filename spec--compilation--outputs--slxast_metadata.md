@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/outputs/slxast_metadata.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/outputs/slxast_metadata.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `.slxast` Embedded Library API Metadata (`SLXAPI01`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/light_ast.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/light_ast.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/export_api.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/light_ast.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/light_ast.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/export_api.rs) |
 | **Last Verified** | `2026-12-14` |
 
 ## Summary
 
-When Solix compiles a library or module, [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/export_api.rs) constructs a compact, versioned binary Light-AST (`PublicApiAst`, magic `SLXAPI01`) and embeds it into Section 7 (`exported_ast_bytes`) of the `.slxb` container (with `.zip` remaining the outer `.slxp` package container). This eliminates text header generation and re-lexing/re-parsing, enabling downstream builds, `solix check`, `solix info --api`, and IDE language services to ingest a library's public surface directly.
+When Solix compiles a library or module, [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/export_api.rs) constructs a compact, versioned binary Light-AST (`PublicApiAst`, magic `SLXAPI01`) and embeds it into Section 7 (`exported_ast_bytes`) of the `.slxb` container (with `.zip` remaining the outer `.slxp` package container). This eliminates text header generation and re-lexing/re-parsing, enabling downstream builds, `solix check`, `solix info --api`, and IDE language services to ingest a library's public surface directly.
 
 To prevent namespace collisions and protect internal implementation details, `generate_public_api_ast` qualifies every exported type, alias, method, and field with its effective `pkg::Symbol` path, strips bodies from non-generic, non-inline methods, erases types belonging to private dependencies from private fields, and automatically detects and records transitive `public` dependencies (`public_dependencies`) referenced in exported public signatures.
 

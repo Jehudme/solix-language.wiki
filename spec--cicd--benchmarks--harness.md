@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/benchmarks/harness.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/benchmarks/harness.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Benchmark Runner Harness (`solix_bench.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/bench/solix_bench.py), [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.10.0/benchmarks/config.json) |
+| **Source Scope** | [`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/bench/solix_bench.py), [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.10.1/benchmarks/config.json) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-[`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/bench/solix_bench.py) is the standalone Python 3 benchmark harness and telemetry CLI for the Solix toolchain. It orchestrates correctness verification (`verify`), timed multi-engine benchmarking (`run`), and regression analysis (`compare`) across Linux, macOS, and Windows without requiring third-party Python packages beyond the standard library (using `psutil` opportunistically if installed). Every timed invocation executes in an isolated child process so heap state, JIT caches, and OS page tables start cleanly on each sample.
+[`scripts/bench/solix_bench.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/bench/solix_bench.py) is the standalone Python 3 benchmark harness and telemetry CLI for the Solix toolchain. It orchestrates correctness verification (`verify`), timed multi-engine benchmarking (`run`), and regression analysis (`compare`) across Linux, macOS, and Windows without requiring third-party Python packages beyond the standard library (using `psutil` opportunistically if installed). Every timed invocation executes in an isolated child process so heap state, JIT caches, and OS page tables start cleanly on each sample.
 
 To separate compilation overhead from VM execution throughput, the harness precompiles Solix workloads into `.slxb` bytecode via `solix compile --profile release` before timing `solix run`, unless `--no-precompile` is explicitly passed. Comparative native and bytecode engines—C (`gcc -O3 -lm`) and Lua 5.4 (`luac` bytecode)—are similarly compiled once into a temporary build cache (`solix_bench_build`) before timed runs begin, while CPython 3 and LuaJIT execute directly from source. For exact workload definitions and checksum invariants, see [Benchmark Workloads & Scenarios](spec--cicd--benchmarks--workloads).
 
@@ -23,7 +23,7 @@ Because virtualized CI runners introduce scheduling jitter and noisy-neighbor co
 
 ## Engine Discovery & Compilation Caching
 
-Engine commands and default iteration counts (`warmup: 3`, `iterations: 11`) are loaded from [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.10.0/benchmarks/config.json), with built-in fallbacks if the configuration file is absent. `BenchmarkRunner.resolve_engine` resolves the `solix` binary in strict precedence order: an explicit `--solix-bin` CLI path if it exists, the `SOLIX_BIN` environment variable if it exists, the configured relative path (`./target/release/solix`, appending `.exe` on Windows), and finally `target/debug/solix` as a fallback when no release binary is present. For `python3`, `resolve_engine` skips Microsoft Store `WindowsApps` shims and falls back to `sys.executable`; for `luac`, it probes `luac`, `luac5.4`, and `luac` on `PATH`.
+Engine commands and default iteration counts (`warmup: 3`, `iterations: 11`) are loaded from [`benchmarks/config.json`](https://github.com/Jehudme/solix-language/blob/v3.10.1/benchmarks/config.json), with built-in fallbacks if the configuration file is absent. `BenchmarkRunner.resolve_engine` resolves the `solix` binary in strict precedence order: an explicit `--solix-bin` CLI path if it exists, the `SOLIX_BIN` environment variable if it exists, the configured relative path (`./target/release/solix`, appending `.exe` on Windows), and finally `target/debug/solix` as a fallback when no release binary is present. For `python3`, `resolve_engine` skips Microsoft Store `WindowsApps` shims and falls back to `sys.executable`; for `luac`, it probes `luac`, `luac5.4`, and `luac` on `PATH`.
 
 Before timing Solix execution, `compile_solix_workload` invokes `[solix_bin, "compile", *slx_files, "-o", out_binary, "--profile", "release"]` into `solix_bench_build/<workload>_release.slxb` under the system temporary directory. It runs one unmeasured warmup compile plus three timed passes, recording the rounded median as `compile_ms` and caching the `.slxb` artifact for subsequent `solix_fast` and `solix_safe` runs.
 

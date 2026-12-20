@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/ffi/c_embedding.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/ffi/c_embedding.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # C/C++ Embedding Library (`embed/c` / `solix_embed.h`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`embed/c/include/solix_embed.h`](https://github.com/Jehudme/solix-language/blob/v3.10.0/embed/c/include/solix_embed.h), [`embed/c/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/embed/c/src/lib.rs), [`embed/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.10.0/embed/c/CMakeLists.txt) |
+| **Source Scope** | [`embed/c/include/solix_embed.h`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c/include/solix_embed.h), [`embed/c/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c/src/lib.rs), [`embed/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c/CMakeLists.txt) |
 | **Last Verified** | `2026-12-14` |
 
 ## Summary
 
-The `embed/c` (`solix-embed`) crate builds a C-ABI `cdylib` and `staticlib` (`libsolix`) paired with the single header [`embed/c/include/solix_embed.h`](https://github.com/Jehudme/solix-language/blob/v3.10.0/embed/c/include/solix_embed.h), enabling host applications in C11, C++17, Python, Zig, or C# to compile and execute Solix code in-process without spawning the CLI binary.
+The `embed/c` (`solix-embed`) crate builds a C-ABI `cdylib` and `staticlib` (`libsolix`) paired with the single header [`embed/c/include/solix_embed.h`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c/include/solix_embed.h), enabling host applications in C11, C++17, Python, Zig, or C# to compile and execute Solix code in-process without spawning the CLI binary.
 
 All host-facing handles are opaque (`SolixCompiler*`, `SolixVm*`), and every `extern "C"` entrypoint wraps its execution in `std::panic::catch_unwind(AssertUnwindSafe(...))`, converting any unexpected Rust panic into `SOLIX_EMBED_ERR_PANIC` (`4`) rather than unwinding across the C ABI boundary.
 
