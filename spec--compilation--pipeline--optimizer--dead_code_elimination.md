@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/optimizer/dead_code_elimination.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/optimizer/dead_code_elimination.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # AST & Bytecode Dead Code Elimination (`ast_dce.rs`, `reachability.rs`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/ast_dce.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/ast_dce.rs), [`crates/solix-compilation/src/phases/emitter/reachability.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/reachability.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/ast_dce.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/ast_dce.rs), [`crates/solix-compilation/src/phases/emitter/reachability.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/reachability.rs) |
+| **Last Verified** | `2026-12-20` |
 
 ## Summary
 
@@ -17,7 +17,7 @@ Solix performs dead-code elimination at two distinct boundaries of the emission 
 Pre-emission pruning is governed by `CompilationOptions::target_kind` and `CompilationOptions::strip_dead_code`. For `TargetKind::Executable` or any build with `strip_dead_code = true`, `enforce_and_prune_ast` first verifies that a local entrypoint exists (emitting `E0310` if absent) and then runs a fixed-point reachability worklist over local AST declarations before bytecode emission or `SLXAST01` serialization.
 
 > [!NOTE]
-> `strip_dead_code` defaults to `true` for `TargetKind::Executable` when `opt_level >= 2` (and `false` for `TargetKind::Library` unless overridden in `manifest.yaml`); see [Target Kinds](spec--compilation--project_config--target_kinds) and [Optimization Presets](spec--compilation--project_config--optimization_presets).
+> `strip_dead_code` defaults to `true` for `TargetKind::Executable` when `opt_level >= 2` (and `false` for `TargetKind::Library` unless overridden in `manifest.yaml`); see [Target Kinds](spec--compilation--project_config--target_kinds) and [Optimization Presets](spec--compilation--project_config--optimization_presets). Within individual functions, post-emission CFG unreachable-block stripping (`strip_unreachable_blocks`) and dead-register-def elimination (`eliminate_dead_register_defs`) are specified in [Bytecode Peephole Optimizer](spec--compilation--pipeline--optimizer--bytecode_optimizer).
 
 ## Entrypoint Guardrail & AST Reachability (`ast_dce.rs`)
 

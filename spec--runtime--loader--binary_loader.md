@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/loader/binary_loader.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/loader/binary_loader.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Binary Container Loader
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/context.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/binary.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/context.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,7 +25,7 @@ Once [dependency verification](spec--runtime--loader--dependency_verification) h
 
 Both `crates/solix-common/src/bytecode/binary.rs` and `crates/solix-runtime/src/context.rs` carry crate-module `#![forbid(unsafe_code)]` attributes. `BinaryProgram::from_bytes` never casts raw byte pointers or performs unchecked slice indexing. Instead, `ByteReader` tracks the current cursor offset against `data.len()` and validates every read through explicit helpers.
 
-When `from_bytes` starts, it computes `content_sha256` once via `sha256_hex(bytes)` so downstream dependency checks and symbol mangling never re-serialize the container unless `compute_fresh_sha256` is explicitly requested. It then verifies the 4-byte `SLXB` magic header and checks `version_major == 1` and `version_minor <= 1`. Boolean and option tags are decoded with `read_flag_bool`, which rejects any byte other than `0` or `1` as `EmissionError::CorruptBinaryContainer`.
+When `from_bytes` starts, it computes `content_sha256` once via `sha256_hex(bytes)` so downstream dependency checks and symbol mangling never re-serialize the container unless `compute_fresh_sha256` is explicitly requested. It then verifies the 4-byte `SLXB` magic header, checks `version_major == 1` and `version_minor <= 2`, and—in `RuntimeContext::load_binary_file`, `RuntimeOptions::with_binary_bytes`, and `RuntimeContext::new`—enforces `check_compiler_compatibility()` so binaries compiled by a newer Solix toolchain (`E0335`) are rejected cleanly. Boolean and option tags are decoded with `read_flag_bool`, which rejects any byte other than `0` or `1` as `EmissionError::CorruptBinaryContainer`.
 
 To prevent memory-exhaustion attacks from forged section counts, `checked_capacity(count, min_bytes_per_elem, section)` verifies that `count * min_bytes_per_elem` does not exceed the remaining unread bytes in the container and caps initial `Vec::with_capacity` reservations at `4096` elements. Similarly, `read_u64_usize("Classes", MAX_INSTANCE_SIZE_BYTES)` enforces the **64 MiB (`67,108,864` bytes)** ceiling on `CompiledClass::instance_size`, `reference_field_offsets`, `weak_field_offsets`, `field_types`, and `field_names` offsets. Any violation during file I/O or container parsing surfaces as `RuntimeError::BinaryLoadError` (`R0013`) in `RuntimeContext::load_binary_file`.
 

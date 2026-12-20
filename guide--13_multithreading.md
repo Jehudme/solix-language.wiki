@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/13_multithreading.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guide/13_multithreading.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Chapter 13: Multithreading & Cancellation
 
@@ -111,8 +111,6 @@ Import `solix.sync.*` for structured concurrency helpers built on top of `Thread
 - **`Channel<T>`**: Bounded or unbounded MPMC message queue (`send`, `try_send`, `recv`, `try_recv`, `close`).
 - **`ThreadPool`**: Fixed worker pool (`submit`, `set_on_task_error`, `shutdown`, `shutdown_now`, `await_termination`). Task exceptions are isolated per task and routed to `set_on_task_error` (or `Console::error` by default), worker exit always updates `active_workers` so `await_termination` never hangs, and `await_termination(timeout_ms)` bounds total wait time against a monotonic deadline.
 - **`Semaphore`**, **`Barrier`**, **`Once`**, and **`OnceLock<T>`**: Counting permits, reusable multi-thread barriers, and one-time lazy initialization.
-
-See [Standard Library Synchronization](spec--solixlib--sync) for the full API reference.
 
 ---
 

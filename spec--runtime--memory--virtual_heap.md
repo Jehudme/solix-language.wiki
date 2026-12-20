@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/memory/virtual_heap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/memory/virtual_heap.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Virtual Heap (`VirtualHeap`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/memory/heap.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/memory/heap.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/memory/heap.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/memory/heap.rs) |
 | **Last Verified** | `2026-12-12` |
 
 ## Summary
 
 `VirtualHeap` provides the contiguous, byte-addressed virtual memory space for a Solix VM instance, isolating guest allocations from host Rust pointers. Every guest object, string, array, tuple, and closure is addressed by a 32-bit unsigned byte offset (`u32`) into `VirtualHeap::buffer` rather than a raw host address, ensuring that null (`0`) and out-of-bounds references are caught deterministically before touching host memory. `heap.rs` enforces `#![forbid(unsafe_code)]`; the fixed-address `SharedHeapBuffer` storage boundary isolates the necessary `UnsafeCell` and pointer operations in `shared_buffer.rs`.
 
-Physically, `VirtualHeap` partitions `buffer` into two adjacent regions: an immutable-size static partition at `[0 .. static_size)` reserved for global slots, followed by a dynamic heap partition of `dynamic_capacity` bytes (`DEFAULT_HEAP_SIZE = 64 MiB` in `RuntimeOptions`). `SharedHeapBuffer` allocates and zeroes the complete fixed-length backing store at heap creation; worker heap handles share that allocation, so cached interpreter and JIT base pointers remain stable. Allocations route through a three-tier hierarchy: O(1) intrusive `quick_lists` for small freed blocks up to 256 bytes, a fast monotonic `bump_cursor` over thread-local allocation buffers (TLABs), and the coalescing [`FreeListManager`](spec--runtime--memory--deallocator) once the available bump regions are exhausted.
+Physically, `VirtualHeap` partitions `buffer` into two adjacent regions: an immutable-size static partition at `[0 .. static_size)` reserved for global slots, followed by a dynamic heap partition of `dynamic_capacity` bytes (`DEFAULT_HEAP_SIZE = 64 MiB` in `RuntimeOptions`). `SharedHeapBuffer` allocates both its fixed-length backing store and its lock-free `freed_bits` bitmap (`1` bit per 8-byte aligned address) via zero-initialized OS allocations (`vec![0u8; ...]` / `vec![0u64; ...]`), keeping untouched pages demand-paged rather than faulting them into RSS at startup; worker heap handles share that allocation, so cached interpreter and JIT base pointers remain stable. Allocations route through a three-tier hierarchy: O(1) intrusive `quick_lists` for small freed blocks up to 256 bytes, a fast monotonic `bump_cursor` over thread-local allocation buffers (TLABs), and the coalescing [`FreeListManager`](spec--runtime--memory--deallocator) once the available bump regions are exhausted.
 
 > [!IMPORTANT]
 > Any dynamic allocation whose aligned block size exceeds `dynamic_capacity` or cannot be satisfied after flushing `quick_lists` to `FreeListManager` traps immediately with `RuntimeError::OutOfMemory` ([`R0001`](spec--runtime--errors--runtime_traps)) without corrupting existing heap state.

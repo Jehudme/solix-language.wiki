@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Toolchain Specifications Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain), [`crates/solix-lsp/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp), [`crates/solix-dap/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-dap), [`editors/vscode/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/editors/vscode) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-toolchain/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain), [`crates/solix-lsp/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-lsp), [`crates/solix-dap/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-dap) |
+| **Last Verified** | `2026-12-14` |
 
 ## Summary
 
@@ -19,7 +19,7 @@ Structurally, the toolchain specifications are partitioned into five cohesive su
 > [!NOTE]
 > For the end-to-end architectural monograph describing how these five subsystems interact across build, run, and IDE workflows, consult the [Toolchain Architecture](architecture--toolchain). When a command delegates into semantic analysis, bytecode emission, or VM execution, its specification links directly into the [Compilation Specifications](spec--compilation--README) and [Runtime Specifications](spec--runtime--README).
 
-Day-to-day developer workflows are specified across the remaining three groups: the [CLI Commands](spec--toolchain--commands--README) index documents all 19 `solix` subcommands and their flags, the [Developer Tools](spec--toolchain--tools--README) group covers code formatting (`fmt`), API documentation (`doc`), and the offline HTML portal (`wiki`), and the [Editor Services](spec--toolchain--services--README) group specifies the Language Server (`lsp`), Debug Adapter (`dap`), and Visual Studio Code extension.
+Day-to-day developer workflows are specified across the remaining three groups: the [CLI Commands](spec--toolchain--commands--README) index documents all 19 `solix` subcommands and their flags, the [Developer Tools](spec--toolchain--tools--README) group covers code formatting (`fmt`), API documentation (`doc`), and the offline HTML portal (`wiki`), and the [Editor Services](spec--toolchain--services--README) group specifies the Language Server (`lsp`) and Debug Adapter (`dap`).
 
 ## Toolchain Subsystems
 

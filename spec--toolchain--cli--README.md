@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/cli/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Core Specifications Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/main.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/main.rs), [`crates/solix-toolchain/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/lib.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs), [`crates/solix-toolchain/src/assets.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/assets.rs), [`crates/solix-toolchain/src/process.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/process.rs), [`crates/solix-toolchain/src/telemetry.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/telemetry.rs), [`crates/solix-toolchain/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/diagnostics.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/main.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/main.rs), [`crates/solix-toolchain/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/lib.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs), [`crates/solix-toolchain/src/assets.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/assets.rs), [`crates/solix-toolchain/src/process.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/process.rs), [`crates/solix-toolchain/src/telemetry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/telemetry.rs), [`crates/solix-toolchain/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/diagnostics.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -38,7 +38,6 @@ When `solix` starts, the [CLI Argument Dispatcher](spec--toolchain--cli--dispatc
 - [Compile & Run Telemetry Reporter](spec--toolchain--cli--telemetry) — Specifies `ProcessTelemetry`, `capture_process_telemetry`, `CompileMetricsReport`, and `RunMetricsReport`.
 - [Compile-Time Embedded Assets](spec--toolchain--cli--embedded_assets) — Specifies `build.rs` asset packing, `SOLIX_FORCE_EMBEDDED_ASSETS`, cache materialization, and first-run bootstrap triggers.
 - [Commands Index](spec--toolchain--commands--README) — Documents the 19 subcommands routed by the dispatcher.
-- [Bundled Bootstrap](spec--toolchain--store--bundled_bootstrap) — Details how embedded standard library packages are installed into `~/.solix/packages/`.
 - [Wiki Generator](spec--toolchain--tools--wiki_generator) — Explains how static HTML documentation is staged for embedding and served by `solix wiki`.
 
 ### Used By / Referenced From

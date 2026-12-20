@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/lsp/code_lens.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/services/lsp/code_lens.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Executable Main & Test CodeLens (`code_lens.rs`)
 
@@ -7,17 +7,17 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/code_lens.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/code_lens.rs) |
+| **Source Scope** | [`crates/solix-lsp/src/code_lens.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-lsp/src/code_lens.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `code_lens` module implements `textDocument/codeLens` for `solix-lsp`, surfacing inline actionable commands directly above executable entry points, test functions, and symbol declarations. Editors such as the [VS Code Extension](spec--toolchain--services--vscode--extension) render these lenses as clickable links (`▶ Run Main`, `Debug Main`, `▶ Run Test`, `Debug Test`, and `<N> references`) without requiring users to switch to a terminal or remember CLI flags.
+The `code_lens` module implements `textDocument/codeLens` for `solix-lsp`, surfacing inline actionable commands directly above executable entry points, test functions, and symbol declarations. Editors render these lenses as clickable links (`▶ Run Main`, `Debug Main`, `▶ Run Test`, `Debug Test`, and `<N> references`) without requiring users to switch to a terminal or remember CLI flags.
 
 Because `server.rs` registers `CodeLensOptions { resolve_provider: Some(false) }`, every `CodeLens` returned by `code_lenses(&self.workspace, &snapshot)` is fully populated with its `Command` title, command identifier, and JSON arguments in a single pass. If the current buffer lacks a parsed `ProgramAst` (`snapshot.ast` is `None`), `code_lenses` returns an empty vector.
 
 > [!NOTE]
-> Executable lens commands (`solix.runMain`, `solix.debugMain`, `solix.runTest`, `solix.debugTest`) are handled client-side by the [VS Code Commands](spec--toolchain--services--vscode--commands) layer, which delegates execution to `solix run`, `solix test`, or the DAP debug adapter.
+> Executable lens commands (`solix.runMain`, `solix.debugMain`, `solix.runTest`, `solix.debugTest`) are handled client-side by the editor extension layer, which delegates execution to `solix run`, `solix test`, or the DAP debug adapter.
 
 ## Entrypoint Matching for `main` and `test_*`
 
@@ -42,7 +42,6 @@ In addition to execution lenses, every top-level `Declaration::Method` and `Decl
 - [LSP Index](spec--toolchain--services--lsp--README) — Lists `code_lens.rs` among the JSON-RPC capabilities provided by `solix-lsp`.
 - [LSP Server Protocol & Lifecycle](spec--toolchain--services--lsp--protocol) — Configures `CodeLensOptions` with `resolve_provider: Some(false)` and dispatches `textDocument/codeLens`.
 - [Workspace & Manifest Resolution](spec--toolchain--services--lsp--workspace) — Supplies `project_manifest_for_uri` and `all_snapshots()` for entry-point configuration and reference counting.
-- [VS Code Commands](spec--toolchain--services--vscode--commands) — Implements the client-side `solix.runMain`, `solix.debugMain`, `solix.runTest`, `solix.debugTest`, and `solix.showReferences` handlers.
 
 ### Used By / Referenced From
 - [LSP Index](spec--toolchain--services--lsp--README) — Parent LSP capability index referencing this leaf specification.

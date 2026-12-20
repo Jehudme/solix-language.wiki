@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/execution/isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/execution/isa.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 64-Bit Register VM Instruction Set Architecture (ISA)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/opcodes.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/opcodes.rs), [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/instruction.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/opcodes.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/opcodes.rs), [`crates/solix-common/src/bytecode/instruction.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/instruction.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -23,7 +23,7 @@ Registers referenced by instruction operands are not global machine registers; t
 
 ## 1. Memory-Safety & Verification Boundary
 
-Both `instruction.rs` and `opcodes.rs` reside in `crates/solix-common` with `#![forbid(unsafe_code)]`, guaranteeing that instruction construction (`format_a`, `format_b`, `format_b_signed`, `format_c`, `format_call`), bitfield extraction, and `Display` disassembly cannot introduce memory unsafety. Before any bytecode runs in `run_fast_trap`, the verifier validates that every `OpCode` byte is defined by `OpCode::from_raw_u8`, every register index falls within the function's declared `num_registers`, and every relative branch target lands within `[0, inst_len)`. These ahead-of-time guarantees allow the non-stepping interpreter loop to fetch `*inst_ptr.add(pc)` without per-instruction bounds checks.
+Both `instruction.rs` and `opcodes.rs` (alongside `light_ast.rs` and `manifest.rs` for `.slxb` container metadata) reside in `crates/solix-common` with `#![forbid(unsafe_code)]`, guaranteeing that instruction construction (`format_a`, `format_b`, `format_b_signed`, `format_c`, `format_call`), bitfield extraction, and `Display` disassembly cannot introduce memory unsafety. Before any bytecode runs in `run_fast_trap`, the verifier validates that every `OpCode` byte is defined by `OpCode::from_raw_u8`, every register index falls within the function's declared `num_registers`, and every relative branch target lands within `[0, inst_len)`. These ahead-of-time guarantees allow the non-stepping interpreter loop to fetch `*inst_ptr.add(pc)` without per-instruction bounds checks.
 
 ## 2. Instruction Word Formats
 

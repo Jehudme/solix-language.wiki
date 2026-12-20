@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/services/lsp/diagnostics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/services/lsp/diagnostics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Diagnostic Mapping & Doc Anchors (`diagnostics.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-lsp/src/diagnostics.rs) |
+| **Source Scope** | [`crates/solix-lsp/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-lsp/src/diagnostics.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -37,7 +37,6 @@ Every translated diagnostic receives a `CodeDescription { href }` built against 
 | `E01xx` | [`compilation/diagnostics/parser_errors.md`](spec--compilation--diagnostics--parser_errors) | Syntax and parser errors |
 | `E02xx`, `E0315`–`E0328` | [`compilation/diagnostics/binder_errors.md`](spec--compilation--diagnostics--binder_errors) | Semantic binding, type, and import errors |
 | `E0301`–`E0314`, `E9001` | [`compilation/diagnostics/emission_errors.md`](spec--compilation--diagnostics--emission_errors) | Bytecode emission and linking errors |
-| `E0330`–`E0334` | [`solixlib/errors/stdlib_errors.md`](spec--solixlib--errors--stdlib_errors) | Standard library diagnostics |
 | `E0341` | [`runtime/errors/cycle_config.md`](spec--runtime--errors--cycle_config) | Cycle collector configuration errors |
 | `E04xx` | [`compilation/project_config/manifest_errors.md`](spec--compilation--project_config--manifest_errors) | `manifest.yaml` schema and dependency errors |
 | `R00xx` | [`runtime/errors/runtime_traps.md`](spec--runtime--errors--runtime_traps) | VM runtime trap specifications |
@@ -65,7 +64,6 @@ After parsing and binding complete in `WorkspaceManager::analyze_document`, two 
 - [Binder Errors](spec--compilation--diagnostics--binder_errors) — Anchor target for `E02xx` and `E0315`–`E0328` semantic diagnostics.
 - [Emission Errors](spec--compilation--diagnostics--emission_errors) — Anchor target for `E0301`–`E0314` and `E9001` codegen diagnostics.
 - [Manifest Errors](spec--compilation--project_config--manifest_errors) — Anchor target for `E04xx` manifest diagnostics.
-- [Stdlib Errors](spec--solixlib--errors--stdlib_errors) — Anchor target for `E0330`–`E0334` standard library diagnostics.
 - [Cycle Config](spec--runtime--errors--cycle_config) — Anchor target for `E0341` cycle-collector configuration diagnostics.
 - [Runtime Traps](spec--runtime--errors--runtime_traps) — Anchor target for `R00xx` runtime trap codes.
 

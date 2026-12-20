@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/pr_risk_audit.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/verification/pr_risk_audit.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Non-Blocking CODEOWNERS Risk Auditor (`pr_risk_audit.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/pr_risk_audit.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/pr_risk_audit.py) |
+| **Source Scope** | [`scripts/ci/pr_risk_audit.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/pr_risk_audit.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Non-Blocking CODEOWNERS Risk Auditor ([`scripts/ci/pr_risk_audit.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/pr_risk_audit.py)) implements `GL-0014` sensitive-path auditing for Solix pull requests. It inspects modified repository-relative paths against four governance risk tiers covering CI automation, engineering guidelines, supply-chain manifests, and runtime security or FFI boundaries. When any file matches a protected pattern, the auditor records structured findings, attaches the `sensitive` label metadata, optionally emits GitHub Actions `::warning` annotations, and renders a Markdown advisory table prefixed with `<!-- solix-pr-risk-audit -->` for sticky PR comments and job step summaries.
+The Non-Blocking CODEOWNERS Risk Auditor ([`scripts/ci/pr_risk_audit.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/pr_risk_audit.py)) implements `GL-0014` sensitive-path auditing for Solix pull requests. It inspects modified repository-relative paths against four governance risk tiers covering CI automation, engineering guidelines, supply-chain manifests, and runtime security or FFI boundaries. When any file matches a protected pattern, the auditor records structured findings, attaches the `sensitive` label metadata, optionally emits GitHub Actions `::warning` annotations, and renders a Markdown advisory table prefixed with `<!-- solix-pr-risk-audit -->` for sticky PR comments and job step summaries.
 
 By design, `pr_risk_audit.py` is strictly advisory and **always exits `0`**. Legitimate pull requests frequently modify `.github/` workflows, `Cargo.toml`, or `scripts/ci/` utilities, so blocking merges on path matches alone would stall routine maintenance and Dependabot updates. Instead, the script surfaces high-signal reviewer checklists and visibility labels while leaving hard pass/fail enforcement to dedicated gates such as the [Code-to-Doc Sync & `GL-0011` Gate](spec--cicd--verification--doc_sync_gate) and [Comprehensive Documentation Verifier](spec--cicd--verification--doc_verification).
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # VM Execution & JIT Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -17,9 +17,9 @@ The Execution subsystem governs how verified Solix bytecode is decoded, dispatch
 Execution begins once the [Loader Subsystem](spec--runtime--loader--README) has validated container checksums, populated `RuntimeContext`, and built `FunctionCodeSpan` descriptors for every loaded function. Package exports in `.slxp` binaries retain `ExportManifest` metadata—including `ExportedParameter.default_value` expressions and `api_header` declarations—so cross-package constructor/method calls and generic monomorphizations resolve identically to single-package builds. At runtime, [Interpreter Dispatch](spec--runtime--execution--interpreter) enters the monomorphized `run_fast_trap` loop, caching the active frame's `inst_ptr`, `pc`, and `reg_base` in local variables while routing error conditions through the compact 8-byte `VmTrap` wrapper. Virtual and interface method calls resolve through relocated `flat_vtables` and `flat_itables` described in [Objects & VTables](spec--runtime--execution--objects_and_vtables), and hot polymorphic or symbolic call sites are rewritten in place by [Inline Quickening](spec--runtime--execution--quickening) to eliminate repeated hash lookups and vtable indirections.
 
 > [!IMPORTANT]
-> While instruction encoding (`solix-common`) and value/frame metadata (`value/`, `frame/`, `objects/`) enforce `#![forbid(unsafe_code)]`, the hot interpreter loop (`vm/fast.rs`), engine (`vm/engine.rs`), and JIT backend (`vm/jit/`) operate under `#![deny(unsafe_op_in_unsafe_fn)]` and rely on bytecode verifier invariants to elide redundant per-instruction bounds checks.
+> While instruction encoding (`solix-common`) and value/frame metadata (`value/`, `frame/`, `objects/`) enforce `#![forbid(unsafe_code)]`, the hot interpreter loop (`vm/fast.rs`), engine (`vm/engine.rs`, including normalized `"package"` / `"binaries"` container metrics `36`–`38`), `ScopedContainerEnvGuard` (`vm/mod.rs`), and JIT backend (`vm/jit/`) operate under `#![deny(unsafe_op_in_unsafe_fn)]` and rely on bytecode verifier invariants to elide redundant per-instruction bounds checks.
 
-When host or standard-library functions are invoked via `CallSymbol` or `CallNativeDirect`, execution crosses into [Built-in Intrinsics](spec--runtime--execution--builtins) or the [Native Registry](spec--runtime--execution--native_registry), while hot computational functions on supported 64-bit targets (`x86_64` and `aarch64`) can be promoted to native machine code by the [Cranelift JIT](spec--runtime--execution--jit--README). Traps raised anywhere in the execution loop—from null dereferences (`R0005`) to stack overflows (`R0002`)—unwind through the exception handler and surface as structured codes documented in [Runtime Traps](spec--runtime--errors--runtime_traps).
+When host or standard-library functions are invoked via `CallSymbol` or `CallNativeDirect`, execution crosses into [Built-in Intrinsics](spec--runtime--execution--builtins) or the [Native Registry](spec--runtime--execution--native_registry), while hot computational functions on supported 64-bit targets (`x86_64` and `aarch64`) can be promoted to native machine code by the [Cranelift JIT](spec--runtime--execution--jit--README) (which tracks `raw_i64_slots` on `Boxed` registers to preserve full 64-bit integers and defers `ThreadInterruptedException` delivery on `rt_safepoint_poll` entry polls until inside `try`/`finally` regions). Traps raised anywhere in the execution loop—from null dereferences (`R0005`) to stack overflows (`R0002`)—unwind through the exception handler and surface as structured codes documented in [Runtime Traps](spec--runtime--errors--runtime_traps).
 
 ## Execution Subsystems
 

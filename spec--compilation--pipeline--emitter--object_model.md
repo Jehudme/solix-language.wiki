@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/object_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/emitter/object_model.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Object Allocation, Fields & Dispatch Emission (`object_model.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/object_model.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/object_model.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/object_model.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/object_model.rs), [`crates/solix-compilation/src/phases/emitter/emitter.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/emitter.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -23,7 +23,7 @@ By precomputing flat virtual method tables (`vtable`), flat interface dispatch t
 
 `compile_class_layout` transforms a binder `ClassLayout` into a `CompiledClass` struct using `symbol_to_func_id: &HashMap<SymbolId, u32>`, `iface_to_id: &HashMap<String, u32>`, and `destructor_id: Option<u32>`. It copies `class_name`, `vtable_id`, `base_vtable_id`, `instance_size_bytes`, `reference_field_offsets`, `weak_field_offsets`, and `destructor_id` directly into the `CompiledClass`.
 
-For runtime reflection, debugging, and cycle-collector traversal, `compile_class_layout` sorts `field_types` (`(field_offset, type_tag)`) and `field_names` (`(field_offset, field_name, type_name)`) in ascending order of byte offset, mapping numeric type tags `1` through `14` to their canonical Solix type names (`int8` through `object`). It then translates `layout.vtable_methods` from `SymbolId`s into concrete `u32` function table indices for `compiled.vtable`, and converts each entry in `layout.itable_methods` into `(iface_id, method_vtable_slots)` pairs inside `compiled.itable`.
+For runtime reflection, debugging, and cycle-collector traversal, `compile_class_layout` sorts `field_types` (`(field_offset, type_tag)`) and `field_names` (`(field_offset, field_name, type_name)`) in ascending order of byte offset, mapping numeric type tags `1` through `14` to their canonical Solix type names (`int8` through `object`). It then translates `layout.vtable_methods` from `SymbolId`s into concrete `u32` function table indices for `compiled.vtable` (emitting `u32::MAX` for pruned/unresolved slots rather than `0` (`@init`)), and converts each unique non-zero `iface_id` in `layout.itable_methods` into deduplicated `(iface_id, method_vtable_slots)` pairs inside `compiled.itable`.
 
 ## Object Allocation, Constructor Chaining & Weak Fields
 

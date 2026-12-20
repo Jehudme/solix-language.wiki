@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/commands/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/commands/new.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix new` — Project & Native Subproject Scaffolding
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/commands/new.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/new.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/new.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/new.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -43,8 +43,9 @@ Positional arguments:
 | `--lib` | flag | `false` | `new`, `package` | Generate a library package (`kind: library`, `src/lib.slx`) instead of an application (`src/main.slx`). |
 | `--native` | `[rust\|c\|cpp]` | `None` (`rust` if flag has no value) | `new`, `package` | Scaffold an accompanying native bridge subproject. Conflicts with `--no-native`. |
 | `--no-native` | flag | `false` | `new`, `package` | Explicitly omit native bridge scaffolding. Conflicts with `--native`. |
-| `--no-std` (`--no-default-deps`) | flag | `false` | `new`, `package` | Do not automatically add the bundled `solix` standard library dependency. |
+| `--no-std` (`--no-default-deps`) | flag | `false` | `new`, `package` | Do not automatically add the `solix` standard library dependency (`github: "Jehudme/solix-standart"`). |
 | `-d`, `--deps` | `<SPEC>` (repeatable) | `[]` | `new`, `package` | Add dependencies (`pkg@ver`, `pkg:ver`, `pkg=ver`, or bare `pkg` defaulting to `"*"`). |
+| `--ci` | flag | `false` | `new`, `package` | Generate a GitHub Actions release workflow (`.github/workflows/release.yml`). |
 | `-p`, `--project` | `<DIR>` | `.` (when `--output` omitted) | `native` | Existing Solix project root containing `manifest.yaml`. |
 | `--lang` (`--backend`) | `<rust\|c\|cpp>` | `rust` | `native` | Native backend language: `rust` (Cargo), `c` (CMake C11), or `cpp` (CMake C++17). |
 | `-o`, `--output` | `<DIR>` | `<project>/natives/<pkg>` | `native` | Output directory for the generated native subproject. |
@@ -87,7 +88,7 @@ Created Solix library package 'audio_dsp' with C++ native bridge at './audio_dsp
 Add a dual-mode Rust native subproject into an existing Solix project and register it in `manifest.yaml`:
 
 ```bash
-solix new native crypto_hash --project ./hello_world --lang rust --platforms linux,darwin
+solix new native crypto_hash --project ./hello_world --lang rust --platforms linux,macos
 ```
 
 ```text

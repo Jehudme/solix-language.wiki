@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/commands/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/commands/info.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix info` — Container, Disassembly & API Inspection
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/commands/info.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/info.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/info.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/info.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -40,7 +40,7 @@ Positional arguments:
 
 1. **Target Resolution:** Checks the local filesystem first; when `<TARGET>` is a file, cross-references `registry.json` by canonical path to include registered build profiles and source directories. If `<TARGET>` does not exist on disk, loads or synchronizes [Package Registry](spec--toolchain--store--registry) under `--pkg-dir` (or `~/.solix/packages/`) and resolves the matching `artifact_path`.
 2. **Directory Guard & Mode Dispatch:** When `<TARGET>` is a directory, `build` and `stage` subdirectories are explicitly rejected to avoid inspecting transient intermediates; valid project roots parse `manifest.yaml`, resolve every profile, and list compiled artifacts under `build/<profile>/`. For `.slxb` containers, reports file size, full SHA-256 digest, `Symbol Identity` (`<package>::#<16-char-sha256-prefix>`), target kind, profile, static space size, native checksums, declared classes, compiled functions, and export manifest. For `.slxp`/`.slxarc` archives, additionally lists bundled platforms, entrypoints, archive entries with compressed/uncompressed sizes, and cache SHA-256 sync status.
-3. **Output Formatting & Exit Codes:** Applies `--json`, `--api` (using `export_manifest.api_header` with fallback to `extract_api_manifest`), or `--disasm` (`disassemble_program`). Writes to `-o <PATH>` (printing `Info written to <PATH>`) or `stdout`. Exits `0` on success and non-zero if the target cannot be resolved, is a disallowed transient directory, or fails container decoding.
+3. **Output Formatting & Exit Codes:** Applies `--json`, `--api` (rendering `export_manifest.resolve_public_api_ast().render_api_signature_summary()`), or `--disasm` (`disassemble_program`). Writes to `-o <PATH>` (printing `Info written to <PATH>`) or `stdout`. Exits `0` on success and non-zero if the target cannot be resolved, is a disallowed transient directory, or fails container decoding.
 
 > [!TIP]
 > Combine `--api` and `-o` (`solix info build/release/mylib.slxp --api -o api_preview.slx`) before publishing a library to audit the exact public declarations exposed to downstream importers.

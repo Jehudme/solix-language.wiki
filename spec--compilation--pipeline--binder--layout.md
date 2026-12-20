@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/binder/layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/binder/layout.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Object Field & VTable Layout Computation (`layout.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/binder/layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/layout.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/binder/layout.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/layout.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -23,7 +23,7 @@ Every heap-allocated Solix object begins with an 8-byte metadata header containi
 
 During Pass 2, `execute_pass2_type_hierarchy` initializes `current_field_offset = 8usize` for root classes and `current_field_offset = super_layout.instance_size_bytes` for derived classes. Before laying out each `ClassMember::Field`, it checks `class_layout.field_offsets.contains_key(field_name)` and emits `BindingError::DuplicateSymbol` (`E0202`) if a field name collides with an inherited or sibling field.
 
-Each field's storage size is determined from the alias-unwrapped `Type`: `Type::Primitive(prim)` uses `prim.byte_size()`, `Type::Enum` occupies `4` bytes, and all reference, array, tuple, and function-pointer types occupy `8` bytes. The field is recorded in `field_offsets` at `current_field_offset`, and `current_field_offset` advances by `field_size.max(4)` so every field occupies at least a 4-byte slot. Once all fields are processed, `class_layout.instance_size_bytes` is set to the final `current_field_offset`.
+Each field's storage size is determined from the alias-unwrapped `Type`: `Type::Primitive(prim)` uses `prim.byte_size()`, `Type::Enum` occupies `4` bytes, and all reference, array, tuple, and function-pointer types occupy `8` bytes. Before placing each field, `current_field_offset` is aligned up to `field_size.clamp(4, 8)` (`(current_field_offset + align - 1) & !(align - 1)`) so 8-byte scalars and ARC references stay 8-byte aligned for atomic operations. The field is recorded in `field_offsets` at `current_field_offset`, and `current_field_offset` advances by `field_size.max(4)` so every field occupies at least a 4-byte slot. Once all fields are processed, `class_layout.instance_size_bytes` is set to the final `current_field_offset`. Both Pass 2 and generic `monomorphizer.rs` follow this alignment rule.
 
 Each field offset is also tagged in `field_types: HashMap<usize, u8>` using the canonical numeric tag mapping in `execute_pass2_type_hierarchy`:
 

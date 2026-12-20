@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/optimizer/monomorphizer.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/optimizer/monomorphizer.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Generic Blueprint Monomorphizer (`monomorphizer.rs`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/binder/monomorphizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/monomorphizer.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/binder/monomorphizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/monomorphizer.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -36,7 +36,7 @@ Inside `monomorphize_class_inner`, the registry resolves the blueprint (returnin
 
 ## AST Substitution & Concrete Layout Synthesis
 
-Once arity and bounds pass, the monomorphizer constructs a substitution map from each parameter name to its concrete `Type`, clones `blueprint.class_ast`, clears `generic_params`, and strips `Modifier::Extern` from the synthesized class and its method and constructor members so the concrete specialization is emitted locally. A new `SymbolEntry` with `Type::Class` is inserted into `SymbolTable` and registered across all mangled key variants in `instantiated_classes`.
+Once arity and bounds pass, the monomorphizer constructs a substitution map from each parameter name to its concrete `Type`, clones `blueprint.class_ast`, clears `generic_params`, and strips `Modifier::Extern` from the synthesized class and its method and constructor members so the concrete specialization is emitted locally. During Pass 3b and emitter lowering, per-instantiation types are preserved in `monomorphized_node_types` (without overwriting shared `node_types` entries for other instantiations), generic type strings are substituted recursively (including nested generics and `[]` array suffixes), and unspecialized generic class templates and static generic methods are skipped during emission (while unspecialized generic instance methods on non-generic classes, such as `ConditionVariable::wait<T>`, are still indexed and emitted so their `vtable` slots never remain `u32::MAX`). A new `SymbolEntry` with `Type::Class` is inserted into `SymbolTable` and registered across all mangled key variants in `instantiated_classes`.
 
 A fresh `vtable_id` is allocated from `next_vtable_id`, and `ClassLayout` is populated starting at byte offset `8` (reserving the leading 8 bytes for the runtime object header and vtable pointer). Each `ClassMember::Field` has its type annotation resolved through `resolve_type_annotation_with_subs`. Primitive fields occupy `PrimitiveKind::byte_size()` bytes, enums occupy `4` bytes, and all other types occupy `8` bytes, with `current_field_offset` advancing by `field_size.max(4)` to preserve 4-byte or 8-byte alignment. Weak fields are recorded in `weak_field_offsets`, GC-managed reference fields (`is_gc_managed_reference_type()`) are recorded in `reference_field_offsets`, and each offset is tagged in `field_types` (`1`–`11` for primitives, `5` for enums, `12` for references/tuples, and `0` for `Void`) so downstream emission and escape analysis have exact layout metadata.
 

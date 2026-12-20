@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/publishing/release_train.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/publishing/release_train.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Release Train Automator (`prepare_release_train.py`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/release/prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/release/prepare_release_train.py) |
+| **Source Scope** | [`scripts/release/prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/release/prepare_release_train.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Release Train Automator (`scripts/release/prepare_release_train.py`) computes synchronized release versions and changelogs for Solix's on-demand `dev -> master` release workflow ([`release.yml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/.github/workflows/release.yml)). It inspects all non-merge Conventional Commits between a production base reference (`origin/master` by default) and the integration head (`--head-ref`, passed as `origin/dev` in `release.yml`), determines the next Semantic Version (`X.Y.Z`), and emits structured JSON metadata alongside a standalone release-notes changelog section (and an optional PR preview body when `--pr-body-out` is passed).
+The Release Train Automator (`scripts/release/prepare_release_train.py`) computes synchronized release versions and changelogs for Solix's on-demand `dev -> master` release workflow ([`release.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/workflows/release.yml)). It inspects all non-merge Conventional Commits between a production base reference (`origin/master` by default) and the integration head (`--head-ref`, passed as `origin/dev` in `release.yml`), determines the next Semantic Version (`X.Y.Z`), and emits structured JSON metadata alongside a standalone release-notes changelog section (and an optional PR preview body when `--pr-body-out` is passed).
 
-When invoked with `--write` and at least one queued commit, the script atomically synchronizes the computed version across every versioned artifact in the repository: the root Cargo workspace manifest, internal workspace crate dependencies, C and Rust FFI SDK headers and manifests, the VS Code extension manifests and packaged `.vsix` asset, `Cargo.lock`, and six Keep-a-Changelog files. It then delegates to [Solix Package Version Bumper (`bump_solix_projects.py`)](spec--cicd--publishing--version_bump) so first-party packages under `libraries/` and `examples/` advance in parallel according to their own path-scoped commit histories.
+When invoked with `--write` and at least one queued commit, the script atomically synchronizes the computed version across every versioned artifact in the repository: the root Cargo workspace manifest, internal workspace crate dependencies, C and Rust FFI SDK headers and manifests, the VS Code extension manifests and packaged `.vsix` asset, `Cargo.lock`, and six Keep-a-Changelog files.
 
 > [!NOTE]
 > The on-demand `workflow_dispatch` [Production Release Workflow](spec--cicd--workflows--production_release) invokes `prepare_release_train.py --base-ref origin/master --head-ref origin/dev --override "$OVERRIDE" --write --json-out ... --changelog-out ...` inside its `prepare-release` job before verifying and promoting `master`. The script also retains optional `--pr-labels` and `--pr-body-out` CLI flags for manual preview runs.
@@ -48,7 +48,7 @@ python3 scripts/release/prepare_release_train.py \
 | `--head-ref <ref>` | `HEAD` | Integration branch reference (`origin/dev` in `release.yml`). |
 | `--override <val>` | `auto` | Bump override: `auto`, `patch`, `minor`, `major`, or exact `X.Y.Z` (or `vX.Y.Z`). |
 | `--pr-labels <csv>` | `""` | Comma-separated PR labels checked for `release:major`, `release:minor`, `release:patch`. |
-| `--write` | `false` | Apply version bumps, lockfile sync, changelog edits, and `bump_solix_projects.py`. |
+| `--write` | `false` | Apply version bumps, lockfile sync, and changelog edits. |
 | `--no-lock-sync` | `false` | Skip `cargo update --workspace --offline` lockfile synchronization when `--write` is set. |
 | `--json-out <path>` | `None` | Write `{has_changes, current_version, next_version, reason, commit_count}` JSON. |
 | `--pr-body-out <path>` | `None` | Write optional Markdown PR preview summary. |
@@ -69,14 +69,14 @@ Release calculation begins by reading `[workspace.package].version` from `Cargo.
 
 Passing `--write` applies the calculated version across all repository surfaces whenever at least one non-excluded commit exists ahead of `--base-ref`. In root `Cargo.toml`, `update_cargo_toml_version` updates `[workspace.package].version` and rewrites internal path/version declarations for `solix-common`, `solix-compilation`, `solix-runtime`, `solix-lsp`, and `solix-dap`. Lockfile parity is preserved by running `cargo update --workspace --offline` (falling back to `cargo metadata --format-version 1` if offline update fails) unless `--no-lock-sync` is supplied.
 
-Native and editor SDKs stay locked to the same release version. `update_c_ffi_version` updates `project(solix_ffi VERSION X.Y.Z LANGUAGES ...)` in `ffi/c/CMakeLists.txt` along with `SOLIX_FFI_VERSION` and `SOLIX_FFI_VERSION_{MAJOR,MINOR,PATCH}` macros in `ffi/c/include/solix_ffi.h`. `update_rust_ffi_version` updates the standalone `ffi/rust/Cargo.toml` package version. `update_vscode_extension_version` updates `version` in `editors/vscode/package.json` and `editors/vscode/package-lock.json`, and when `editors/vscode/node_modules/` and `npm` are present, executes `npm run package` and stages `editors/vscode/build/solix-language.vsix` into `crates/solix-toolchain/assets/vscode/solix-language.vsix`. Finally, if `scripts/release/bump_solix_projects.py` exists, it is invoked as a subprocess with `--base-ref`, `--head-ref`, and `--write`.
+Native SDKs stay locked to the same release version. `update_c_ffi_version` updates `project(solix_ffi VERSION X.Y.Z LANGUAGES ...)` in `ffi/c/CMakeLists.txt` along with `SOLIX_FFI_VERSION` and `SOLIX_FFI_VERSION_{MAJOR,MINOR,PATCH}` macros in `ffi/c/include/solix_ffi.h`. `update_rust_ffi_version` updates the standalone `crates/solix-ffi/Cargo.toml` package version.
 
 > [!IMPORTANT]
 > Because `--write` is gated on `bool(commits)`, invoking `prepare_release_train.py --write` when `origin/master..HEAD` has zero non-release commits is a safe no-op that still emits JSON metadata with `"has_changes": false`.
 
 ## Changelog Rendering & Release Train Outputs
 
-`render_changelog_section` formats commits into a Keep-a-Changelog section (`## [<next_version>] - YYYY-MM-DD`) grouped under `cliff.toml`-aligned headings (`Build System`, `Continuous Integration`, `Documentation`, `Features`, `Bug Fixes`, `Performance`, `Refactoring`, `Style`, `Testing`, and `Miscellaneous Tasks`). When `--write` is active, `prepend_changelog_section` inserts this section into `CHANGELOG.md`, `crates/solix-common/CHANGELOG.md`, `crates/solix-compilation/CHANGELOG.md`, `crates/solix-runtime/CHANGELOG.md`, `ffi/rust/CHANGELOG.md`, and `ffi/c/CHANGELOG.md`, skipping any file that already contains `## [<next_version>]` to guarantee idempotency across repeated PR syncs.
+`render_changelog_section` formats commits into a Keep-a-Changelog section (`## [<next_version>] - YYYY-MM-DD`) grouped under `cliff.toml`-aligned headings (`Build System`, `Continuous Integration`, `Documentation`, `Features`, `Bug Fixes`, `Performance`, `Refactoring`, `Style`, `Testing`, and `Miscellaneous Tasks`). When `--write` is active, `prepend_changelog_section` inserts this section into `CHANGELOG.md`, `crates/solix-common/CHANGELOG.md`, `crates/solix-compilation/CHANGELOG.md`, `crates/solix-runtime/CHANGELOG.md`, `crates/solix-ffi/CHANGELOG.md`, and `ffi/c/CHANGELOG.md`, skipping any file that already contains `## [<next_version>]` to guarantee idempotency across repeated PR syncs.
 
 Workflows consume the script's outputs through three optional file flags: `--json-out` writes `{has_changes, current_version, next_version, reason, commit_count}`, `--changelog-out` writes the standalone version section consumed by `release.yml` for GitHub Release notes, and `--pr-body-out` optionally renders a Markdown preview summary for manual dry-run or PR-review workflows.
 
@@ -86,7 +86,6 @@ Workflows consume the script's outputs through three optional file flags: `--jso
 
 ### Uses / Redirects To
 - [Publishing Index](spec--cicd--publishing--README) — Parent category overview organizing all release and documentation publishing tools.
-- [Solix Package Version Bumper (`bump_solix_projects.py`)](spec--cicd--publishing--version_bump) — Subprocess invoked by `prepare_release_train.py --write` to bump `libraries/*` and `examples/*` independently.
 
 ### Used By / Referenced From
 - [Publishing Index](spec--cicd--publishing--README) — Indexes `prepare_release_train.py` as the release-train coordinator.

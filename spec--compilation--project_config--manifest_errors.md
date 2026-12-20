@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/project_config/manifest_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/project_config/manifest_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Manifest Validation Errors (`E0401`–`E0405`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/diagnostics/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/diagnostics/manifest.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs) |
+| **Source Scope** | [`crates/solix-common/src/diagnostics/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/diagnostics/manifest.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -48,6 +48,10 @@ That breadcrumb slice is then passed to `enrich_manifest_error_message`. If the 
 ### E0405 — `IoError`
 
 `E0405` (`solix::manifest::io_error`) is emitted by `ProjectManifest::from_file` when reading the manifest file from disk fails due to an operating system I/O error (such as a missing file, broken symlink, or insufficient read permissions). Because no file contents were read, `line()`, `column()`, and `field_path()` return `None`, and the diagnostic reports the target `path` and underlying OS `reason`. To resolve `E0405`, verify that `manifest.yaml` exists at the expected path and has readable file permissions.
+
+### E0406 — `UnsupportedManifestVersion`
+
+`E0406` (`solix::manifest::unsupported_manifest_version`) is emitted by `ProjectManifest` when `manifest_version` is `0` or exceeds `SUPPORTED_MANIFEST_VERSION` (`1`). To resolve `E0406`, upgrade your Solix toolchain or set `manifest_version: 1`.
 
 ---
 

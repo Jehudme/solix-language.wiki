@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/10_generics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guide/10_generics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 10. Generics
 
@@ -48,8 +48,7 @@ public class Main {
 ```
 
 > [!NOTE]
-> Standard generic containers (`List<ElementType>`, `Map<KeyType, ValueType>`, `Set<ElementType>`) are documented in [Solixlib Collections](spec--solixlib--collections--README). Generic classes also support `static` fields (stored per monomorphized specialization without inflating instance layouts) and `override` virtual methods inherited from non-generic or generic base classes.
-
+> Generic classes also support `static` fields (stored per monomorphized specialization without inflating instance layouts) and `override` virtual methods inherited from non-generic or generic base classes.
 ## Next & Further Reading
 - Next Tutorial: [Native Extensions in Rust](guide--11_native_rust)
-- Deep Reference: [Generic Spec](spec--language--statements--declarations--generic) · [Monomorphizer Spec](spec--compilation--pipeline--optimizer--monomorphizer) · [Solixlib Collections](spec--solixlib--collections--README)
+- Deep Reference: [Generic Spec](spec--language--statements--declarations--generic) · [Monomorphizer Spec](spec--compilation--pipeline--optimizer--monomorphizer)

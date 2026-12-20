@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Compilation Pipeline Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/pipeline.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/standard.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/pipeline.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/standard.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -21,14 +21,14 @@ Every phase communicates exclusively through `CompilationContext`, reading upstr
 
 ## Pipeline Profiles
 
-`CompilationPipeline` provides pre-configured constructors in [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/pipeline.rs) that assemble the exact phase ordering required by each consumer:
+`CompilationPipeline` provides pre-configured constructors in [`pipeline.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/pipeline.rs) that assemble the exact phase ordering required by each consumer:
 
 ```mermaid
 flowchart LR
     Src["Source Buffers & manifest.yaml"] --> Dep["Phase 0: DependencyResolutionPhase"]
     Src -. "lsp() / syntax_only()" .-> Lex["Phase 1: LexerPhase (Rayon)"]
     Dep --> Lex
-    Lex --> Parse["Phase 2: ParserPhase (+ extern import)"]
+    Lex --> Parse["Phase 2: ParserPhase (+ PackageResolver)"]
     Parse --> Bind["Phase 3: BinderPhase (Passes 1-3)"]
     Bind -- "check() / lsp() exit" --> OutCheck["BindingArtifacts & Diagnostics"]
     Bind -- "debug / test" --> Emit["Phase 5: EmitterPhase"]
@@ -52,7 +52,7 @@ flowchart LR
 
 | Stage | Scope | Specification |
 | :--- | :--- | :--- |
-| **Dependency Resolution** | Resolves `dependency_specs`, `dependency_binaries`, and `extern import` packages; builds `visible_packages`; deserializes `SLXAST01` external headers | [dependency_resolution.md](spec--compilation--pipeline--dependency_resolution) |
+| **Dependency Resolution** | Resolves `dependency_specs`, `dependency_binaries`, and `PackageResolver` `import` packages; builds `visible_packages`; deserializes `SLXAPI01` Light-AST metadata | [dependency_resolution.md](spec--compilation--pipeline--dependency_resolution) |
 | **Lexer** | Scans UTF-8 source buffers in parallel (`rayon`) into deterministic `Token` streams and `Span` coordinates (`E0000`, `E0011`–`E0018`) | [lexer.md](spec--compilation--pipeline--lexer) |
 | **Parser** | Builds `ProgramAst` via recursive descent and precedence climbing, enforces modifier rules, and provides `parse_context_resilient` (`E0101`–`E0200`) | [parser.md](spec--compilation--pipeline--parser) |
 | **AST Visitor** | Immutable recursive AST traversal (`AstVisitor` and `Visitable`) consumed by semantic type checking | [ast_visitor.md](spec--compilation--pipeline--ast_visitor) |

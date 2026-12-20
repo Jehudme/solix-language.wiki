@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/binder/visibility_audit.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/binder/visibility_audit.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Visibility & Package Leak Audit
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/binder.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/binder.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Visibility & Package Leak Audit enforces two complementary encapsulation boundaries across Solix programs: intra-compilation member access control during [Type Checking](spec--compilation--pipeline--binder--type_checking) (Pass 3), and cross-package API boundary auditing for `TargetKind::Library` builds inside [`bind_context`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/binder.rs). Together, these checks guarantee that `private` and `protected` class members cannot be accessed outside their permitted scopes (`E0208`, `E0209`) and that compiled libraries never expose types from `private` dependencies in their public ABI (`E0328`).
+The Visibility & Package Leak Audit enforces two complementary encapsulation boundaries across Solix programs: intra-compilation member access control during [Type Checking](spec--compilation--pipeline--binder--type_checking) (Pass 3), and cross-package API boundary auditing for `TargetKind::Library` builds inside [`bind_context`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/binder.rs). Together, these checks guarantee that `private` and `protected` class members cannot be accessed outside their permitted scopes (`E0208`, `E0209`) and that compiled libraries never expose types from `private` dependencies in their public ABI (`E0328`).
 
 Without a library leak audit, a package could import a `private` dependency (one whose manifest entry has `is_public_reexport == false`) and return or accept one of that dependency's classes in a `public` method signature. Downstream consumers of the library would then encounter unresolvable or inaccessible types at their own compile time. By rejecting private dependency type leaks during library compilation, Solix preserves clean package encapsulation across `.slxp` distribution boundaries.
 

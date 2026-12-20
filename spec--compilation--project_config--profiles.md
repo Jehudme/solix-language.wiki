@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/project_config/profiles.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/project_config/profiles.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Self-Contained Build Profiles
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs) |
+| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -38,7 +38,7 @@ For recognized or declared profile names, `resolve_profile` initializes a `Resol
 | `entrypoint` | `Some("Main::main")` | `Some("Main::main")` | `Some("TestRunner::test")` |
 | `kind` | `TargetKind::Executable` | `TargetKind::Executable` | `TargetKind::Executable` |
 | `sources` | `["src"]` | `["src"]` | `["src", "tests"]` |
-| `platforms` | `["all"]` | `["host"]` | `["host"]` |
+| `platforms` | `["universal"]` (or `["host"]` when `natives` is set) | `["host"]` | `["host"]` |
 | `opt_level` | `3` | `0` | `0` |
 | `inline_threshold` | `16` | `0` | `0` |
 | `debug_symbols` | `false` | `true` | `true` |
@@ -69,7 +69,7 @@ profiles:
     kind: executable
     optimization_level: 3
     sources: ["src"]
-    platforms: ["all"]
+    platforms: ["universal"]
     dependencies:
       <<: *shared_deps
 

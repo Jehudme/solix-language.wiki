@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/emitter/external_mangler.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/emitter/external_mangler.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Content-Addressed External Mangling (`external_mangler.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-When a Solix module calls functions, instantiates classes, catches exceptions, or accesses static globals defined in external `.slxb` dependencies, symbolic names alone are insufficient in diamond dependency graphs where two incompatible versions of a package share the same namespace. [`external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) eliminates cross-version symbol collisions by qualifying every external operand with `<pkg>#<sha256_16>::<Symbol>`, embedding the exact 16-hex-character SHA-256 prefix of the target dependency binary directly into the emitted constant-pool string.
+When a Solix module calls functions, instantiates classes, catches exceptions, or accesses static globals defined in external `.slxb` dependencies, symbolic names alone are insufficient in diamond dependency graphs where two incompatible versions of a package share the same namespace. [`external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) eliminates cross-version symbol collisions by qualifying every external operand with `<pkg>#<sha256_16>::<Symbol>`, embedding the exact 16-hex-character SHA-256 prefix of the target dependency binary directly into the emitted constant-pool string.
 
 `ExternalSymbolMangler` builds its resolution tables once from the loaded dependency `BinaryProgram` slices and the current module's `local_symbols` set. During bytecode emission, `OpCode::CallExtern`, `OpCode::AllocObjectExtern`, `OpCode::GetStaticGlobal`, `OpCode::SetStaticGlobal`, `ExceptionHandlerEntry::catch_type_symbol`, and parameter signatures inside external calls are routed through the mangler so downstream dynamic loaders and the [`StaticLinker`](spec--compilation--pipeline--emitter--static_linker) can resolve every external reference to an unambiguous content-addressed package identity.
 
@@ -23,7 +23,7 @@ When a Solix module calls functions, instantiates classes, catches exceptions, o
 
 `ExternalSymbolMangler::from_dependencies` accepts `dependency_binaries: &[BinaryProgram]` and `local_symbols: HashSet<String>`. For each dependency binary, it determines the normalized package name (preferring `dep.package_name`, falling back to `dep.export_manifest.package_name`, and normalizing `.` to `::`) and extracts its 16-character content hash via `dep.sha256_prefix_16()`. Dependencies with an empty package name or empty hash are skipped.
 
-For every valid dependency, the mangler records `(pkg, sha256_16)` in `dep_hashes` and populates four `HashMap<String, DepTarget>` tables (`class_targets`, `enum_targets`, `function_targets`, and `static_targets`) via `insert_target_aliases`. Each `DepTarget` stores `package_name`, `sha256_16`, and `canonical_symbol`. To support both qualified and imported shorthand references, `insert_target_aliases` registers the canonical `<pkg>::<symbol>` form, the normalized `::` form, the package-stripped relative suffix, and—for non-synthetic leaf names that are neither `@ctor` nor `@`-prefixed—the bare leaf identifier. Function and method symbols are stripped of trailing parameter lists and `/arity` suffixes by `clean_function_base` before indexing, and generic class names are stripped of `<...>` type argument suffixes.
+For every valid dependency, the mangler records `(pkg, sha256_16)` in `dep_hashes` and populates four `HashMap<String, DepTarget>` tables (`class_targets`, `enum_targets`, `function_targets`, and `static_targets`) via `insert_target_aliases`. Each `DepTarget` stores `package_name`, `sha256_16`, and `canonical_symbol`. To support both qualified and imported shorthand references, `insert_target_aliases` registers the canonical `<pkg>::<symbol>` form, the normalized `::` form, the package-stripped relative suffix, and—for non-synthetic leaf names that are neither `@ctor` nor `@`-prefixed—the bare leaf identifier. For `export_manifest.exported_classes`, only the qualified `cls.symbol` is registered so bare `cls.name` never overwrites subpackage prefixes such as `solix::core::`. Function and method symbols are stripped of trailing parameter lists and `/arity` suffixes by `clean_function_base` before indexing, and generic class names are stripped of `<...>` type argument suffixes.
 
 ## Resolution Precedence and Local Shielding
 

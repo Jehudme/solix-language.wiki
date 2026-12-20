@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/project_config/target_kinds.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/project_config/target_kinds.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Compilation Target Kinds (`executable` vs `library`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs), [`crates/solix-common/src/bytecode/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/manifest.rs), [`crates/solix-compilation/src/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/manifest.rs) |
+| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs), [`crates/solix-common/src/bytecode/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/manifest.rs), [`crates/solix-compilation/src/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/manifest.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -37,7 +37,7 @@ When `strip_dead_code` is enabled (`opt_level >= 2` unless overridden), the comp
 
 When `TargetKind::Library` is active, `apply_target_kind_defaults` sets `embed_ast = true` and `strip_dead_code = false`. Furthermore, in `ProjectManifest::resolve_profile`, if `user_config.entrypoint` is `None`, `resolved.entrypoint` is cleared to `None` so library builds do not require a `Main::main` entrypoint (though a library may still specify an explicit `entrypoint` if it is also intended to be runnable).
 
-Setting `embed_ast = true` directs the emitter to serialize the package's `ExportManifest` into the `SLXAST01` section of the `.slxb` binary, preserving exported generic templates, static variables, enums, top-level functions, classes, interfaces, fields, and non-private methods (destructors and `private` methods are excluded). When a downstream project imports that library, `manifest_to_source` in `crates/solix-compilation/src/manifest.rs` reconstructs compilable `extern` Solix interface declarations (`<package_name>@<version>.slx`) from the embedded `ExportManifest`. If a downstream package attempts to import an artifact whose `SLXAST01` metadata is absent, the binder emits `E0325` (`DependencyMissingExportedAst`), instructing the developer to recompile the dependency with `kind: library` or `embed_ast: true`.
+Setting `embed_ast = true` directs the emitter to serialize the package's `PublicApiAst` (`SLXAPI01`) into Section 7 (`exported_ast_bytes`) of the `.slxb` binary, preserving exported generic templates, static variables, enums, top-level functions, classes, interfaces, fields, and non-private methods (destructors and `private` methods are excluded). When a downstream project imports that library, `light_ast_loader` injects the decoded `PublicApiAst` directly into `CompilationContext` without text synthesis or re-parsing. If a downstream package attempts to import an artifact whose export AST metadata is absent, the binder emits `E0325` (`DependencyMissingExportedAst`), instructing the developer to recompile the dependency with `kind: library` or `embed_ast: true`.
 
 ---
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/ffi/native_loader.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/ffi/native_loader.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Dynamic Native Library Loader (`SharedLibraryLoader`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/context.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/context.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/context.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -34,7 +34,7 @@ When `options.verify_checksums` is `true`, `RuntimeContext::new` checks each can
 
 ## `solix_register_natives` Hook & Direct Symbol Probing
 
-Once `libloading::Library::new` opens the shared library, `SharedLibraryLoader::load_library` probes for the optional C-ABI batch registration entrypoint `solix_register_natives` (`SolixRegisterNativesHook`). If exported, the loader invokes `init_hook(collector_ptr, collect_registration_callback)`, passing a host-allocated `Vec<(String, NativeCFunctionPtr)>` as `collector_context`. Each call to `collect_registration_callback` converts the null-terminated C string `symbol_ptr` and appends `(symbol_string, function_ptr)` to `registered_functions`, which `RuntimeContext::new` registers into `NativeRegistry` via `register_c`.
+Once `libloading::Library::new` opens the shared library, `SharedLibraryLoader::load_library` probes for the optional C-ABI batch registration entrypoint `solix_register_natives` (`SolixRegisterNativesHook`). If exported, the loader invokes `init_hook(collector_ptr, collect_registration_callback)`, passing a host-allocated `Vec<(String, NativeCFunctionPtr)>` as `collector_context`. Each call to `collect_registration_callback` converts the null-terminated C string `symbol_ptr` and appends `(symbol_string, function_ptr)` to `registered_functions`, which `RuntimeContext::new` registers into `NativeRegistry` via `register_c`. At invocation time, `invoke_c_native` stamps `SOLIX_VM_CONTEXT_MAGIC`, `SOLIX_FFI_ABI_VERSION`, and `sizeof(SolixVmContext)` into the stack-allocated `SolixVmContext` passed to every native plugin.
 
 If a `native` Solix function is not found in `NativeRegistry` during `RuntimeContext::new` symbol binding, the runtime falls back to probing each `LoadedSharedLibrary` via `get_symbol` (or `SharedLibraryLoader::resolve_direct_symbol`). Both helpers generate candidate C symbol names via `collect_c_symbol_candidates` in priority order:
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/coverage_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/verification/coverage_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Code Coverage Floor & Summary (`render_coverage_summary.py`)
 
@@ -7,23 +7,23 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/render_coverage_summary.py) |
+| **Source Scope** | [`scripts/ci/render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/render_coverage_summary.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The code coverage gate transforms raw `cargo-llvm-cov --summary-only` workspace telemetry into structured, human-readable GitHub Flavored Markdown reports and machine-readable JSON summaries for pull requests and branch pushes. Rather than exposing an undifferentiated wall of per-file percentages, [`render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/render_coverage_summary.py) aggregates line and function execution counts by repository crate and FFI boundary so reviewers can immediately see how each architectural subsystem contributes to overall test coverage.
+The code coverage gate transforms raw `cargo-llvm-cov --summary-only` workspace telemetry into structured, human-readable GitHub Flavored Markdown reports and machine-readable JSON summaries for pull requests and branch pushes. Rather than exposing an undifferentiated wall of per-file percentages, [`render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/render_coverage_summary.py) aggregates line and function execution counts by repository crate and FFI boundary so reviewers can immediately see how each architectural subsystem contributes to overall test coverage.
 
 Mechanically, the renderer parses each line of the `llvm-cov` summary table, classifies source files into canonical workspace subsystems, computes per-subsystem line and function coverage percentages, and evaluates the workspace total against a configurable minimum coverage floor defaulting to `55.0%`. When invoked for pull requests with a base-branch coverage report and a changed-files list, it also computes per-subsystem coverage deltas against `dev` and stamps the output with the sticky comment marker `<!-- solix-pr-coverage -->` so downstream workflow automation can update a single pull request comment in place.
 
 > [!NOTE]
-> For the workflow orchestration that invokes `cargo llvm-cov`, uploads base-branch artifacts, and posts or updates pull request discussion comments, see [CI Workflow](spec--cicd--workflows--ci) and [PR Discussion Sync Workflow](spec--cicd--workflows--pr_discussion_sync).
+> For the workflow orchestration that invokes `cargo llvm-cov` and posts or updates pull request discussion comments, see [CI Workflow](spec--cicd--workflows--ci).
 
 This gate enforces a deterministic quality floor across the compiler, runtime, toolchain, LSP/DAP daemons, and native FFI crates while keeping pull request feedback focused on the subsystems actually touched by a change. By decoupling raw coverage collection from Markdown rendering and JSON emission, the same formatter serves both interactive GitHub Step Summaries and automated pull request synchronization without duplicating parsing logic.
 
 ## Subsystem Classification and Summary Parsing
 
-Every file entry emitted by `cargo llvm-cov --summary-only` is mapped to a subsystem bucket by `classify_subsystem` based on its normalized repository path prefix. Core Rust crates map directly to their crate directories (`crates/solix-common`, `crates/solix-compilation`, `crates/solix-runtime`, `crates/solix-toolchain`, `crates/solix-lsp`, `crates/solix-dap`, and `crates/solix-tests`), while native bridge code is partitioned between `ffi/rust` and general `ffi` paths. Any path outside those prefixes falls into `workspace-other` for aggregate accounting while being excluded from modified-subsystem pull request delta tables by `extract_changed_subsystems`.
+Every file entry emitted by `cargo llvm-cov --summary-only` is mapped to a subsystem bucket by `classify_subsystem` based on its normalized repository path prefix. Core Rust crates map directly to their crate directories (`crates/solix-common`, `crates/solix-compilation`, `crates/solix-runtime`, `crates/solix-toolchain`, `crates/solix-lsp`, `crates/solix-dap`, and `crates/solix-tests`), while native bridge code is partitioned between `crates/solix-ffi` and general `ffi` paths. Any path outside those prefixes falls into `workspace-other` for aggregate accounting while being excluded from modified-subsystem pull request delta tables by `extract_changed_subsystems`.
 
 During parsing, `parse_coverage_summary` skips blank lines, separator rules, and the `Filename` table header, requiring at least thirteen whitespace-delimited tokens per data row so multi-word or padded paths remain aligned with trailing numeric columns. From the trailing twelve columns, the parser extracts total and missed function counts (`tokens[-9]` and `tokens[-8]`) alongside total and missed line counts (`tokens[-6]` and `tokens[-5]`). When the leading item name is `TOTAL`, it records the authoritative workspace-wide line and function percentages (`tokens[-4]` and `tokens[-7]`) and derived executed counts; all other rows accumulate into their respective subsystem totals.
 
@@ -76,7 +76,6 @@ If `--base-input` cannot be read or parsed, the script prints a warning to `stde
 ### Uses / Redirects To
 - [Verification Index](spec--cicd--verification--README) — Indexes all verification and governance specifications, including the coverage gate.
 - [CI Workflow](spec--cicd--workflows--ci) — Executes workspace `cargo llvm-cov` collection and passes summary outputs to this renderer.
-- [PR Discussion Sync Workflow](spec--cicd--workflows--pr_discussion_sync) — Consumes rendered coverage artifacts and updates sticky `<!-- solix-pr-coverage -->` pull request comments.
 - [Changed Subsystem Detector (`detect_changed_subsystems.py`)](spec--cicd--verification--subsystem_detection) — Determines which repository subsystems changed so pull request coverage deltas can focus on affected crates.
 
 ### Used By / Referenced From

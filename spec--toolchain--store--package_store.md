@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/store/package_store.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/store/package_store.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Local Package & Binary Store Layout
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/solver.rs), [`crates/solix-toolchain/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/solver.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs), [`crates/solix-toolchain/src/commands/pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/pkg.rs) |
+| **Source Scope** | [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/solver.rs), [`crates/solix-toolchain/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/solver.rs), [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs), [`crates/solix-toolchain/src/commands/pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/pkg.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -25,11 +25,11 @@ The package store root (`~/.solix/packages/` by default) houses one subdirectory
 
 When a caller requests a package without specifying an explicit profile suffix (`-debug`, `-release`, or `-test`), `ClientModuleSolver::scan_installed_versions` applies deterministic profile fallback in `release` -> `debug` -> `test` order. When multiple compatible versions or layouts exist at equal semantic version, `installed_profile_rank` breaks ties deterministically by preferring explicit `-release@` directories (rank `3`), followed by unqualified or legacy `<name>/<version>` directories (rank `2`), `-test@` directories (rank `1`), and `-debug@` directories (rank `0`).
 
-Standalone executable binaries installed for direct CLI invocation reside separately under `~/.solix/bin/` (resolved by `resolve_bin_store_dir` in [`pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/pkg.rs)). If a caller supplies `--pkg-dir` pointing to a `.../packages` directory, `resolve_bin_store_dir` automatically resolves its sibling `.../bin` directory so custom store roots keep libraries and executables grouped under a shared parent.
+Standalone executable binaries installed for direct CLI invocation reside separately under `~/.solix/bin/` (resolved by `resolve_bin_store_dir` in [`pkg.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/pkg.rs)). If a caller supplies `--pkg-dir` pointing to a `.../packages` directory, `resolve_bin_store_dir` automatically resolves its sibling `.../bin` directory so custom store roots keep libraries and executables grouped under a shared parent.
 
 ## Archive Extraction & ZIP-Slip Guards
 
-When `ClientModuleSolver::load_package_from_dir` resolves a `.slxarc` or `.slxp` package container and misses the [Extracted Archive & Native Build Caches](spec--toolchain--store--package_cache), it delegates extraction to `SlxpPackage::extract_and_load` in [`project.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/project.rs). Extracted native shared libraries (`.so`, `.dll`, or `.dylib`) and secondary `.slxb` bytecode modules are materialized under the native cache directory resolved by `resolve_native_cache_dir`, which maps `$SOLIX_HOME/packages` to `$SOLIX_HOME/cache/natives/<name>-<profile>@<version>/`.
+When `ClientModuleSolver::load_package_from_dir` resolves a `.slxarc` or `.slxp` package container and misses the [Extracted Archive & Native Build Caches](spec--toolchain--store--package_cache), it delegates extraction to `SlxpPackage::extract_and_load` in [`project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/project.rs). Extracted native shared libraries (`.so`, `.dll`, or `.dylib`) and secondary `.slxb` bytecode modules are materialized under the native cache directory resolved by `resolve_native_cache_dir`, which maps `$SOLIX_HOME/packages` to `$SOLIX_HOME/cache/natives/<name>-<profile>@<version>/`.
 
 > [!CAUTION]
 > Malicious or corrupted `.slxarc` archives can attempt directory traversal (ZIP-Slip) to overwrite arbitrary host files outside the cache directory. All archive extraction paths are strictly rejected if they violate canonical relative path invariants.
@@ -56,5 +56,4 @@ When `verify_checksums` is enabled (the default on `ClientModuleSolver::new`), e
 
 ### Used By / Referenced From
 - [Package Store Index](spec--toolchain--store--README) — Lists this specification as the primary contract for `~/.solix/packages/` and `~/.solix/bin/`.
-- [First-Run Bundled Standard Library Bootstrap](spec--toolchain--store--bundled_bootstrap) — Installs embedded `solixlib` archives into the store directory resolved by `resolve_package_store_dir`.
 - [Commands Index](spec--toolchain--commands--README) — CLI package management commands (`install`, `uninstall`, `export`, `list`, `clean`) operate on the directories defined here.

@@ -1,27 +1,27 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/outputs/slxb_format.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/outputs/slxb_format.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# `.slxb` Bytecode Container Format (`SLXB` v1.1)
+# `.slxb` Bytecode Container Format (`SLXB` v1.2)
 
 | Field | Value |
 | :--- | :--- |
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs) |
+| **Source Scope** | [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/binary.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `.slxb` container format is Solix's self-describing binary artifact for both standalone executables (`kind: executable`) and reusable libraries (`kind: library`). Implemented by `BinaryProgram` in [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/binary.rs), it serializes all static storage requirements, deduplicated literal constants, class object layouts, register-based bytecode functions, package manifests, and optional pre-parsed API ASTs into a single little-endian byte stream.
+The `.slxb` container format is Solix's self-describing binary artifact for both standalone executables (`kind: executable`) and reusable libraries (`kind: library`). Implemented by `BinaryProgram` in [`crates/solix-common/src/bytecode/binary.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/binary.rs), it serializes all static storage requirements, deduplicated literal constants, class object layouts, register-based bytecode functions, package manifests, and optional pre-parsed API ASTs into a single little-endian byte stream.
 
 Solix enforces strict structural invariants on `.slxb` containers so that both the [Runtime Binary Loader](spec--runtime--loader--binary_loader) and compiler dependency ingestion can process binaries safely under `#![forbid(unsafe_code)]`. Every variable-length section is prefixed by a `u32` count or byte length, every boolean or option discriminant is restricted to `0x00` or `0x01`, and `ByteReader` validates remaining stream capacity before allocating vectors. During deserialization, `BinaryProgram::from_bytes` and `BinaryProgram::from_bytes_manifest_only` compute the container's cryptographic SHA-256 digest in a single pass over the raw input bytes and cache it in `content_sha256`.
 
 > [!NOTE]
-> Downstream dependency resolution and IDE services use `BinaryProgram::from_bytes_manifest_only` to skip Sections 2–5 without allocating constant pools, classes, or instruction vectors, jumping directly to Section 6 (`ExportManifest`) and Section 7 ([`SLXAST01`](spec--compilation--outputs--slxast_metadata)).
+> Downstream dependency resolution and IDE services use `BinaryProgram::from_bytes_manifest_only` to skip Sections 2–5 without allocating constant pools, classes, or instruction vectors, jumping directly to Section 6 (`ExportManifest`) and Section 7 ([`SLXAST01`](spec--compilation--outputs--slxast_metadata)). All 140 active ISA opcodes in `OpCode` are roundtrip-verified against `.slxb` serialization in `bytecode_tests.rs`.
 
 ## Container Header & Version Flags
 
-Every `.slxb` stream opens with Section 1 (the Header), beginning with the 4-byte ASCII magic identifier `b"SLXB"` (`MAGIC`), followed by `version_major` (`u16` LE, `VERSION_MAJOR = 1`), `version_minor` (`u16` LE, `VERSION_MINOR = 1`), and a 32-bit `flags` bitmask (`u32` LE). When deserializing, `BinaryProgram` rejects any container whose `version_major != 1` or `version_minor > 1` with `EmissionError::UnsupportedVersion` (`E0306`), while preserving backwards compatibility with v1.0 binaries (`version_minor == 0`).
+Every `.slxb` stream opens with Section 1 (the Header), beginning with the 4-byte ASCII magic identifier `b"SLXB"` (`MAGIC`), followed by `version_major` (`u16` LE, `VERSION_MAJOR = 1`), `version_minor` (`u16` LE, `VERSION_MINOR = 2`), a 32-bit `flags` bitmask (`u32` LE), and—for `version_minor >= 2`—the 6-byte `compiler_version` (`(u16, u16, u16)` LE `(major, minor, patch)`). When deserializing, `BinaryProgram` rejects any container whose `version_major != 1` or `version_minor > 2` with `EmissionError::UnsupportedVersion` (`E0306`), while preserving backwards compatibility with v1.0 and v1.1 binaries (`compiler_version` defaults to `(0, 0, 0)`). Binaries with `compiler_version` exceeding `BinaryProgram::current_compiler_version()` fail `check_compiler_compatibility()` with `EmissionError::IncompatibleCompilerVersion` (`E0335`).
 
 Two normative flag bits are defined in the `flags` bitmask: `FLAG_KIND_LIBRARY` (`1 << 0`) marks the binary as a `TargetKind::Library` module rather than a `TargetKind::Executable`, and `FLAG_HAS_EXPORT_AST` (`1 << 1`) indicates that Section 7 carries embedded `SLXAST01` or serialized `ProgramAst` bytes for downstream package imports. Calling `BinaryProgram::set_target_kind` synchronizes `FLAG_KIND_LIBRARY` in `flags` with `export_manifest.target_kind`.
 
@@ -31,8 +31,9 @@ Following `flags`, the header encodes two optional entry-point descriptors and t
 | :--- | :--- | :--- | :--- |
 | `0..4` | `[u8; 4]` | `magic` | ASCII magic bytes `b"SLXB"` (`MAGIC`); mismatch emits `E0305`. |
 | `4..6` | `u16` LE | `version_major` | Major container version (`VERSION_MAJOR = 1`); `!= 1` emits `E0306`. |
-| `6..8` | `u16` LE | `version_minor` | Minor container version (`VERSION_MINOR = 1`; `0` accepted for v1.0 compat); `> 1` emits `E0306`. |
+| `6..8` | `u16` LE | `version_minor` | Minor container version (`VERSION_MINOR = 2`; `0`/`1` accepted for v1.0/v1.1 compat); `> 2` emits `E0306`. |
 | `8..12` | `u32` LE | `flags` | Bitmask: `1 << 0` (`FLAG_KIND_LIBRARY`), `1 << 1` (`FLAG_HAS_EXPORT_AST`). |
+| `12..18` (`v1.2+`) | `3 x u16` LE | `compiler_version` | Producing compiler `(major, minor, patch)`; `> current` fails `check_compiler_compatibility()` (`E0335`). |
 | `12..` (1 or 5B) | `u8` + optional `u32` LE | `entry_point_id` | Presence tag (`0` = `None`, `1` = `Some`) followed by function table index when `1`. |
 | Variable (1B or 5+len) | `u8` + optional `string` | `entry_point_symbol` | Presence tag (`0`/`1`) followed by `u32` LE byte length + UTF-8 symbol bytes when `1`. |
 | Trailing 4B | `u32` LE | `static_space_size` | Total number of static variable slots reserved by this compilation unit. |

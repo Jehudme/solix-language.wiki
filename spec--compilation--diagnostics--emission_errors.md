@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/diagnostics/emission_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/diagnostics/emission_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emission & Custom Phase Diagnostics (`E0301`–`E0314`, `E9001`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/diagnostics/emission.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/diagnostics/emission.rs), [`crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-tests/tests/compilation/pipeline/test_pipeline_customization.rs) |
+| **Source Scope** | [`crates/solix-common/src/diagnostics/emission.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/diagnostics/emission.rs), [`crates/solix-compilation/tests/conformance/test_pipeline_customization.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/tests/conformance/test_pipeline_customization.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -82,6 +82,10 @@ Custom compilation phases—such as lint passes, policy gates, or instrumentatio
 ### `E0314` — ContainerSerializationFailed
 
 `E0314` (`solix::emitter::container_serialization_failed`) is emitted when reading or writing a `.slxp` project archive or container fails (`{reason}`). To resolve `E0314`, verify project directory permissions, `manifest.yaml` validity, and archive container integrity.
+
+### `E0335` — IncompatibleCompilerVersion
+
+`E0335` (`solix::emitter::incompatible_compiler_version`) is emitted when loading or linking a `.slxb` container whose recorded `compiler_version` exceeds the active Solix toolchain version. To resolve `E0335`, upgrade your Solix toolchain to the reported version or newer.
 
 ### `E9001` — CustomPhaseError
 

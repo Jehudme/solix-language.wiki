@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/execution/interpreter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/execution/interpreter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Fast-Path Interpreter Loop (`run_fast_trap`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/fast.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/engine.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/vm/fast.rs), [`crates/solix-runtime/src/vm/engine.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/vm/engine.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 All Solix bytecode execution—both high-throughput production runs and single-instruction debugger stepping—converges on a single const-generic dispatch engine: `VirtualMachine::run_fast_trap<const SINGLE_STEP: bool, const TRACK_METRICS: bool>`. Rather than maintaining separate interpreter implementations that could drift semantically, `run_fast_internal<SINGLE_STEP>` monomorphizes `run_fast_trap` into three specialized machine-code loops: `<false, false>` for zero-overhead fast execution, `<false, true>` when telemetry counters are enabled, and `<true, true>` for `run_fast_step` debug stepping.
 
-Inside `run_fast_trap`, the VM caches the active [Call Frame](spec--runtime--execution--call_frames)'s `inst_ptr`, `pc`, `reg_base`, `current_binary_id`, and `current_static_base` in local variables, eliminating repeated `Vec` indexing on every instruction. Error paths are outlined behind `VmTrap`—a `#[repr(transparent)]` 8-byte `Box<RuntimeError>` wrapper—so `Result<(), VmTrap>` fits in a single machine register and cold error-formatting code never pollutes the hot dispatch loop's instruction cache or register allocation.
+Inside `run_fast_trap`, the VM caches the active [Call Frame](spec--runtime--execution--call_frames)'s `inst_ptr`, `pc`, `reg_base`, `current_binary_id`, and `current_static_base` in local variables, eliminating repeated `Vec` indexing on every instruction. Error paths are outlined behind `VmTrap`—a `#[repr(transparent)]` 8-byte `Box<RuntimeError>` wrapper—so `Result<(), VmTrap>` fits in a single machine register and cold error-formatting code never pollutes the hot dispatch loop's instruction cache or register allocation. When an unhandled `UserException` unwinds `call_frames`, `throw_exception` snapshots the throwing stack into `last_exception_trace` so `VirtualMachine::format_runtime_error` always reports full call-stack frames.
 
 > [!IMPORTANT]
 > `vm/fast.rs` and `vm/engine.rs` enforce `#![deny(unsafe_op_in_unsafe_fn)]`. Unchecked pointer arithmetic on `inst_ptr` and `reg_base` is sound because the bytecode verifier guarantees valid `pc` bounds and `register_count` limits before execution begins.

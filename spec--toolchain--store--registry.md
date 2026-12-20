@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/store/registry.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/store/registry.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Local Package Registry Index (`registry.json`)
 
@@ -7,14 +7,14 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/registry.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/registry.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
 The local package registry (`$SOLIX_PKG_DIR/registry.json`, defaulting to `~/.solix/packages/registry.json`) maintains an authoritative JSON inventory of every package and executable installed in the local store. Rather than forcing CLI inspection commands such as `solix list` or `solix uninstall` to scan and decompress every `.slxarc`, `.slxp`, and `.slxb` artifact on disk, `PackageRegistry` caches package names, semantic versions, build profiles, SHA-256 digests, timestamps, native library checksums, and platform metadata in a single indexed manifest.
 
-Because users or external scripts may copy, delete, or manually place package directories into `~/.solix/packages/` outside CLI commands, `PackageRegistry::load_or_sync` implements automatic self-healing on load. Before returning the registry, it ensures [First-Run Bundled Standard Library Bootstrap](spec--toolchain--store--bundled_bootstrap) has run, backfills platform metadata on legacy records, scans the store directory for any unregistered `<name>-<profile>@<version>` or legacy `<name>/<version>/` folders, and atomically persists the reconciled `registry.json` back to disk.
+Because users or external scripts may copy, delete, or manually place package directories into `~/.solix/packages/` outside CLI commands, `PackageRegistry::load_or_sync` implements automatic self-healing on load. Before returning the registry, it backfills platform metadata on legacy records, scans the store directory for any unregistered `<name>-<profile>@<version>` or legacy `<name>/<version>/` folders, and atomically persists the reconciled `registry.json` back to disk.
 
 > [!IMPORTANT]
 > All writes to `registry.json` use an atomic write-flush-rename sequence (`registry.json.tmp.<pid>` -> `fs::rename`), guaranteeing that interrupted CLI invocations never leave a truncated or unparseable registry manifest.
@@ -63,7 +63,6 @@ Mutations preserve uniqueness per `(name, build_profile, version)` triple. `Pack
 ### Uses / Redirects To
 - [Package Store Index](spec--toolchain--store--README) — Parent category overview for the local storage subsystem.
 - [Local Package & Binary Store Layout](spec--toolchain--store--package_store) — Defines the `~/.solix/packages/` directory structure scanned by `load_or_sync`.
-- [First-Run Bundled Standard Library Bootstrap](spec--toolchain--store--bundled_bootstrap) — Invoked automatically at the start of `PackageRegistry::load_or_sync`.
 - [Store & Registry SHA-256 Utilities](spec--toolchain--store--sha256_utils) — Supplies `sha256_file` and `sha256_hex` for backfill digest calculation.
 - [Checksum Verification](spec--compilation--dependency_system--checksum_verification) — Specifies how recorded artifact and native library digests are enforced.
 

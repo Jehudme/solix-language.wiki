@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Subcommands Reference Index
 
@@ -7,25 +7,26 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `solix` command-line interface is the unified developer entrypoint for scaffolding Solix projects, managing local dependencies, type-checking source trees, compiling bytecode binaries, packaging multi-platform archives, executing programs on the virtual machine, and hosting IDE language and debug servers. Rather than splitting responsibilities across separate wrapper scripts or auxiliary binaries, all 19 subcommands are defined declaratively in `enum Commands` inside [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) using `clap` derive parsers and dispatched from a single Rust executable.
+The `solix` command-line interface is the unified developer entrypoint for scaffolding Solix projects, managing local dependencies, type-checking source trees, compiling bytecode binaries, packaging multi-platform archives, executing programs on the virtual machine, and hosting IDE language and debug servers. Rather than splitting responsibilities across separate wrapper scripts or auxiliary binaries, all 20 subcommands are defined declaratively in `enum Commands` inside [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) using `clap` derive parsers and dispatched from a single Rust executable.
 
 Every subcommand shares a consistent operational model: project-oriented commands discover `manifest.yaml` (walking upward when needed while stopping at `.git` or home directory boundaries), resolve dependencies against the local package store under `~/.solix/packages/`, and delegate heavy lifting to the `solix-compilation` and `solix-runtime` workspace crates. For details on top-level binary invocation, `--version` metadata, and argument routing, consult the [CLI Dispatcher](spec--toolchain--cli--dispatcher) specification; for how local packages and caches are laid out on disk, see the [Package Store](spec--toolchain--store--package_store) specification.
 
 > [!NOTE]
 > Subcommands that compile, check, or build Solix code delegate their semantic and codegen stages to the [Compilation Pipeline](spec--compilation--pipeline--README), while execution subcommands (`run`, `test`) instantiate the virtual machine described in the [Runtime Architecture](architecture--runtime).
 
-## Subcommand Registry (19 Commands)
+## Subcommand Registry (20 Commands)
 
 | Command | Summary |
 | :--- | :--- |
 | [`solix new`](spec--toolchain--commands--new) | Scaffolds new declarative Solix packages and dual-mode Rust, C, or C++ native subprojects. |
 | [`solix init`](spec--toolchain--commands--init) | Initializes a `manifest.yaml` inside an existing directory without overwriting existing sources. |
 | [`solix add`](spec--toolchain--commands--add) | Resolves a package requirement in the local store and registers its `DependencySpec` in `manifest.yaml`. |
+| [`solix update`](spec--toolchain--commands--update) | Refreshes declared dependencies (`github:`, `path:`, or store) and updates `solix.lock` SHA-256 pins. |
 | [`solix check`](spec--toolchain--commands--check) | Runs dependency resolution, lexing, parsing, and semantic binding over a project profile without emitting bytecode. |
 | [`solix compile`](spec--toolchain--commands--compile) | Compiles raw `.slx` source files or a manifest package directly into a `.slxb` bytecode container. |
 | [`solix build`](spec--toolchain--commands--build) | Executes the full declarative `manifest.yaml` pipeline, native Cargo/CMake builds, and `.slxp` packaging. |

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/commands/run.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/commands/run.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix run` — Virtual Machine & JIT Execution
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/commands/run.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/run.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/run.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/run.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -33,6 +33,8 @@ Positional arguments:
 - `<SOURCES>...` (`run source`): One or more `.slx` source files compiled in memory before execution.
 - `-- <PROGRAM_ARGS>...` (`all`): Trailing arguments forwarded verbatim to the guest program's entry point.
 
+When running containers, `solix run` normalizes `container_kind` to `"package"` (`.slxp`/`.slxpac`/`.slxarc`), `"binaries"` (`.slxb`), or `"source"` (`.slx`), and forwards `container_resource_root` → `SOLIX_RESOURCE_ROOT` and `container_kind` → `SOLIX_CONTAINER_KIND` via `ScopedContainerEnvGuard` for the duration of VM execution.
+
 | Flag / Alias | Value | Default | Scope | Description |
 | :--- | :--- | :--- | :--- | :--- |
 | `-e`, `--entry` | `<SYMBOL>` | Manifest or `Main::main` | `all` | Override the entry point function symbol (raises `[E0351]` if absent). |
@@ -41,6 +43,7 @@ Positional arguments:
 | `--release` | flag (hidden shorthand) | `false` | `all` | Shorthand for `--profile release`. Conflicts with `--debug` and `--test`. |
 | `--test` | flag (hidden shorthand) | `false` | `all` | Shorthand for `--profile test`. Conflicts with `--debug` and `--release`. |
 | `-l`, `--lib` | `<PATH>` (repeatable) | `[]` | `run`, `source` | Mount additional `.slxb`, `.slxp`, `.slxarc`, or native `.so`/`.dll`/`.dylib` libraries. |
+| `-d`, `--deps` (`--dep`) | `<NAME>@<VER>[:PROFILE]` (repeatable) | `[]` | `run`, `source` | Override dependency resolution in On-the-Fly script mode (`InstalledPackageResolver`). |
 | `--inline-threshold` | `<usize>` | `8` | `run`, `source` | Statement-count limit for `AstInlinerPhase` during on-the-fly `.slx` compilation. |
 | `--pkg-dir` | `<DIR>` | `~/.solix/packages` | `all` | Override the local package store root directory for dependency and package resolution. |
 | `--heap-size` | `<SIZE>` | `32MB` | `all` | Virtual heap capacity limit; accepts integer bytes or case-insensitive `B`, `KB`, `MB`, `GB` suffixes. |

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/memory/cycle_collector.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/memory/cycle_collector.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Synchronous Bacon-Rajan Cycle Collector
 
@@ -7,21 +7,21 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/memory/cycle_collector.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/memory/cycle_collector.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/memory/cycle_collector.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/memory/cycle_collector.rs) |
 | **Last Verified** | `2026-12-10` |
 
 ## Summary
 
 While [deterministic ARC](spec--runtime--memory--arc) reclaims acyclic object graphs immediately when their reference count reaches zero, self-referential or mutually referencing strong graphs keep each member's `ref_count >= 1` even after becoming unreachable from live stack frames and globals. To reclaim these cycles without continuously scanning the entire heap, Solix integrates a synchronous Bacon-Rajan (2001) trial-deletion cycle collector in `crates/solix-runtime/src/memory/cycle_collector.rs` under `#![forbid(unsafe_code)]`.
 
-Whenever a reference-bearing block (`BlockTag::Object`, `ArrayRef`, `Tuple`, or `Closure`) has its reference count decremented to a non-zero value, it is painted `GcColor::Purple` and pushed onto `purple_buffer` as a potential cycle root. Collection runs synchronously when `purple_buffer.len() >= cycle_threshold`, when guest code invokes [`Vm::collect_cycles()`](spec--solixlib--system--vm), or through the C-ABI export `solix_vm_collect_cycles`, executing bounded three-phase trial deletion (`MarkGray`, `Scan`, `CollectWhite`) under an optional microsecond budget (`cycle_budget_us`).
+Whenever a reference-bearing block (`BlockTag::Object`, `ArrayRef`, `Tuple`, or `Closure`) has its reference count decremented to a non-zero value, it is painted `GcColor::Purple` and pushed onto `purple_buffer` as a potential cycle root. Collection runs synchronously when `purple_buffer.len() >= cycle_threshold`, or through the C-ABI export `solix_vm_collect_cycles`, executing bounded three-phase trial deletion (`MarkGray`, `Scan`, `CollectWhite`) under an optional microsecond budget (`cycle_budget_us`).
 
 > [!IMPORTANT]
 > Cycle collector parameters—including `cycle_threshold` and `--cycle-budget-us`—are validated at startup and configuration boundaries; invalid values raise [`E0341`](spec--runtime--errors--cycle_config). When a run exceeds `cycle_budget_us`, remaining suspect roots are deferred cleanly rather than violating latency bounds.
 
 ## Purple-Root Suspecting & Outgoing Reference Extraction
 
-Suspecting happens inline inside `Vm::release_reference` (and `CycleCollector::suspect_candidate` in standalone collector instances). Only blocks whose [`BlockTag`](spec--runtime--memory--object_layout) satisfies `can_contain_references(tag)` and whose `GcColor` is not already `GcColor::Purple` are buffered, preventing primitive arrays, strings, POD objects, and already-queued roots from polluting `purple_buffer`.
+Suspecting happens inline inside `Vm::release_reference` (and `CycleCollector::suspect_candidate` in standalone collector instances). Only blocks whose [`BlockTag`](spec--runtime--memory--object_layout) satisfies `can_contain_references(tag)`, whose `GcColor` is not already `GcColor::Purple`, and whose address is not already recorded in `purple_seen` are buffered, preventing primitive arrays, strings, POD objects, and repeated `IncRef`/`DecRef` cycles on hot shared objects from flooding `purple_buffer`. When a bounded run defers roots back into `purple_buffer`, `deferred_cycle_watermark` raises the auto-trigger threshold so subsequent decrements do not immediately spin on the same deferred roots.
 
 To traverse object graphs without a global type-map scanner, `get_outgoing_references(heap, context, address)` extracts child pointers per `BlockTag`:
 - **`BlockTag::Object`:** Reads `vtable_id` at `address` and iterates `class_item.reference_field_offsets`, collecting non-zero `Value::Ref` pointers.
@@ -74,7 +74,6 @@ When `Vm::collect_cycles` receives `CollectedCycleBatch`, it inspects each addre
 - [8-Byte `BlockHeader` & Object Memory Layout](spec--runtime--memory--object_layout) — Defines the 2-bit `GcColor` (`Black`, `Gray`, `White`, `Purple`) and `can_contain_references` tag predicate.
 - [Deterministic Automatic Reference Counting (ARC)](spec--runtime--memory--arc) — Buffers `Purple` candidate roots on non-zero decrements and invokes `collect_cycles` at `cycle_threshold`.
 - [Virtual Heap (`VirtualHeap`)](spec--runtime--memory--virtual_heap) — Provides `force_deallocate` to sweep confirmed cyclic garbage whose `ref_count` is zero.
-- [Solixlib Vm](spec--solixlib--system--vm) — Documents the guest `Vm::collect_cycles()` API that triggers synchronous cycle collection on demand.
 - [Cycle Config Error](spec--runtime--errors--cycle_config) — Specifies `E0341` validation errors for invalid cycle-collector thresholds or microsecond budgets.
 - [Runtime Traps](spec--runtime--errors--runtime_traps) — Documents runtime traps raised if destructor execution or heap validation fails during collection.
 

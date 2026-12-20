@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/03_hello_world.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guide/03_hello_world.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 03. Step-by-Step Hello World Project
 
@@ -17,6 +17,18 @@ cd hello_solix
 ```
 
 This creates `manifest.yaml` (your package name, version, dependencies, and build targets) alongside a starter `src/main.slx` file. See the [New Command Spec](spec--toolchain--commands--new) for scaffolding options.
+
+To add official packages such as the [Solix Standard Library](https://github.com/Jehudme/solix-standart) or [Solix Raylib](https://github.com/Jehudme/solix-raylib), declare `github:` dependencies in `manifest.yaml`:
+
+```yaml
+dependencies:
+  solix:
+    github: Jehudme/solix-standart
+    tag: v4.0.0
+  raylib:
+    github: Jehudme/solix-raylib
+    tag: v6.3.0
+```
 
 ## Step 2: Edit `src/main.slx`
 
@@ -38,7 +50,7 @@ public class Main {
 Every Solix file begins with a `package` declaration matching its namespace, followed by any `import` statements. Program execution starts in `Main::main()`, which returns an `int32` exit code (`0` indicates success). Notice that `Console::println(...)` uses `::` rather than `.` because `println` is a static method on `Console`, whereas `.` is reserved for instance members.
 
 > [!NOTE]
-> For a complete overview of package declarations, imports, and `Console` I/O helpers, see [Language Architecture](architecture--language) and the [Solixlib Console Spec](spec--solixlib--io--console).
+> For a complete overview of package declarations and imports, see [Language Architecture](architecture--language).
 
 ## Step 3: Check & Build
 
@@ -66,4 +78,4 @@ Hello from Solix!
 
 ## Next & Further Reading
 - Next Tutorial: [Variables & Types](guide--04_variables_and_types)
-- Deep Reference: [CLI Overview](guide--02_cli_overview) · [Language Architecture](architecture--language) · [Solixlib Console Spec](spec--solixlib--io--console)
+- Deep Reference: [CLI Overview](guide--02_cli_overview) · [Language Architecture](architecture--language)

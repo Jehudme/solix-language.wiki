@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/outputs/slxasm_disassembly.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/outputs/slxasm_disassembly.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `.slxasm` Bytecode Disassembly Format
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/disassembler.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/disassembler.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `.slxasm` format is Solix's human-readable textual disassembly of a compiled `BinaryProgram`, implemented in [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/emitter/disassembler.rs). It renders container metadata, constant pools, class dispatch tables, function register allocations, exception handler ranges, and individual 8-byte VM instructions into a deterministic, annotated listing.
+The `.slxasm` format is Solix's human-readable textual disassembly of a compiled `BinaryProgram`, implemented in [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/emitter/disassembler.rs). It renders container metadata, constant pools, class dispatch tables, function register allocations, exception handler ranges, and individual 8-byte VM instructions into a deterministic, annotated listing.
 
 Because `.slxb` files are compact binary containers optimized for loader speed, engineers and tools cannot inspect register assignments, superinstruction fusion, or exception PC ranges directly from raw bytes. The disassembler bridges this gap by resolving constant-pool indices (`$c0`, `$c1`), relative jump targets (`@0012 (+4)`), and instruction formats using the same `OpCode::from_u8` decoder as the runtime verifier, powering both `solix info --disasm` and compiler diagnostic dumps.
 
@@ -35,7 +35,7 @@ Below the metadata lines, `.code:` introduces the instruction stream, where each
 
 `disassemble_instruction` decodes `instruction.raw_opcode()` via `OpCode::from_u8(raw_op, pc)` and prefixes every line with the 4-digit zero-padded program counter (`{pc:04}`) and a 16-character left-aligned mnemonic. Unrecognized opcodes render as `{pc:04}  UNKNOWN_OPCODE(0xNN)` rather than panicking.
 
-Operand formatting adapts to the instruction's encoding family from the [Runtime VM ISA](spec--runtime--execution--isa). Call and closure instructions (`CallDirect`, `TailCallDirect`, `CallVirtual`, `CallInterface`, `CallSymbol`, `CallCallable`, `CallExtern`, `CallNativeDirect`, `CallVirtualDirect`, `PackClosure`) display `r<dst>, target:<id>, args:r<base>..r<end>` (or `args:[]` when `arg_count == 0`). Unconditional and conditional jumps compute the absolute destination PC (`pc as i32 + offset`) and print `@<target_pc:04> (<offset:+>)`. Constant loads (`LoadConst`, `LoadI64`, `LoadF64`) resolve the `imm32` pool index against `ConstantPool` and append a trailing `; <value> (<type>)` comment, or `; <invalid const #N>` if out of bounds.
+Operand formatting adapts to the instruction's encoding family from the [Runtime VM ISA](spec--runtime--execution--isa). Call and closure instructions (`CallDirect`, `TailCallDirect`, `CallVirtual`, `CallInterface`, `CallSymbol`, `CallCallable`, `CallExtern`, `CallNativeDirect`, `CallVirtualDirect`, `PackClosure`) display `r<dst>, target:<id>, args:r<base>..r<end>` (or `args:[]` when `arg_count == 0`). Unconditional and conditional jumps compute the absolute destination PC (`pc as i32 + offset`) and print `@<target_pc:04> (<offset:+>)`. `ForLoopI32` includes the comparison predicate (`<` / `<=`) and step register (or `step:+1`), `JumpIfI32Imm` prints its decoded comparison operator, `SetField` and `SetArray` append `[move]` / `[weak]` flag qualifiers, `CastCheck` and `Instanceof` label `tag`, `unsigned`, and `vtable` operands, and `AllocArray` prints `tag:0xNN, vtable:<id>` for reference/nested arrays (`flags >= 0x80`) or `elem_size:<N>B` for scalar arrays. Constant loads (`LoadConst`, `LoadI64`, `LoadF64`) resolve the `imm32` pool index against `ConstantPool` and append a trailing `; <value> (<type>)` comment, or `; <invalid const #N>` if out of bounds.
 
 ```text
 ; ================================================================

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/governance_tests.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/verification/governance_tests.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Governance & Docs Unit Tests (`test_governance_and_docs.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/tests/test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/test_governance_and_docs.py) |
+| **Source Scope** | [`scripts/tests/test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/tests/test_governance_and_docs.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The governance and documentation unit test suite acts as the automated regression harness for Solix's CI, release-engineering, packaging, documentation parity, and benchmarking scripts. Because repository governance relies on standalone Python tooling in `scripts/` rather than compiled Rust crates, [`test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/tests/test_governance_and_docs.py) ensures that changes to verification scripts, GitHub Actions workflows, or documentation generators cannot silently weaken security checks, break version synchronization, or introduce false negatives in parity gates.
+The governance and documentation unit test suite acts as the automated regression harness for Solix's CI, release-engineering, packaging, documentation parity, and benchmarking scripts. Because repository governance relies on standalone Python tooling in `scripts/` rather than compiled Rust crates, [`test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/tests/test_governance_and_docs.py) ensures that changes to verification scripts, GitHub Actions workflows, or documentation generators cannot silently weaken security checks, break version synchronization, or introduce false negatives in parity gates.
 
 Running under Python's standard `unittest` framework, the suite imports modules directly from `scripts/ci/`, `scripts/docs/`, `scripts/release/`, `scripts/bench/`, and `crates/solix-toolchain/assets/scripts/`. It exercises both live repository state (confirming zero documentation parity errors, valid workflow YAML syntax, and emoji-free scripts) and isolated synthetic temporary workspaces (verifying that negative cases such as ZIP-Slip path traversal, missing CLI flags, or stale error codes are reliably rejected).
 
@@ -42,7 +42,7 @@ python3 -m unittest scripts/tests/test_governance_and_docs.py -v
 
 `PrRiskAuditTests` validates the non-blocking risk classification contract implemented by `pr_risk_audit.py`. It confirms that clean feature file paths produce zero risk alerts and exit with status `0`, that all four risk tiers (`CRITICAL`, `HIGH`, `MEDIUM`, and `LOW` / `INFO` equivalents defined in `pr_risk_audit`) classify sensitive paths accurately, and that CLI invocations always exit `0` even when protected `CODEOWNERS` paths are modified, including writing formatted reports when `--step-summary` is enabled.
 
-`CoverageSummaryRendererTests` exercises `render_coverage_summary.py` against sample `cargo-llvm-cov` text output, verifying per-subsystem aggregation, Markdown table rendering, and pull request delta computation when `--pr-mode` and `--changed-files` are supplied. Adjacent release-note tests verify that `bump_solix_projects` discovers Solix packages accurately and that `assemble_dev_release_notes` renders structured rolling pre-release sections cleanly.
+`CoverageSummaryRendererTests` exercises `render_coverage_summary.py` against sample `cargo-llvm-cov` text output, verifying per-subsystem aggregation, Markdown table rendering, and pull request delta computation when `--pr-mode` and `--changed-files` are supplied. Adjacent release-note tests verify that `assemble_dev_release_notes` renders structured rolling pre-release sections cleanly.
 
 ## Documentation Portal, Parity Gates, and Security Packaging
 
@@ -57,7 +57,7 @@ Documentation parity and hygiene assertions validate the live repository against
 
 `ReleaseTrainVersionCalculationTests` tests conventional-commit version bumping and label overrides in `prepare_release_train.py`, verifying `Cargo.toml` and `CHANGELOG.md` updates as well as VS Code extension `package.json` version synchronization.
 
-`SolixBenchCliTests` validates `solix_bench.py` across multi-baseline comparison, cross-language Markdown rendering (including the column glossary), telemetry and scaling flags, Java and Lua/luac engine resolution, and independent child-process memory measurement. Finally, dedicated workflow contract tests inspect `.github/workflows/ci.yml`, `.github/workflows/pr-discussion-sync.yml`, and `.github/workflows/release.yml` to guarantee that `ci.yml` removes stale `sensitive` labels and runs PR benchmarks, `pr-discussion-sync.yml` handles artifacts and sticky comments, and `release.yml` executes universal Docker builds on a single runner.
+`SolixBenchCliTests` validates `solix_bench.py` across multi-baseline comparison, cross-language Markdown rendering (including the column glossary), telemetry and scaling flags, Lua/luac engine resolution, and independent child-process memory measurement. Finally, dedicated workflow contract tests inspect `.github/workflows/ci.yml` and `.github/workflows/release.yml` to guarantee that `ci.yml` removes stale `sensitive` labels, runs PR benchmarks, and updates sticky comments directly without a separate `pr-discussion-sync.yml` workflow, and that `release.yml` stages a `release/vX.Y.Z` branch and Draft GitHub Release before promoting `master` or publishing crates.
 
 ## References
 

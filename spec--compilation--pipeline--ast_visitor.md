@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/pipeline/ast_visitor.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/pipeline/ast_visitor.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # AST Visitor Framework (`AstVisitor`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/visitor.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/parser/visitor.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/visitor.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/parser/visitor.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-`AstVisitor` provides a standardized, immutable Visitor pattern over the Solix Abstract Syntax Tree (`ProgramAst`, `Declaration`, `Statement`, `Expression`, and `TypeAnnotation`). Defined alongside the parser in [`visitor.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/parser/visitor.rs), it decouples AST node traversal from analysis logic so downstream passes—most notably `TypeCheckingVisitor` in semantic binding—only override the specific node handlers they inspect.
+`AstVisitor` provides a standardized, immutable Visitor pattern over the Solix Abstract Syntax Tree (`ProgramAst`, `Declaration`, `Statement`, `Expression`, and `TypeAnnotation`). Defined alongside the parser in [`visitor.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/parser/visitor.rs), it decouples AST node traversal from analysis logic so downstream passes—most notably `TypeCheckingVisitor` in semantic binding—only override the specific node handlers they inspect.
 
 Every `visit_*` method on `AstVisitor<ResultType = ()>` carries a default implementation that delegates to a corresponding free `walk_*` function when `ResultType: Default`. Companion trait `Visitable` is implemented on `ProgramAst`, `Declaration`, `Statement`, and `Expression` to support double-dispatch via `node.accept(&mut visitor)`.
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/toolchain/commands/lsp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/toolchain/commands/lsp.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `solix lsp` — Language Server Protocol Daemon
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/commands/lsp.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/commands/lsp.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/lsp.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/commands/lsp.rs), [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -35,7 +35,7 @@ Positional arguments:
 
 ## Behavioral Workflow
 
-1. **Workspace & Store Initialization:** Resolves `[PATH]` to a canonical workspace root directory and initializes `ClientModuleSolver` against `--pkg-dir` (or `~/.solix/packages/`).
+1. **Workspace & Store Initialization:** Resolves `[PATH]` to a canonical workspace root directory and initializes `ClientModuleSolver` against `--pkg-dir` (or `~/.solix/packages/`), loading `SLXAPI01` Light-AST metadata from installed `.slxb`/`.slxp` dependencies and providing standard `import` completions.
 2. **Tokio Runtime & Stdio Server:** Spawns a multi-threaded Tokio async runtime and runs `solix_lsp::run_stdio_server`, reading Content-Length framed JSON-RPC messages from `stdin` and writing responses and notifications to `stdout`.
 3. **Lifecycle & Exit Codes:** Runs until the client issues LSP `shutdown` followed by `exit` (or closes `stdin`), exiting with code `0` on clean shutdown and non-zero if runtime initialization or transport I/O fails fatally.
 

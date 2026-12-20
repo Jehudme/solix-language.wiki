@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/embedding/runtime_options.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/embedding/runtime_options.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Runtime Configuration (`RuntimeOptions`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/options.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/options.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -40,7 +40,7 @@ For ARC cycle reclamation, `with_cycle_collector(bool)` toggles Bacon & Rajan (2
 
 Embedders supply executable code through `with_binary(BinaryProgram)`, `with_binaries(...)`, `with_binary_bytes(&[u8])` (which deserializes `.slxb` bytes immediately and returns `RuntimeError::BinaryLoadError` on failure), or `with_binary_path(impl AsRef<Path>)` (deferred until `RuntimeContext::new`). Native extensions are attached either as Rust callbacks via `with_native_function(name, NativeFunction)` or as dynamic shared library paths via `with_native_library` / `with_native_libraries`. Guest CLI arguments are forwarded via `with_args`, and an optional entry symbol override is set via `with_entry_point` or `with_optional_entry_point`.
 
-When executing packaged containers (`.slxpac`, `.slxarc`, or `.slxb`), the host populates `with_container_kind`, `with_container_resource_root`, and `with_container_resources(count, total_bytes)`, which surface in VM metric IDs `36`–`41`. To resolve missing external dependencies at load time, embedders attach an `Arc<dyn ModuleSolver>` via `with_solver`. Finally, `with_output_sink(OutputSink)` installs an `OutputCallback` (`Arc<dyn Fn(&str, bool) + Send + Sync>`) that intercepts guest `print` and `println` streams for IDEs or DAP clients.
+When executing packaged containers (`"package"` for `.slxp`/`.slxpac`/`.slxarc`, `"binaries"` for `.slxb`, or `"source"` for `.slx`), the host populates `with_container_kind`, `with_container_resource_root`, and `with_container_resources(count, total_bytes)`, which surface in VM metric IDs `36`–`41` (and are forwarded to `SOLIX_CONTAINER_KIND` / `SOLIX_RESOURCE_ROOT` during `solix run`). To resolve missing external dependencies at load time, embedders attach an `Arc<dyn ModuleSolver>` via `with_solver`. Finally, `with_output_sink(OutputSink)` installs an `OutputCallback` (`Arc<dyn Fn(&str, bool) + Send + Sync>`) that intercepts guest `print` and `println` streams for IDEs or DAP clients.
 
 | Field | Type | Default | Builder Method(s) |
 | :--- | :--- | :--- | :--- |

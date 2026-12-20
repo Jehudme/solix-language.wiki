@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix User Guides Index
 
@@ -15,7 +15,7 @@ To keep each lesson concise and approachable, these guides intentionally avoid d
 | :--- | :--- | :--- | :--- |
 | 01 | [Installation](guide--01_installation) | Install via installers or Cargo & verify with `solix --version` | [CLI Dispatcher](spec--toolchain--cli--dispatcher) |
 | 02 | [CLI Overview](guide--02_cli_overview) | Everyday `solix` commands & starter flags | [Toolchain Architecture](architecture--toolchain) |
-| 03 | [Hello World Project](guide--03_hello_world) | Step-by-step first Solix app | [Solixlib Console](spec--solixlib--io--console) |
+| 03 | [Hello World Project](guide--03_hello_world) | Step-by-step first Solix app | [New Command](spec--toolchain--commands--new) |
 | 04 | [Variables & Types](guide--04_variables_and_types) | `const`, primitives, strings, tuples & arrays | [Language Types](spec--language--types) |
 | 05 | [Control Flow](guide--05_control_flow) | `if`/`else`, `switch`, `for`, `while`, `do..while` | [Control Flow Spec](spec--language--statements--control_flow--README) |
 | 06 | [Classes & OOP](guide--06_classes_and_oop) | Classes, inheritance, interfaces, enums & `::` vs `.` | [Declarations Spec](spec--language--statements--declarations--README) |

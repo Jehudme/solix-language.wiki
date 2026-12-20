@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/workflows/solix_setup.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/workflows/solix_setup.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Composite Setup Action (`solix-setup`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/actions/solix-setup/action.yml`](https://github.com/Jehudme/solix-language/blob/v3.9.0/.github/actions/solix-setup/action.yml) |
+| **Source Scope** | [`.github/actions/solix-setup/action.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.0/.github/actions/solix-setup/action.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -50,9 +50,7 @@ The composite action exposes ten optional string inputs and one output (`bundled
 
 ## Failure Modes & Operational Boundaries
 
-Because `rust-cache` and `actions/cache` evaluate `if:` conditions on string equality (`== 'true'` or `!= ''`), callers must pass string-encoded booleans (`"true"` / `"false"`) for `enable-rust`, `enable-rust-cache`, `enable-python`, `enable-node`, and `restore-bundled-libs`. Passing an invalid `rust-components` or `rust-targets` value fails the `dtolnay/rust-toolchain` step immediately.
-
-When `restore-bundled-libs` misses the cache (`bundled-libs-cache-hit != 'true'`), `solix-setup` does not build the libraries itself; downstream steps in [CI](spec--cicd--workflows--ci), [Dev Release](spec--cicd--workflows--dev_release), and [Production Release](spec--cicd--workflows--production_release) inspect `steps.setup.outputs.bundled-libs-cache-hit` and invoke [Library Builder](spec--cicd--publishing--library_builder) (`scripts/release/build_default_libraries.py`) before recompiling `solix`.
+Because `rust-cache` and `actions/cache` evaluate `if:` conditions on string equality (`== 'true'` or `!= ''`), callers must pass string-encoded booleans (`"true"` / `"false"`) for `enable-rust`, `enable-rust-cache`, `enable-python`, and `enable-node`. Passing an invalid `rust-components` or `rust-targets` value fails the `dtolnay/rust-toolchain` step immediately.
 
 ---
 
@@ -60,10 +58,9 @@ When `restore-bundled-libs` misses the cache (`bundled-libs-cache-hit != 'true'`
 
 ### Uses / Redirects To
 - [Workflows Index](spec--cicd--workflows--README) — Parent category index documenting how workflows share `solix-setup`.
-- [Library Builder](spec--cicd--publishing--library_builder) — Invoked by callers on `bundled-libs-cache-hit != 'true'` to populate `crates/solix-toolchain/assets/packages`.
 
 ### Used By / Referenced From
 - [Workflows Index](spec--cicd--workflows--README) — Lists `solix-setup` as the shared composite action.
 - [Continuous Integration Workflow (`ci.yml`)](spec--cicd--workflows--ci) — Uses `solix-setup` across `pr-risk-audit`, `lint-and-docs`, `test-matrix`, `coverage`, and `pr-benchmark`.
 - [Rolling Dev Pre-Release Workflow (`dev-release.yml`)](spec--cicd--workflows--dev_release) — Uses `solix-setup` with `llvm-tools-preview`, `ci-linux` shared cache, and `solix-bundled-dev-all`.
-- [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release) — Uses `solix-setup` across `prepare-release`, `build-vscode-extension`, `build-bundled-libs`, `benchmark-release`, `build-local-artifacts`, and `sync-wiki`.
+- [Production Release Workflow (`release.yml`)](spec--cicd--workflows--production_release) — Uses `solix-setup` in `prepare-release` and `sync-wiki`.

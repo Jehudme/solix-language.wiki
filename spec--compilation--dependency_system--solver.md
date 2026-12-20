@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/dependency_system/solver.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/dependency_system/solver.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Package Version Solver (`ModuleSolver`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/solver.rs), [`crates/solix-common/src/cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/cache.rs), [`crates/solix-toolchain/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-toolchain/src/solver.rs) |
+| **Source Scope** | [`crates/solix-common/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/solver.rs), [`crates/solix-common/src/cache.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/cache.rs), [`crates/solix-toolchain/src/solver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-toolchain/src/solver.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -94,4 +94,3 @@ If two different packages or incompatible major versions/digests become chain-vi
 ### Used By / Referenced From
 - [Dependency System Index](spec--compilation--dependency_system--README) — Indexes this specification as the authoritative solver contract.
 - [Dependency Resolution Phase](spec--compilation--pipeline--dependency_resolution) — Compiler Phase 1 caller that drives `ModuleSolver::resolve_by_sha256` across the dependency graph.
-- [Extern Import Statement](spec--language--statements--declarations--extern_import) — Relies on resolved external package namespaces and native libraries.

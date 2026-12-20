@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/guide/01_installation.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/guide/01_installation.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 01. Installation
 
@@ -57,14 +57,13 @@ Once installation completes, run `solix --version` to confirm the binary is avai
 
 ```bash
 solix --version
-solix install --bundled --force
 ```
 
 > [!NOTE]
-> For details on how the CLI routes subcommands and how `solixlib` is unpacked into your local package store, see the [CLI Dispatcher Spec](spec--toolchain--cli--dispatcher) and the [Bundled Bootstrap Spec](spec--toolchain--store--bundled_bootstrap). To install optional VS Code editor support, run `solix install --vscode` as documented in the [Install Command Spec](spec--toolchain--commands--install).
+> For details on how the CLI routes subcommands, see the [CLI Dispatcher Spec](spec--toolchain--cli--dispatcher) and the [Install Command Spec](spec--toolchain--commands--install).
 
 ---
 
 ## Next & Further Reading
 - Next Tutorial: [CLI Overview](guide--02_cli_overview)
-- Deep Reference: [CLI Dispatcher Spec](spec--toolchain--cli--dispatcher) · [Bundled Bootstrap Spec](spec--toolchain--store--bundled_bootstrap) · [Install Command Spec](spec--toolchain--commands--install)
+- Deep Reference: [CLI Dispatcher Spec](spec--toolchain--cli--dispatcher) · [Install Command Spec](spec--toolchain--commands--install)

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/compilation/diagnostics/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/compilation/diagnostics/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Compiler Diagnostics Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/diagnostics/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/diagnostics), [`crates/solix-common/src/diagnostics/`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/diagnostics) |
+| **Source Scope** | [`crates/solix-compilation/src/diagnostics/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/diagnostics), [`crates/solix-common/src/diagnostics/`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/diagnostics) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -29,7 +29,6 @@ Because the compilation pipeline is modular and supports both standard builds an
 | **`E0201`–`E0300`, `E0315`–`E0328`** | Semantic Binder (`BindingError`) | [Binder Errors](spec--compilation--diagnostics--binder_errors) |
 | **`E0301`–`E0314`, `E9001`** | Bytecode Emission & Custom Phases (`EmissionError`) | [Emission Errors](spec--compilation--diagnostics--emission_errors) |
 | **`E0401`–`E0405`** | Manifest YAML Schema (`ManifestError`) | [Manifest Errors](spec--compilation--project_config--manifest_errors) |
-| **`E0330`–`E0334`** | Solixlib Standard Library | [Stdlib Errors](spec--solixlib--errors--stdlib_errors) |
 | **`E0341`, `R0000`–`R0027`** | Runtime VM Traps & Cycle Collector | [Runtime Errors Index](spec--runtime--errors--README) |
 
 ---

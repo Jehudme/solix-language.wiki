@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/language/modifiers/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/language/modifiers/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Declaration & Member Modifiers Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/parser/statements/declarations.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/parser/statements/declarations.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-compilation/src/phases/binder/binder.rs), [`crates/solix-common/src/bytecode/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-common/src/bytecode/manifest.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/parser/statements/declarations.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/parser/statements/declarations.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-compilation/src/phases/binder/binder.rs), [`crates/solix-common/src/bytecode/manifest.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-common/src/bytecode/manifest.rs) |
 | **Last Verified** | `2026-12-04` |
 
 ## Summary
@@ -17,7 +17,7 @@ Solix governs encapsulation, storage duration, immutability, polymorphic dispatc
 This uniform prefix model separates syntactic parsing from target-specific and pairwise semantic validation cleanly. Each declaration kind enforces an exact allowlist of permitted modifiers (emitting `E0196`–`E0200`, `E0174`, `E0175`, `E0130`, `E0185`, or `E0275`–`E0281` on invalid placement), while semantic hierarchy checking rejects contradictory pairwise combinations (`E0274`) and invalid ownership constraints such as `weak` on non-reference fields (`E0229`).
 
 > [!IMPORTANT]
-> Destructors (`~ClassName()`) permit **zero modifiers** (`E0130` `InvalidDestructorModifier` on any modifier), and module directives (`package`, `import`, `alias`) reject all modifiers (`E0185`) except the single `extern` prefix on [`extern import`](spec--language--statements--declarations--extern_import).
+> Destructors (`~ClassName()`) permit **zero modifiers** (`E0130` `InvalidDestructorModifier` on any modifier), and module directives (`package`, `import`, `alias`) reject all modifiers (`E0185`).
 
 > [!NOTE]
 > **Compiler & Runtime Lowering:** Modifier allowlist enforcement and cross-package visibility auditing are detailed in the [Parser Pipeline Stage](spec--compilation--pipeline--parser), [Binder Type Hierarchy](spec--compilation--pipeline--binder--type_hierarchy), and [Visibility Audit](spec--compilation--pipeline--binder--visibility_audit). Static storage initialization, vtable dispatch, ARC weak-field nullification, AST inlining, and FFI dispatch are specified in [Static Layout](spec--compilation--pipeline--emitter--static_layout), [Objects & VTables](spec--runtime--execution--objects_and_vtables), [ARC Memory Management](spec--runtime--memory--arc), and [Native Registry](spec--runtime--execution--native_registry). For `manifest.yaml` dependency re-export visibility, see [Dependency Transitive Visibility](spec--compilation--project_config--visibility_rules).

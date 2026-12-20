@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/runtime/ffi/host_callbacks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/runtime/ffi/host_callbacks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native-to-Solix & VM-to-Native Host Callbacks
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/native/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/native/registry.rs), [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/crates/solix-runtime/src/vm/fast.rs), [`ffi/rust/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.9.0/ffi/rust/src/registry.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/native/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/native/registry.rs), [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-runtime/src/vm/fast.rs), [`crates/solix-ffi/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.0/crates/solix-ffi/src/registry.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -55,6 +55,7 @@ First-class stateless functions and lambdas are represented inside the VM as `Va
 - [FFI Index](spec--runtime--ffi--README) — Parent FFI specification index.
 - [ABI Contract](spec--runtime--ffi--abi_contract) — Defines `SolixCValue` (`TAG_FNPTR = 6`, `TAG_REF = 5`) and `SolixVmContext`.
 - [Native Registry](spec--runtime--execution--native_registry) — Stores `NativeCallback::Rust` and `NativeCallback::CAbi` entries.
+- [VM Built-in Intrinsics](spec--runtime--execution--builtins) — In-process `NativeCallback::Rust` built-ins including `__builtin_str_concat` and multi-operand `__builtin_str_concat_n`.
 - [Runtime Traps](spec--runtime--errors--runtime_traps) — Documents `R0015` (`NativeFunctionError`) raised on panics or `out_error`.
 
 ### Used By / Referenced From

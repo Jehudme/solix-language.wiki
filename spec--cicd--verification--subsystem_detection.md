@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.9.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.9.0/docs/spec/cicd/verification/subsystem_detection.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.10.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.0/docs/spec/cicd/verification/subsystem_detection.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Changed Subsystem Detector (`detect_changed_subsystems.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/detect_changed_subsystems.py) |
+| **Source Scope** | [`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/detect_changed_subsystems.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Changed Subsystem Detector ([`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.9.0/scripts/ci/detect_changed_subsystems.py)) is the path-gating front door for Solix's [CI Workflow](spec--cicd--workflows--ci). It inspects the set of files modified in a pull request or branch run and classifies them into coarse subsystem flags—`has_crates`, `has_libraries`, `has_vscode`, `has_docs`, `benchmarks_needed`, and `docs_only`—so downstream workflow jobs can skip expensive Rust compilation, standard library testing, VS Code packaging, and benchmark comparisons when a change only touches documentation.
+The Changed Subsystem Detector ([`scripts/ci/detect_changed_subsystems.py`](https://github.com/Jehudme/solix-language/blob/v3.10.0/scripts/ci/detect_changed_subsystems.py)) is the path-gating front door for Solix's [CI Workflow](spec--cicd--workflows--ci). It inspects the set of files modified in a pull request or branch run and classifies them into coarse subsystem flags—`has_crates`, `has_libraries`, `has_vscode`, `has_docs`, `benchmarks_needed`, and `docs_only`—so downstream workflow jobs can skip expensive Rust compilation, standard library testing, VS Code packaging, and benchmark comparisons when a change only touches documentation.
 
 By default, the detector compares `HEAD` against `origin/dev` via `git diff --name-only`, falling back cleanly when a three-dot diff is unavailable or accepting an explicit JSON file list via `--files-json`. When no changed files are detected (such as on scheduled runs or manual `workflow_dispatch` invocations), it fails open by enabling every build and test flag (`has_crates: True`, `has_libraries: True`, `has_vscode: True`, `has_docs: True`, `benchmarks_needed: True`, `docs_only: False`), ensuring manual or nightly runs always exercise the full suite.
 
@@ -56,7 +56,7 @@ The function `analyze_changed_subsystems` evaluates path prefixes and extensions
 | Output Key | Triggering Paths | Notes |
 | :--- | :--- | :--- |
 | `has_crates` | `crates/`, `Cargo.toml`, `Cargo.lock`, `ffi/`, or `has_other_code` | Also enabled when `scripts/` or `.github/` changes (`has_other_code`). |
-| `has_libraries` | `libraries/`, or `has_other_code` | Triggers standard library verification in [library_test_runner.md](spec--cicd--verification--library_test_runner). |
+| `has_libraries` | `libraries/`, or `has_other_code` | Legacy library-scope flag retained in subsystem output. |
 | `has_vscode` | `editors/vscode/`, or `has_other_code` | Triggers VS Code extension build and lint checks. |
 | `has_docs` | `docs/`, `*.md`, or `.github/ISSUE_TEMPLATE/` | Indicates documentation or issue-template modifications. |
 | `benchmarks_needed` | `crates/`, `Cargo.toml`, `Cargo.lock`, or `ffi/` | Strictly requires Rust/FFI source or Cargo manifest changes; `scripts/` or `.github/` alone do not set `benchmarks_needed`. |
@@ -76,7 +76,6 @@ Notice the intentional distinction between `has_crates` and `benchmarks_needed`:
 - [Verification Index](spec--cicd--verification--README) — Parent verification category overview indexing all CI gates.
 - [Code-to-Doc Sync & `GL-0011` Gate](spec--cicd--verification--doc_sync_gate) — Companion diff-inspection gate that validates `GL-0013` Trigger Matrix synchronization rather than job skipping.
 - [Non-Blocking CODEOWNERS Risk Auditor](spec--cicd--verification--pr_risk_audit) — Companion diff-inspection script that classifies sensitive paths and applies the `sensitive` label.
-- [Standard Library Test Runner](spec--cicd--verification--library_test_runner) — Downstream library test gate triggered when `has_libraries` is `true`.
 
 ### Used By / Referenced From
 - [Verification Index](spec--cicd--verification--README) — Lists the subsystem detector as the initial path-gating stage of CI verification.
