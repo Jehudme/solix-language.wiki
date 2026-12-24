@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/language/modifiers/public.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/language/modifiers/public.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Modifier: `public`
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass1_symbol_discovery.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/binder/passes/pass1_symbol_discovery.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/binder/binder.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/export_api.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/passes/pass1_symbol_discovery.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/passes/pass1_symbol_discovery.rs), [`crates/solix-compilation/src/phases/binder/binder.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/binder.rs), [`crates/solix-compilation/src/phases/export_api.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/export_api.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

@@ -1,4 +1,4 @@
-## Solix v3.10.1
+## Solix v3.11.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**
@@ -18,6 +18,7 @@
 * [12 native c](guide--12_native_c)
 * [13 multithreading](guide--13_multithreading)
 * [README](guide--README)
+* [attributes](guide--attributes)
 * [README](architecture--README)
 * [cicd](architecture--cicd)
 * [compilation](architecture--compilation)
@@ -70,6 +71,7 @@
     * [emission errors](spec--compilation--diagnostics--emission_errors)
     * [lexer errors](spec--compilation--diagnostics--lexer_errors)
     * [parser errors](spec--compilation--diagnostics--parser_errors)
+    * [warning codes](spec--compilation--diagnostics--warning_codes)
     * [README](spec--compilation--inputs--README)
     * [compilation options](spec--compilation--inputs--compilation_options)
     * [phase plugins](spec--compilation--inputs--phase_plugins)
@@ -122,6 +124,8 @@
     * [target kinds](spec--compilation--project_config--target_kinds)
     * [visibility rules](spec--compilation--project_config--visibility_rules)
   * [README](spec--language--README)
+    * [README](spec--language--attributes--README)
+    * [builtins](spec--language--attributes--builtins)
     * [README](spec--language--expressions--README)
     * [array access](spec--language--expressions--array_access)
     * [array creation](spec--language--expressions--array_creation)

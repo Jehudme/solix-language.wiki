@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/errors/cycle_config.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/errors/cycle_config.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Cycle Collector Configuration Diagnostic (`E0341`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/commands/run.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src/commands/run.rs), [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/options.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/commands/run.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-toolchain/src/commands/run.rs), [`crates/solix-runtime/src/options.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/options.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

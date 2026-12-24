@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/pipeline/optimizer/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/optimizer/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Optimization Passes Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/optimizer/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/optimizer) |
-| **Last Verified** | `2026-12-20` |
+| **Source Scope** | [`crates/solix-compilation/src/phases/optimizer/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/optimizer) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
@@ -26,11 +26,11 @@ Pass activation and aggressiveness are governed by `CompilationOptions::optimiza
 | Pass | Phase Stage | Target |
 | :--- | :--- | :--- |
 | [Generic Blueprint Monomorphizer](spec--compilation--pipeline--optimizer--monomorphizer) | Binder (`GenericBlueprintRegistry`) | Specializes generic classes on demand and enforces `E0216`, `E0297`, and `E0318` |
-| [AST Function & Method Inliner](spec--compilation--pipeline--optimizer--ast_inliner) | Pre-Emission AST (`AstInlinerPhase`) | Expands eligible bodies up to `CompilationOptions::inline_threshold` and preserves typed expression spans on guard-return ternaries |
+| [AST Function & Method Inliner](spec--compilation--pipeline--optimizer--ast_inliner) | Pre-Emission AST (`AstInlinerPhase`) | Expands eligible bodies up to `CompilationOptions::inline_threshold`, preserves typed expression spans on guard-return ternaries, and logs inline decisions via `tracing` |
 | [ARC Escape Analysis & Scalar Replacement](spec--compilation--pipeline--optimizer--escape_analysis) | Post-Emission Bytecode (`escape_analysis.rs`) | Performs `NoEscape` SRA on `POD` aggregates and elides paired `IncRef`/`DecRef` ops |
 | [Bytecode Peephole Optimizer](spec--compilation--pipeline--optimizer--bytecode_optimizer) | Post-Emission Bytecode (`BytecodeOptimizerPhase`) | Executes post-link inlining (including `Throw`-safe callees), SROA, RLE with register promotion, dead-register-def elimination, CFG unreachable-block stripping, copy propagation, superinstruction fusion, `ModI32Imm`, and leaf inlining |
 | [Loop Invariant Motion & Scalar Loop Specialization](spec--compilation--pipeline--optimizer--loop_optimization) | Post-Emission Bytecode (`bytecode_optimizer.rs`) | Rotates loops, hoists invariants, marks array fills, and flattens additive recursion |
-| [AST & Bytecode Dead Code Elimination](spec--compilation--pipeline--optimizer--dead_code_elimination) | Pre-Emission & Static Linker (`ast_dce.rs`, `reachability.rs`) | Enforces `E0310` entrypoints and prunes unreachable declarations and functions |
+| [AST & Bytecode Dead Code Elimination](spec--compilation--pipeline--optimizer--dead_code_elimination) | Pre-Emission & Static Linker (`ast_dce.rs`, `reachability.rs`) | Enforces `E0310` entrypoints, prunes unreachable declarations/functions, and remaps `AttributeMetadataTable` targets (`prune_dead_functions_post_opt`) |
 
 ---
 

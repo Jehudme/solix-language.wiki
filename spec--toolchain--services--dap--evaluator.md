@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/services/dap/evaluator.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/services/dap/evaluator.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Interactive Debug Expression Evaluator
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/evaluator.rs) |
+| **Source Scope** | [`crates/solix-dap/src/evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/evaluator.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-[`evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/evaluator.rs) provides a lightweight, side-effect-free expression evaluator (`evaluate_expression_in_frame`) used across three interactive debugging surfaces: DAP `Command::Evaluate` requests (Watch expressions, Debug Console, and Hover tooltips), conditional breakpoint guards, and logpoint message interpolation. Rather than invoking the full Solix compiler pipeline or mutating VM state, it parses and evaluates expressions directly against a paused `VirtualMachine` and target `frame_index`.
+[`evaluator.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/evaluator.rs) provides a lightweight, side-effect-free expression evaluator (`evaluate_expression_in_frame`) used across three interactive debugging surfaces: DAP `Command::Evaluate` requests (Watch expressions, Debug Console, and Hover tooltips), conditional breakpoint guards, and logpoint message interpolation. Rather than invoking the full Solix compiler pipeline or mutating VM state, it parses and evaluates expressions directly against a paused `VirtualMachine` and target `frame_index`.
 
 The evaluator supports boolean, `null`, `i32`, `i64` (including `L`/`l`-suffixed integers), and `f64` literals, short-circuiting logical operators (`||`, `&&`), relational comparisons, wrapping integer and floating-point arithmetic, unary negation (`!`, `-`), chained field access (`.`), array indexing (`[...]`), raw register lookups (`r0`, `r1`, ...), local variable lookups, and `static_<index>` global slots. Numeric operands are automatically widened along `I32 -> I64 -> F64` during comparisons and arithmetic.
 
@@ -42,7 +42,7 @@ Operators are resolved from lowest to highest precedence:
 
 ## DAP `Evaluate` Integration
 
-When `Command::Evaluate` arrives in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-dap/src/server.rs), the server evaluates `evaluate_arguments.expression` against `evaluate_arguments.frame_id.unwrap_or(0) as usize`. On error, it replies with `request.error(&error_string)`. On success, if the resulting `Value` is a non-null `Value::Ref(object_address)`, the server inspects `vm_ref.heap.read_header(object_address)` and allocates a child `VariableScopeType::ArrayElements` or `VariableScopeType::ObjectFields` handle in `reference_manager` ([state.md](spec--toolchain--services--dap--state)), returning the formatted value string via `format_runtime_value_with_vm`, its `type_name()`, and the `variables_reference` handle for expandable Watch/Hover trees.
+When `Command::Evaluate` arrives in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/server.rs), the server evaluates `evaluate_arguments.expression` against `evaluate_arguments.frame_id.unwrap_or(0) as usize`. On error, it replies with `request.error(&error_string)`. On success, if the resulting `Value` is a non-null `Value::Ref(object_address)`, the server inspects `vm_ref.heap.read_header(object_address)` and allocates a child `VariableScopeType::ArrayElements` or `VariableScopeType::ObjectFields` handle in `reference_manager` ([state.md](spec--toolchain--services--dap--state)), returning the formatted value string via `format_runtime_value_with_vm`, its `type_name()`, and the `variables_reference` handle for expandable Watch/Hover trees.
 
 ---
 

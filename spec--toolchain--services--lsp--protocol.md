@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/services/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/services/lsp/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # LSP Server Protocol & Lifecycle (`server.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-lsp/src/server.rs), [`crates/solix-lsp/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-lsp/src/lib.rs) |
-| **Last Verified** | `2026-12-05` |
+| **Source Scope** | [`crates/solix-lsp/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-lsp/src/server.rs), [`crates/solix-lsp/src/lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-lsp/src/lib.rs) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
-The `SolixLanguageServer` backend implements the Language Server Protocol 3.17 `LanguageServer` trait via `tower-lsp`, acting as the asynchronous JSON-RPC dispatcher between editor clients and the compiler-backed `WorkspaceManager`. Designed with `#![forbid(unsafe_code)]`, the server exposes two entrypoints in [`lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-lsp/src/lib.rs): `run_stdio_server`, which binds `tokio::io::stdin()` and `tokio::io::stdout()` for production CLI execution under [`solix lsp`](spec--toolchain--commands--lsp), and `build_lsp_service`, which constructs an in-memory `(LspService<SolixLanguageServer>, ClientSocket)` pair for zero-process integration testing.
+The `SolixLanguageServer` backend implements the Language Server Protocol 3.17 `LanguageServer` trait via `tower-lsp`, acting as the asynchronous JSON-RPC dispatcher between editor clients and the compiler-backed `WorkspaceManager`. Designed with `#![forbid(unsafe_code)]`, the server exposes two entrypoints in [`lib.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-lsp/src/lib.rs): `run_stdio_server`, which binds `tokio::io::stdin()` and `tokio::io::stdout()` for production CLI execution under [`solix lsp`](spec--toolchain--commands--lsp), and `build_lsp_service`, which constructs an in-memory `(LspService<SolixLanguageServer>, ClientSocket)` pair for zero-process integration testing.
 
 During session startup, `initialize` negotiates the full `ServerCapabilities` matrix—registering full-document text synchronization, completion and signature-help trigger characters, on-type formatting triggers, semantic token legends, and all navigation, hierarchy, and refactoring providers. Once initialized, document mutations (`didOpen`, `didChange`, `didSave`, `didClose`) manage an in-memory overlay and a per-URI debounce map (`debounce_tasks`) so rapid keystrokes update live text immediately without blocking the async runtime, while heavy compilation runs on Tokio's blocking thread pool and pushes results via `textDocument/publishDiagnostics`.
 
@@ -59,7 +59,7 @@ Three handlers perform additional protocol adaptation in `server.rs` before retu
 ### Uses / Redirects To
 - [LSP Index](spec--toolchain--services--lsp--README) — Parent category index listing all `solix-lsp` capability specifications.
 - [Workspace & Manifest Resolution](spec--toolchain--services--lsp--workspace) — Defines `WorkspaceManager`, `get_live_snapshot`, `get_snapshot`, and the compilation pipeline invoked during document lifecycle events.
-- [Diagnostic Mapping & Doc Anchors](spec--toolchain--services--lsp--diagnostics) — Defines the `Diagnostic` structures published by `did_open`, `did_change`, `did_save`, and `did_change_watched_files`.
+- [Diagnostic Mapping & Doc Anchors](spec--toolchain--services--lsp--diagnostics) — Defines the `Diagnostic` structures (including `compilation_warning_to_lsp` for `W01xx`–`W04xx`) published by `did_open`, `did_change`, `did_save`, and `did_change_watched_files`.
 - [Semantic Syntax Highlighting](spec--toolchain--services--lsp--semantic_tokens) — Provides `semantic_tokens_legend()` registered during `initialize` and handles `semanticTokens/full` and `semanticTokens/range`.
 
 ### Used By / Referenced From

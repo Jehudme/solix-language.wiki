@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/ffi/c_sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/ffi/c_sdk.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # C/C++ FFI SDK (`solix::ffi` / `solix_ffi.h`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.10.1/ffi/c/include/solix_ffi.h), [`ffi/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.10.1/ffi/c/CMakeLists.txt), [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/native/ffi.rs) |
+| **Source Scope** | [`ffi/c/include/solix_ffi.h`](https://github.com/Jehudme/solix-language/blob/v3.11.0/ffi/c/include/solix_ffi.h), [`ffi/c/CMakeLists.txt`](https://github.com/Jehudme/solix-language/blob/v3.11.0/ffi/c/CMakeLists.txt), [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/native/ffi.rs) |
 | **Last Verified** | `2026-12-05` |
 
 ## Summary

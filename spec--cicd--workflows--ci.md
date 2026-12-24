@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/workflows/ci.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/workflows/ci.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Continuous Integration Workflow (`ci.yml`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`.github/workflows/ci.yml`](https://github.com/Jehudme/solix-language/blob/v3.10.1/.github/workflows/ci.yml) |
+| **Source Scope** | [`.github/workflows/ci.yml`](https://github.com/Jehudme/solix-language/blob/v3.11.0/.github/workflows/ci.yml) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -19,7 +19,7 @@ Security and least-privilege isolation shape the workflow's permission and check
 When a pull request originates from an external fork, GitHub Actions restricts `GITHUB_TOKEN` to read-only permissions, preventing `ci.yml` from posting PR comments or applying labels directly without exposing `pull_request_target`.
 
 > [!IMPORTANT]
-> Third-party actions in `ci.yml` **MUST** pin full 40-character commit SHAs alongside `# vX.Y.Z` comments, enforced by `zizmor` in the `security-audit` job and by [PR & Release Governance (`GL-0014`)](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guidelines/pr-and-release-governance.md).
+> Third-party actions in `ci.yml` **MUST** pin full 40-character commit SHAs alongside `# vX.Y.Z` comments, enforced by `zizmor` in the `security-audit` job and by [PR & Release Governance (`GL-0014`)](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guidelines/pr-and-release-governance.md).
 
 ## Triggers, Concurrency & Permissions
 

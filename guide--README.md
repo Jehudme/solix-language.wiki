@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guide/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Solix User Guides Index
 
@@ -26,6 +26,7 @@ To keep each lesson concise and approachable, these guides intentionally avoid d
 | 11 | [Native Extensions in Rust](guide--11_native_rust) | Authoring a native library with `solix-ffi` | [Rust FFI SDK](spec--runtime--ffi--rust_sdk) |
 | 12 | [Native Extensions in C](guide--12_native_c) | Authoring a native library with `solix_ffi.h` | [C FFI SDK](spec--runtime--ffi--c_sdk) |
 | 13 | [Multithreading & Cancellation](guide--13_multithreading) | `solix.core.Thread`, `start()` vs `run()`, RAII cleanup, and two-stage cancellation | [Runtime Traps](spec--runtime--errors--runtime_traps) |
+| 14 | [Attributes](guide--attributes) | Built-in annotations, custom & generic attributes, `@Conditional`, and `@EntryPoint` reflection | [Attributes Spec](spec--language--attributes--README) |
 
 ## Next & Further Reading
 - [Master Documentation Hub](Home)

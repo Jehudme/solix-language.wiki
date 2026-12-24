@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/verification/governance_tests.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/verification/governance_tests.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Governance & Docs Unit Tests (`test_governance_and_docs.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/tests/test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/tests/test_governance_and_docs.py) |
+| **Source Scope** | [`scripts/tests/test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/tests/test_governance_and_docs.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The governance and documentation unit test suite acts as the automated regression harness for Solix's CI, release-engineering, packaging, documentation parity, and benchmarking scripts. Because repository governance relies on standalone Python tooling in `scripts/` rather than compiled Rust crates, [`test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/tests/test_governance_and_docs.py) ensures that changes to verification scripts, GitHub Actions workflows, or documentation generators cannot silently weaken security checks, break version synchronization, or introduce false negatives in parity gates.
+The governance and documentation unit test suite acts as the automated regression harness for Solix's CI, release-engineering, packaging, documentation parity, and benchmarking scripts. Because repository governance relies on standalone Python tooling in `scripts/` rather than compiled Rust crates, [`test_governance_and_docs.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/tests/test_governance_and_docs.py) ensures that changes to verification scripts, GitHub Actions workflows, or documentation generators cannot silently weaken security checks, break version synchronization, or introduce false negatives in parity gates.
 
 Running under Python's standard `unittest` framework, the suite imports modules directly from `scripts/ci/`, `scripts/docs/`, `scripts/release/`, `scripts/bench/`, and `crates/solix-toolchain/assets/scripts/`. It exercises both live repository state (confirming zero documentation parity errors, valid workflow YAML syntax, and emoji-free scripts) and isolated synthetic temporary workspaces (verifying that negative cases such as ZIP-Slip path traversal, missing CLI flags, or stale error codes are reliably rejected).
 

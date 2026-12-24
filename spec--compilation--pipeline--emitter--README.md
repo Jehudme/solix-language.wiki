@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
@@ -35,8 +35,8 @@ Cross-cutting runtime guarantees are woven directly into the emission pass rathe
 | [ARC Insertion](spec--compilation--pipeline--emitter--arc_insertion) | Deterministic `IncRef` / `DecRef` placement across assignments, overwrites, block-expression ownership transfers, and scope exits |
 | [Exception Tables](spec--compilation--pipeline--emitter--exception_tables) | Sorted `[try_start, try_end) -> handler_pc` `ExceptionHandlerEntry` emission |
 | [External Mangler](spec--compilation--pipeline--emitter--external_mangler) | `<pkg>#<sha256_16>` content-addressed symbol mangling for dynamic dependencies |
-| [Static Linker](spec--compilation--pipeline--emitter--static_linker) | Reachability pruning and standalone static dependency merging into unified `.slxb` modules |
-| [API Export](spec--compilation--pipeline--emitter--api_export) | Section 6 `ExportManifest` population and Section 7 compressed `ProgramAst` (`SLXAST01`) serialization |
+| [Static Linker](spec--compilation--pipeline--emitter--static_linker) | Reachability pruning, standalone static dependency merging, `tracing::debug!` pruning metrics, and `AttributeMetadataTable` target relocation into unified `.slxb` v1.3 modules |
+| [API Export](spec--compilation--pipeline--emitter--api_export) | Section 6 `ExportManifest` (including `attributes`), Section 7 compressed `ProgramAst` (`SLXAST01`), and Section 8 `AttributeMetadataTable` serialization |
 
 ---
 

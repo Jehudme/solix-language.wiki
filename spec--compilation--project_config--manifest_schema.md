@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/project_config/manifest_schema.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/project_config/manifest_schema.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Project Manifest Schema (`manifest.yaml`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/project.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-common/src/project.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/project.rs) |
+| **Last Verified** | `2026-12-24` |
 
 ## Summary
 
@@ -41,7 +41,9 @@ The `supported_platforms:` root key stores a list of verified platform identifie
 
 ## Profile-Scoped Hooks, Dependencies, and Natives
 
-Each entry under `profiles.<name>` deserializes into `ProfileConfig` (`#[serde(deny_unknown_fields)]`). Alongside compilation flags (`entrypoint`, `kind`, `embed_ast`, `strip_dead_code`, `optimization_level` aliased as `opt_level`, `inline_threshold`, `debug_symbols`, `static`, `emit_disassembly`, `jit_mode`, `verify_checksum`, `sources`, and `platforms`), a profile declares lifecycle hooks, Solix package dependencies, and native subprojects.
+Each entry under `profiles.<name>` deserializes into `ProfileConfig` (`#[serde(deny_unknown_fields)]`). Alongside compilation flags (`entrypoint`, `kind`, `embed_ast`, `strip_dead_code`, `optimization_level` aliased as `opt_level`, `inline_threshold`, `debug_symbols`, `static`, `emit_disassembly`, `jit_mode`, `verify_checksum`, `flags`, `log_level`, `log_output` aliased as `log_file`, `log_format`, `deny_warnings`, `sources`, and `platforms`), a profile declares lifecycle hooks, Solix package dependencies, and native subprojects.
+
+Compilation flags listed in `profiles.<name>.flags:` (`Vec<String>`) activate [`@Conditional`](spec--language--attributes--builtins) declarations and can be extended via repeatable `-D` / `--flag <NAME>` CLI options; Solix also automatically injects `__<PROFILE>_PROFILE` (for example `__DEBUG_PROFILE` or `__RELEASE_PROFILE`). Setting `log_format` to `text` or `json` writes the structured compilation log alongside console output when `log_output` / `log_file` is configured.
 
 Lifecycle hooks are declared via `pre_compile:` and `post_compile:`, both typed as `Vec<String>`. Commands listed in `pre_compile:` execute sequentially before native subproject builds and Solix compilation begin, while commands listed in `post_compile:` execute sequentially after `.slxp` archive packaging completes.
 

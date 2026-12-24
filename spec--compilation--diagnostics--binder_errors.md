@@ -1,14 +1,14 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/diagnostics/binder_errors.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
-# Semantic Binder Diagnostics (`E0201`–`E0299`, `E0315`–`E0328`)
+# Semantic Binder Diagnostics (`E0201`–`E0299`, `E0315`–`E0329`, `E0340`–`E0353`)
 
 | Field | Value |
 | :--- | :--- |
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/diagnostics/binding.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/diagnostics/binding.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-compilation/src/diagnostics/binding.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/diagnostics/binding.rs) |
+| **Last Verified** | `2026-12-24` |
 
 ## Summary
 
@@ -299,6 +299,27 @@ try {
 ```
 
 **Fix:** Catch `solix.core.ThreadInterruptedException` for cooperative Stage 1 cleanup instead of `ThreadAbortError`.
+
+### 8. Attribute Annotations & Entry Point Validation (`E0340`–`E0353`)
+
+| Code | `BindingError` Variant | Phase / Pass | Trigger Summary |
+| :--- | :--- | :--- | :--- |
+| **`E0340`** | `NotAnAttribute` | Post-Pass (`attributes.rs`) | Annotation target class does not extend `solix.core.Attribute`. |
+| **`E0341`** | `AttributeMustBeAbstract` | Post-Pass (`attributes.rs`) | Subclass of `Attribute` is missing the `abstract` modifier. |
+| **`E0342`** | `InvalidAttributeTarget` | Post-Pass (`attributes.rs`) | Annotation violates `@Target` constraints on the declaration kind. |
+| **`E0343`** | `DuplicateAttribute` | Post-Pass (`attributes.rs`) | Attribute with `max == 1` applied more than once to the same declaration. |
+| **`E0344`** | `UnknownAttributeArgument` | Post-Pass (`attributes.rs`) | Named, excess, or duplicate argument does not match any attribute field. |
+| **`E0345`** | `MissingAttributeArgument` | Post-Pass (`attributes.rs`) | Required attribute field (no default value) was omitted. |
+| **`E0346`** | `NonConstantAttributeArg` | Post-Pass (`attributes.rs`) | Attribute argument or field default is not a compile-time constant expression. |
+| **`E0347`** | `InvalidAttributeFieldType` | Post-Pass (`attributes.rs`) | Attribute field type is not constant-compatible (after generic substitution). |
+| **`E0348`** | `CyclicMetaAttribute` | Post-Pass (`attributes.rs`) | Cycle detected among meta-attributes on attribute classes. |
+| **`E0349`** | `ConflictingAttributes` | Post-Pass (`attributes.rs`) | Two attributes linked by `@ConflictsWith<T>` are applied together. |
+| **`E0350`** | `MissingRequiredAttribute` | Post-Pass (`attributes.rs`) | Attribute requires another attribute via `@Requires<T>` that is absent. |
+| **`E0351`** | `AttributeCountOutOfRange` | Post-Pass (`attributes.rs`) | Attribute occurrence count violates `@Repeatable(min, max)` bounds (`min > 0` or `max > 1`). |
+| **`E0352`** | `InvalidAttributeTypeArg` | Post-Pass (`attributes.rs`) | Invalid, missing, or conflicting generic type argument on an attribute. |
+| **`E0353`** | `InvalidEntryPointSignature` | Post-Pass (`attributes.rs`) | `@EntryPoint` method is non-public, non-static (in a class), or has invalid return/parameter types. |
+
+See [Attribute Annotations](spec--language--attributes--README) and [Built-in Attributes](spec--language--attributes--builtins) for full rules and examples.
 
 ---
 

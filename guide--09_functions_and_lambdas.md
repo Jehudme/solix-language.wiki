@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guide/09_functions_and_lambdas.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guide/09_functions_and_lambdas.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # 09. Functions, Function Pointers & Lambdas
 
@@ -11,9 +11,9 @@ In Solix, every function lives inside a `class` declaration as either an instanc
 
 Using explicit function-pointer types keeps higher-order helpers statically type-checked at compile time while compiling down to direct VM call targets. You can review the exact signature grammar and ABI representation in the [Function Pointer Specification](spec--language--expressions--function_pointer).
 
-## 2. Capture Closures (`[captures](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guide/params) => expr` & `{ ... }` Blocks)
+## 2. Capture Closures (`[captures](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guide/params) => expr` & `{ ... }` Blocks)
 
-When behavior depends on local state from an enclosing scope, Solix provides lambda expressions written as `[captures](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guide/params) => expr` for concise expressions or `[captures](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/guide/params) => { ... }` for multi-statement block bodies. Listing `bonus` inside `[bonus]` makes the captured outer variable explicit at the call site and ensures ARC safely retains any captured heap references.
+When behavior depends on local state from an enclosing scope, Solix provides lambda expressions written as `[captures](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guide/params) => expr` for concise expressions or `[captures](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guide/params) => { ... }` for multi-statement block bodies. Listing `bonus` inside `[bonus]` makes the captured outer variable explicit at the call site and ensures ARC safely retains any captured heap references.
 
 Because any lambda with matching parameter and return types is assignable to a function-pointer type, `Main::apply_fn` accepts `Main::triple_value`, an expression lambda, and a multi-statement `{ ... }` block lambda uniformly:
 

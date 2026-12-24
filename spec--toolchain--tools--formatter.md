@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/tools/formatter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/tools/formatter.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Source Formatter Engine
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-toolchain/src/commands/fmt.rs) |
+| **Source Scope** | [`crates/solix-lsp/src/formatter.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-lsp/src/formatter.rs), [`crates/solix-toolchain/src/commands/fmt.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-toolchain/src/commands/fmt.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

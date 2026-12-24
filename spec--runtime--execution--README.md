@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # VM Execution & JIT Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
@@ -29,9 +29,9 @@ When host or standard-library functions are invoked via `CallSymbol` or `CallNat
 | [Value Model](spec--runtime--execution--value_model) | Dual typed `Value` enum, 64-bit NaN-boxing, and 16-byte FFI tagged parts |
 | [Call Frames](spec--runtime--execution--call_frames) | 32-byte `CallFrame`, sliding register windows, tail calls, and cached `inst_ptr` |
 | [Objects & VTables](spec--runtime--execution--objects_and_vtables) | `ObjectInstance`, `ArrayInstance`, `TupleInstance`, `Closure`, `vtable`, and `itable` dispatch |
-| [Interpreter Dispatch](spec--runtime--execution--interpreter) | `run_fast_trap`, `run_fast_step`, `VmTrap` ABI, leaf inlining, and `MOD_MAGIC_TABLE` |
+| [Interpreter Dispatch](spec--runtime--execution--interpreter) | `run_fast_trap`, `run_fast_step`, `VmTrap` ABI, leaf inlining, `MOD_MAGIC_TABLE`, and `tracing` startup/shutdown logs |
 | [Inline Quickening](spec--runtime--execution--quickening) | In-place `CallSymbol`/`CallExtern`/`AllocObjectExtern` quickening and `MonomorphicCallSite` caches |
-| [Built-in Intrinsics](spec--runtime--execution--builtins) | Built-in VM helpers and runtime intrinsics |
+| [Built-in Intrinsics](spec--runtime--execution--builtins) | Built-in VM helpers, runtime intrinsics, and `RUNTIME` attribute reflection queries (`reflect_builtins.rs`) |
 | [Native Registry](spec--runtime--execution--native_registry) | Qualified, hashed, and unhashed native symbol resolution |
 | [Cranelift JIT](spec--runtime--execution--jit--README) | Tiered and eager native machine-code JIT engine |
 

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/toolchain/services/lsp/diagnostics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/services/lsp/diagnostics.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Diagnostic Mapping & Doc Anchors (`diagnostics.rs`)
 
@@ -7,8 +7,8 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-lsp/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-lsp/src/diagnostics.rs) |
-| **Last Verified** | `2026-12-03` |
+| **Source Scope** | [`crates/solix-lsp/src/diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-lsp/src/diagnostics.rs) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
@@ -62,6 +62,7 @@ After parsing and binding complete in `WorkspaceManager::analyze_document`, two 
 - [Lexer Errors](spec--compilation--diagnostics--lexer_errors) — Anchor target for `E00xx` lexical diagnostics.
 - [Parser Errors](spec--compilation--diagnostics--parser_errors) — Anchor target for `E01xx` syntax diagnostics.
 - [Binder Errors](spec--compilation--diagnostics--binder_errors) — Anchor target for `E02xx` and `E0315`–`E0328` semantic diagnostics.
+- [Warning Codes](spec--compilation--diagnostics--warning_codes) — Maps non-fatal `W01xx`–`W04xx` warnings via `compilation_warning_to_lsp` (`DiagnosticSeverity::WARNING`).
 - [Emission Errors](spec--compilation--diagnostics--emission_errors) — Anchor target for `E0301`–`E0314` and `E9001` codegen diagnostics.
 - [Manifest Errors](spec--compilation--project_config--manifest_errors) — Anchor target for `E04xx` manifest diagnostics.
 - [Cycle Config](spec--runtime--errors--cycle_config) — Anchor target for `E0341` cycle-collector configuration diagnostics.

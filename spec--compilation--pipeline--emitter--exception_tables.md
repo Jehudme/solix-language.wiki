@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/compilation/pipeline/emitter/exception_tables.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/emitter/exception_tables.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Zero-Cost Exception Handler Tables (`exceptions.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/exceptions.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter/exceptions.rs), [`crates/solix-common/src/bytecode/function.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/function.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/exceptions.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/exceptions.rs), [`crates/solix-common/src/bytecode/function.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode/function.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-Solix implements structured exception handling (`try` / `catch` / `finally` and `throw`) using zero-cost sidecar handler tables rather than runtime try-frame push/pop instructions. Entering a protected `try` block emits zero setup opcodes when no `finally` clause is present; instead, [`exceptions.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter/exceptions.rs) records half-open instruction program-counter intervals `[try_start_pc, try_end_pc)` in `CompiledFunction::exception_handlers` as [`ExceptionHandlerEntry`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/function.rs) descriptors.
+Solix implements structured exception handling (`try` / `catch` / `finally` and `throw`) using zero-cost sidecar handler tables rather than runtime try-frame push/pop instructions. Entering a protected `try` block emits zero setup opcodes when no `finally` clause is present; instead, [`exceptions.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/exceptions.rs) records half-open instruction program-counter intervals `[try_start_pc, try_end_pc)` in `CompiledFunction::exception_handlers` as [`ExceptionHandlerEntry`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode/function.rs) descriptors.
 
 By encoding exception dispatch metadata out-of-band alongside the instruction stream, normal non-throwing execution pays no runtime registration cost. When `OpCode::Throw` executes, the VM consults the sorted handler ranges, matches typed `catch` filters or catch-all `finally` unwind entries, releases any reference-counted registers that were live inside the aborted region (`try_ref_regs`), and transfers control directly to `handler_pc`.
 
@@ -21,7 +21,7 @@ By encoding exception dispatch metadata out-of-band alongside the instruction st
 
 ## `ExceptionHandlerEntry` Structure and PC Ranges
 
-Each entry in `CompiledFunction::exception_handlers` is an `ExceptionHandlerEntry` struct defined in [`crates/solix-common/src/bytecode/function.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/bytecode/function.rs). Its `try_start_pc` (`u32`) marks the inclusive bytecode instruction index where the protected region begins, and `try_end_pc` (`u32`) marks the exclusive instruction index immediately following the protected region. When a `catch` clause specifies a concrete exception class, `catch_type_symbol` (`Option<String>`) stores the normalized type symbol mangled through `Emitter::mangle_extern_class_symbol` so cross-package exception classes retain their `<pkg>#<sha256_16>::` identity; catch-all unwinding entries set `catch_type_symbol` to `None`.
+Each entry in `CompiledFunction::exception_handlers` is an `ExceptionHandlerEntry` struct defined in [`crates/solix-common/src/bytecode/function.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode/function.rs). Its `try_start_pc` (`u32`) marks the inclusive bytecode instruction index where the protected region begins, and `try_end_pc` (`u32`) marks the exclusive instruction index immediately following the protected region. When a `catch` clause specifies a concrete exception class, `catch_type_symbol` (`Option<String>`) stores the normalized type symbol mangled through `Emitter::mangle_extern_class_symbol` so cross-package exception classes retain their `<pkg>#<sha256_16>::` identity; catch-all unwinding entries set `catch_type_symbol` to `None`.
 
 Each entry also records `catch_reg` (`u16`), the virtual register allocated to receive the thrown exception object upon entering the handler; `handler_pc` (`u32`), the target instruction index of the `catch` or `finally` block; `finally_pc` (`Option<u32>`), the instruction index of the associated `finally` block if one exists; and `try_ref_regs` (`Vec<u16>`), the list of reference-counted registers allocated within the protected span so the runtime unwinder can emit deterministic RAII `DecRef` releases when unwinding out of the protected region.
 
@@ -45,7 +45,7 @@ To guarantee that `finally` executes even when an exception escapes without matc
 The emitter then patches `normal_jump` and all `catch_jumps` to `normal_target` (the start of the inline `finally` block) and lowers `finally_block` once. Immediately following the `finally` body, it emits a conditional rethrow sequence using `pending_register`: `OpCode::JumpIfFalse` skips the rethrow when `pending_register` is `null` (normal fallthrough or handled `catch`), whereas a non-null pending exception executes `OpCode::Throw` on `pending_register` to resume stack unwinding toward enclosing handlers, after which `pending_register` is freed.
 
 > [!WARNING]
-> Early control-flow exits (`return`, `break`, or `continue`) inside a `try` or `catch` block do not reach the inline `finally` at the bottom of `emit_try_statement`. Instead, [`control_flow.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/emitter/control_flow.rs) invokes `emit_active_finally_blocks_up_to` to inline each active `finally` block from `self.finally_stack` before branching or returning.
+> Early control-flow exits (`return`, `break`, or `continue`) inside a `try` or `catch` block do not reach the inline `finally` at the bottom of `emit_try_statement`. Instead, [`control_flow.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/control_flow.rs) invokes `emit_active_finally_blocks_up_to` to inline each active `finally` block from `self.finally_stack` before branching or returning.
 
 ## Throwing Exceptions (`throw`)
 

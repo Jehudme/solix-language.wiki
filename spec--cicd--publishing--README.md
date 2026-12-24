@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/cicd/publishing/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/publishing/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Release & Publishing Scripts Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/release/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/release), [`scripts/docs/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/docs) |
+| **Source Scope** | [`scripts/release/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/release), [`scripts/docs/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/docs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Release & Publishing Scripts category specifies the deterministic Python automation under [`scripts/release/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/release) and [`scripts/docs/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/scripts/docs) that governs how Solix packages, versions, release notes, offline documentation portals, and GitHub Wiki mirrors are produced and synchronized. Rather than embedding complex version arithmetic, archive assembly, or HTML generation inside inline GitHub Actions YAML steps, Solix isolates each publishing concern into a standalone, testable CLI script that runs identically in CI workflows and local maintainer environments.
+The Release & Publishing Scripts category specifies the deterministic Python automation under [`scripts/release/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/release) and [`scripts/docs/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/docs) that governs how Solix packages, versions, release notes, offline documentation portals, and GitHub Wiki mirrors are produced and synchronized. Rather than embedding complex version arithmetic, archive assembly, or HTML generation inside inline GitHub Actions YAML steps, Solix isolates each publishing concern into a standalone, testable CLI script that runs identically in CI workflows and local maintainer environments.
 
 Across the integration and release lifecycle, these tools coordinate two distinct delivery tracks. On every verified push to `dev`, [Dev Pre-Release Notes Assembler (`assemble_dev_release_notes.py`)](spec--cicd--publishing--dev_release_notes) combines benchmark, coverage, and risk-audit telemetry into rolling nightly notes. When changes graduate from `dev` to `master`, [Release Train Automator (`prepare_release_train.py`)](spec--cicd--publishing--release_train) computes Conventional Commit SemVer bumps and synchronizes workspace, FFI, and VS Code versions.
 

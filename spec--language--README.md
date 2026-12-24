@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/language/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/language/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Language Specifications Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-common/src/tokens.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/tokens.rs), [`crates/solix-common/src/types.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-common/src/types.rs), [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/type_resolver.rs`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-compilation/src/phases/binder/type_resolver.rs) |
-| **Last Verified** | `2026-12-04` |
+| **Source Scope** | [`crates/solix-common/src/tokens.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/tokens.rs), [`crates/solix-common/src/types.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/types.rs), [`crates/solix-compilation/src/phases/lexing/lexer.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/lexing/lexer.rs), [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/binder/type_resolver.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/type_resolver.rs) |
+| **Last Verified** | `2026-12-24` |
 
 ## Summary
 
@@ -32,6 +32,7 @@ Solix designs its surface grammar around explicit compilation-unit boundaries, u
 | **Modifiers** | All `14` orthogonal visibility, storage, ARC ownership, polymorphic dispatch, inlining, and FFI qualifiers plus pairwise compatibility matrix | [modifiers/README.md](spec--language--modifiers--README) |
 | **Statements** | Expression statements, `14` top-level/member/local declaration forms, and `16` structured control-flow statements | [statements/README.md](spec--language--statements--README) |
 | **Expressions** | `15`-tier operator precedence table, primary expressions, casts, `instanceof`, `sizeof`, `default`, member/static calls, arrays, function pointers, and lambdas | [expressions/README.md](spec--language--expressions--README) |
+| **Attributes** | Declarative `@Attr(...)` metadata annotations, generic templates & marker bounds, meta-attributes (`@Retention`, `@Target`, `@Repeatable`, `@Requires<T>`, `@ConflictsWith<T>`), built-in hints/diagnostics, constant validation (`E0340`–`E0353`), and runtime reflection queries | [attributes/README.md](spec--language--attributes--README) |
 
 ---
 
@@ -44,6 +45,7 @@ Solix designs its surface grammar around explicit compilation-unit boundaries, u
 - [Modifiers Index](spec--language--modifiers--README) — Indexes all 14 orthogonal visibility, storage, ownership, dispatch, inlining, and FFI modifiers.
 - [Statements Index](spec--language--statements--README) — Indexes expression statements, declaration forms, and structured control-flow statements.
 - [Expressions Index](spec--language--expressions--README) — Indexes all 21 value-producing expression forms and the 15-tier operator precedence ladder.
+- [Attributes](spec--language--attributes--README) — Specifies declarative `@Attr(...)` annotations, `solix.core.Attribute`, generics, meta-attributes, built-ins, validation errors, and retention semantics.
 - [Language Architecture](architecture--language) — Provides the end-to-end architectural treatise connecting the language surface to compiler phases and VM execution.
 - [Compilation Pipeline Index](spec--compilation--pipeline--README) — Documents lexing, parsing, semantic binding, optimization, and bytecode emission internals.
 - [Runtime Specification Index](spec--runtime--README) — Documents VM execution, ISA opcodes, ARC heap management, unwinding, and runtime traps.
@@ -57,3 +59,4 @@ Solix designs its surface grammar around explicit compilation-unit boundaries, u
 - [Modifiers Index](spec--language--modifiers--README) — Serves as a child category under this language specification index.
 - [Statements Index](spec--language--statements--README) — Serves as a child category under this language specification index.
 - [Expressions Index](spec--language--expressions--README) — Serves as a child category under this language specification index.
+- [Attributes](spec--language--attributes--README) — Belongs to this category as the normative attribute annotation specification.

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.10.1** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.10.1/docs/spec/runtime/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/ffi/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native FFI Interoperability Index
 
@@ -7,8 +7,8 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-runtime/src/native), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/ffi), [`crates/solix-ffi/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/crates/solix-ffi), [`embed/c/`](https://github.com/Jehudme/solix-language/blob/v3.10.1/embed/c) |
-| **Last Verified** | `2026-12-14` |
+| **Source Scope** | [`crates/solix-runtime/src/native/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/native), [`ffi/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/ffi), [`crates/solix-ffi/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-ffi), [`embed/c/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/embed/c) |
+| **Last Verified** | `2026-12-23` |
 
 ## Summary
 
@@ -37,7 +37,7 @@ At load time, the runtime discovers platform-matched shared libraries packaged u
 ### Uses / Redirects To
 - [ABI Contract](spec--runtime--ffi--abi_contract) — Specifies the 16-byte `SolixCValue` tagged union, `SOLIX_VM_CONTEXT_MAGIC` validation, and `SolixVmContext` vtable layout shared by C and Rust.
 - [Native Library Loader](spec--runtime--ffi--native_loader) — Details dynamic `.so`/`.dylib`/`.dll` discovery, SHA-256 tamper verification, and `solix_register_natives` symbol binding.
-- [Host Callbacks](spec--runtime--ffi--host_callbacks) — Explains `invoke_c_native`, `std::panic::catch_unwind` unwinding guards, `out_error` propagation, and `Value::FnPtr` marshaling (with `sync_builtins` `FieldRepr::Bool` accepting JIT `Value::I32`/`Value::I64` booleans).
+- [Host Callbacks](spec--runtime--ffi--host_callbacks) — Explains `invoke_c_native`, `std::panic::catch_unwind` unwinding guards, `out_error` propagation, `Value::FnPtr` marshaling (with `sync_builtins` `FieldRepr::Bool` accepting JIT `Value::I32`/`Value::I64` booleans), and `reflect_builtins` (`__solix_reflect_*` attribute queries).
 - [C/C++ FFI SDK](spec--runtime--ffi--c_sdk) — Documents `solix_ffi.h` constructors, registration macros, CMake integration, and all 29 exported `solix_vm_*` runtime bridge helpers.
 - [Rust FFI SDK](spec--runtime--ffi--rust_sdk) — Covers the `solix-ffi` crate's safe wrappers, `SolixVmContext::validate`, `invoke_caught`, and `solix_export!` trampoline generation.
 - [C/C++ Embedding Library](spec--runtime--ffi--c_embedding) — Documents `solix_embed.h`, opaque `SolixCompiler*`/`SolixVm*` handles, and panic-safe C/C++ embedding.
