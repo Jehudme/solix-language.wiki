@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/optimizer/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/pipeline/optimizer/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Optimization Passes Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/optimizer/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/optimizer) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/optimizer/`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/optimizer) |
 | **Last Verified** | `2026-12-23` |
 
 ## Summary
@@ -40,7 +40,7 @@ Pass activation and aggressiveness are governed by `CompilationOptions::optimiza
 - [Generic Blueprint Monomorphizer (`monomorphizer.rs`)](spec--compilation--pipeline--optimizer--monomorphizer) — Specifies on-demand generic class specialization, name mangling, bounds checking, and depth enforcement (`E0318`).
 - [AST Function & Method Inliner (`ast_inliner.rs`)](spec--compilation--pipeline--optimizer--ast_inliner) — Specifies pre-emission AST inlining eligibility, guard-return flattening, `inline_threshold`, and `MAX_INLINE_DEPTH` bounds.
 - [ARC Escape Analysis (`escape_analysis.rs`)](spec--compilation--pipeline--optimizer--escape_analysis) — Specifies `EscapeCategory` classification, scalar replacement of non-escaping `POD` objects, and ARC elision.
-- [Bytecode Peephole Optimizer (`bytecode_optimizer.rs`)](spec--compilation--pipeline--optimizer--bytecode_optimizer) — Specifies convergent peephole optimization, superinstruction fusion, leaf inlining, and tail-call lowering.
+- [Bytecode Peephole Optimizer (`bytecode_optimizer.rs`)](spec--compilation--pipeline--optimizer--bytecode_optimizer) — Specifies convergent peephole optimization, superinstruction fusion, leaf inlining, tail-call lowering, and `old_pc_to_new_pc` remapping of `CompiledFunction::block_ranges` (refreshing Section 8 `AttributeTargetKind::Block` PC bounds).
 - [Loop Invariant Motion & Scalar Loop Specialization](spec--compilation--pipeline--optimizer--loop_optimization) — Specifies loop rotation, loop-invariant constant hoisting, `ForLoopI32` array-fill marking, and additive recursion lowering.
 - [AST & Bytecode Dead Code Elimination (`ast_dce.rs`, `reachability.rs`)](spec--compilation--pipeline--optimizer--dead_code_elimination) — Specifies entrypoint validation (`E0310`), AST reachability pruning, and static-linker bytecode compaction.
 - [Optimization Presets](spec--compilation--project_config--optimization_presets) — Defines how optimization levels `0..=3` derive `inline_threshold` and `bytecode_optimization`.

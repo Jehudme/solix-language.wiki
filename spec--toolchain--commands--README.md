@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/toolchain/commands/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # CLI Subcommands Reference Index
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-toolchain/src/cli.rs) |
+| **Source Scope** | [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-toolchain/src/cli.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `solix` command-line interface is the unified developer entrypoint for scaffolding Solix projects, managing local dependencies, type-checking source trees, compiling bytecode binaries, packaging multi-platform archives, executing programs on the virtual machine, and hosting IDE language and debug servers. Rather than splitting responsibilities across separate wrapper scripts or auxiliary binaries, all 20 subcommands are defined declaratively in `enum Commands` inside [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-toolchain/src/cli.rs) using `clap` derive parsers and dispatched from a single Rust executable.
+The `solix` command-line interface is the unified developer entrypoint for scaffolding Solix projects, managing local dependencies, type-checking source trees, compiling bytecode binaries, packaging multi-platform archives, executing programs on the virtual machine, and hosting IDE language and debug servers. Rather than splitting responsibilities across separate wrapper scripts or auxiliary binaries, all 20 subcommands are defined declaratively in `enum Commands` inside [`crates/solix-toolchain/src/cli.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-toolchain/src/cli.rs) using `clap` derive parsers and dispatched from a single Rust executable.
 
 Every subcommand shares a consistent operational model: project-oriented commands discover `manifest.yaml` (walking upward when needed while stopping at `.git` or home directory boundaries), resolve dependencies against the local package store under `~/.solix/packages/`, and delegate heavy lifting to the `solix-compilation` and `solix-runtime` workspace crates. For details on top-level binary invocation, `--version` metadata, and argument routing, consult the [CLI Dispatcher](spec--toolchain--cli--dispatcher) specification; for how local packages and caches are laid out on disk, see the [Package Store](spec--toolchain--store--package_store) specification.
 

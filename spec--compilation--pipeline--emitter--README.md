@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/pipeline/emitter/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Bytecode Emitter Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter) |
 | **Last Verified** | `2026-12-23` |
 
 ## Summary
@@ -45,7 +45,7 @@ Cross-cutting runtime guarantees are woven directly into the emission pass rathe
 ### Uses / Redirects To
 - [Bytecode Emitter Driver](spec--compilation--pipeline--emitter--bytecode_emitter) — Explains `emit_context` pass ordering, `Emitter<'ctx>` destination-driven expression lowering, and `BinaryProgram` construction.
 - [Closures Lowering](spec--compilation--pipeline--emitter--closures) — Specifies AST free-variable capture analysis, `@lambda_<id>` function synthesis, and `PackClosure` / `UnpackCaptures` emission.
-- [Control Flow Lowering](spec--compilation--pipeline--emitter--control_flow) — Details `LoopContext` tracking, signed 32-bit jump backpatching, `finally` inlining, and lexical ARC drops on `break`/`continue`/`return`.
+- [Control Flow Lowering](spec--compilation--pipeline--emitter--control_flow) — Details `LoopContext` tracking, signed 32-bit jump backpatching, `finally` inlining, lexical ARC drops on `break`/`continue`/`return`, and `BlockRangeEntry` recording for attributed `{ ... }` blocks (`block_index_by_span`).
 - [Object Model Lowering](spec--compilation--pipeline--emitter--object_model) — Documents `compile_class_layout`, vtable/itable generation, `FLAG_WEAK` field access, `AllocArray`, and `AllocTuple`.
 - [Static Layout](spec--compilation--pipeline--emitter--static_layout) — Describes deterministic static slot allocation and `@init` module initializer synthesis.
 - [Register Allocator](spec--compilation--pipeline--emitter--register_allocator) — Specifies lexical scope register binding, `BTreeSet` scratch recycling, and contiguous call window reservation.

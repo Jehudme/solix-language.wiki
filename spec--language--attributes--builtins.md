@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/language/attributes/builtins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/language/attributes/builtins.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Built-in Attributes
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/prelude.slx`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/prelude.slx), [`crates/solix-compilation/src/phases/binder/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/attributes.rs), [`crates/solix-compilation/src/phases/binder/conditional.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/conditional.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-compilation/src/phases/emitter/ast_dce.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/ast_dce.rs), [`crates/solix-compilation/src/phases/optimizer/ast_inliner.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/optimizer/ast_inliner.rs), [`crates/solix-compilation/src/phases/optimizer/bytecode_inliner.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/optimizer/bytecode_inliner.rs), [`crates/solix-compilation/src/phases/optimizer/bytecode_optimizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/optimizer/bytecode_optimizer.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/prelude.slx`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/prelude.slx), [`crates/solix-compilation/src/phases/binder/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/attributes.rs), [`crates/solix-compilation/src/phases/binder/conditional.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/conditional.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-compilation/src/phases/emitter/ast_dce.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter/ast_dce.rs), [`crates/solix-compilation/src/phases/optimizer/ast_inliner.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/optimizer/ast_inliner.rs), [`crates/solix-compilation/src/phases/optimizer/bytecode_inliner.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/optimizer/bytecode_inliner.rs), [`crates/solix-compilation/src/phases/optimizer/bytecode_optimizer.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/optimizer/bytecode_optimizer.rs) |
 | **Last Verified** | `2026-12-24` |
 
 ## Summary
@@ -23,7 +23,7 @@ All built-in attributes live in `solix.core` (automatically imported from `prelu
 | `@Repeatable` | `RUNTIME` *(default)* | `ANY` | `0..=1` | `min: int32 = 0`, `max: int32 = 1` |
 | `@Requires<T : Attribute>` | `RUNTIME` | `ANY` | `0..=-1` | *(type parameter `T` only)* |
 | `@ConflictsWith<T : Attribute>` | `RUNTIME` | `ANY` | `0..=-1` | *(type parameter `T` only)* |
-| `@Conditional` | `SOURCE` | `CLASS`, `INTERFACE`, `ENUM`, `FIELD`, `METHOD`, `CONSTRUCTOR` | `0..=-1` | `flag: string`, `enabled: bool = true` |
+| `@Conditional` | `SOURCE` | `CLASS`, `INTERFACE`, `ENUM`, `FIELD`, `METHOD`, `CONSTRUCTOR`, `BLOCK` | `0..=-1` | `flag: string`, `enabled: bool = true` |
 | `@Keep` | `CLASS` | `CLASS`, `INTERFACE`, `ENUM`, `FIELD`, `METHOD`, `CONSTRUCTOR` | `0..=1` | `reason: string = ""` |
 | `@Inline` | `CLASS` | `CLASS`, `METHOD` | `0..=1` | `mode: InlineMode = InlineMode::ON` |
 | `@Jit` | `CLASS` | `CLASS`, `METHOD` | `0..=1` | `mode: JitMode = JitMode::TIERED` |
@@ -61,7 +61,7 @@ Declares a symmetric mutual exclusion between this attribute and `T`. Applying b
 ## Compilation & Runtime Hints
 
 ### `@Conditional`
-Conditionally strips a declaration **before semantic binding** based on active compilation flags:
+Conditionally strips a declaration **or `{ ... }` block statement** before semantic binding based on active compilation flags:
 
 ```solix
 @Conditional("DEBUG")
@@ -71,6 +71,13 @@ public static void log_verbose(string msg) {
 
 @Conditional("DEBUG", enabled = false)
 public static void log_verbose(string msg) {
+}
+
+public static void run() {
+    @Conditional("DEBUG") {
+        string report = "diagnostics";
+        print(report);
+    }
 }
 ```
 
@@ -120,7 +127,7 @@ Emits warning **`W0501`** (`unused_must_use_result`) when the return value of a 
 Emits warning **`W0502`** (`experimental_usage`) when active code references the annotated declaration, displaying `message` and `since` if provided.
 
 ### `@Generated`
-Marks code produced by a generator tool (`generator` label). Suppresses style/unused/diagnostic warnings (`W01xx`–`W05xx`) inside the annotated scope while retaining `CLASS`-level attribution metadata.
+Marks code produced by a generator tool (`generator` label). Suppresses style/unused/diagnostic warnings (`W01xx`–`W05xx`) inside the annotated declaration or `{ ... }` block scope while retaining `CLASS`-level attribution metadata (for blocks, stored as `AttributeTargetKind::Block` with exact post-optimization `start_pc..end_pc` bounds).
 
 ---
 

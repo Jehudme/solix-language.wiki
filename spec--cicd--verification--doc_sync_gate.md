@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/verification/doc_sync_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/cicd/verification/doc_sync_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Code-to-Doc Sync & `GL-0011` Gate (`doc_sync_check.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/doc_sync_check.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/ci/doc_sync_check.py) |
+| **Source Scope** | [`scripts/ci/doc_sync_check.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/ci/doc_sync_check.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Code-to-Doc Sync & `GL-0011` Gate ([`scripts/ci/doc_sync_check.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/ci/doc_sync_check.py)) enforces two complementary governance invariants on every pull request and push: code-to-documentation synchronization under the `GL-0013` Trigger Matrix ([Doc Update Protocol](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guidelines/documentation-update-protocol.md)), and `GL-0011` identifier hygiene prohibiting single-letter variable declarations in documentation code blocks. By comparing modified repository files against a base git reference, the gate prevents compiler, runtime, CLI, standard library, or CI workflow changes from landing without corresponding updates to their normative specifications.
+The Code-to-Doc Sync & `GL-0011` Gate ([`scripts/ci/doc_sync_check.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/ci/doc_sync_check.py)) enforces two complementary governance invariants on every pull request and push: code-to-documentation synchronization under the `GL-0013` Trigger Matrix ([Doc Update Protocol](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/guidelines/documentation-update-protocol.md)), and `GL-0011` identifier hygiene prohibiting single-letter variable declarations in documentation code blocks. By comparing modified repository files against a base git reference, the gate prevents compiler, runtime, CLI, standard library, or CI workflow changes from landing without corresponding updates to their normative specifications.
 
 Because automated dependency updates—such as weekly Cargo, npm, and GitHub Actions bumps opened under the [Dependabot Update & Grouping Policy](spec--cicd--verification--dependabot_config)—modify `Cargo.toml`, `Cargo.lock`, `package.json`, or `.github/workflows/*.yml` without altering language or toolchain semantics, `doc_sync_check.py` pre-filters the diff through `is_pure_dependency_bump_diff`. Files whose diffs consist strictly of lockfile updates, dependency-table edits, or 40-character GitHub Action SHA rotations are exempted from the Trigger Matrix before any violation is evaluated, while any substantive non-dependency edit remains strictly gated.
 
@@ -94,7 +94,7 @@ For `GL-0011` hygiene, `check_single_letter_variables` scans fenced code blocks 
 
 ### Uses / Redirects To
 - [Verification Index](spec--cicd--verification--README) — Parent verification category overview indexing all CI gates.
-- [Doc Update Protocol](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/guidelines/documentation-update-protocol.md) — Normative `GL-0013` specification defining when code changes require documentation updates.
+- [Doc Update Protocol](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/guidelines/documentation-update-protocol.md) — Normative `GL-0013` specification defining when code changes require documentation updates.
 - [Comprehensive Documentation Verifier](spec--cicd--verification--doc_verification) — Companion gate checking symbol-level CLI, diagnostic, manifest, FFI, and `GL-0010` header parity.
 - [Dependabot Update & Grouping Policy](spec--cicd--verification--dependabot_config) — Dependency update policy whose PRs rely on `is_pure_dependency_bump_diff` exemptions.
 - [Governance & Docs Unit Tests](spec--cicd--verification--governance_tests) — Python `unittest` suite verifying `doc_sync_check.py` bump filters and trigger rules.

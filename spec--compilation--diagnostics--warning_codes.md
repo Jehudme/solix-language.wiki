@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/diagnostics/warning_codes.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/diagnostics/warning_codes.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Compiler Warning Diagnostics (`W01xx`–`W05xx`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/diagnostics/warning.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/diagnostics/warning.rs), [`crates/solix-compilation/src/phases/binder/warnings.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/warnings.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-common/src/logging.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/logging.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/diagnostics/warning.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/diagnostics/warning.rs), [`crates/solix-compilation/src/phases/binder/warnings.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/warnings.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-common/src/logging.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-common/src/logging.rs) |
 | **Last Verified** | `2026-12-24` |
 
 ## Summary

@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/verification/coverage_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/cicd/verification/coverage_gate.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Code Coverage Floor & Summary (`render_coverage_summary.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/ci/render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/ci/render_coverage_summary.py) |
+| **Source Scope** | [`scripts/ci/render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/ci/render_coverage_summary.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The code coverage gate transforms raw `cargo-llvm-cov --summary-only` workspace telemetry into structured, human-readable GitHub Flavored Markdown reports and machine-readable JSON summaries for pull requests and branch pushes. Rather than exposing an undifferentiated wall of per-file percentages, [`render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/ci/render_coverage_summary.py) aggregates line and function execution counts by repository crate and FFI boundary so reviewers can immediately see how each architectural subsystem contributes to overall test coverage.
+The code coverage gate transforms raw `cargo-llvm-cov --summary-only` workspace telemetry into structured, human-readable GitHub Flavored Markdown reports and machine-readable JSON summaries for pull requests and branch pushes. Rather than exposing an undifferentiated wall of per-file percentages, [`render_coverage_summary.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/ci/render_coverage_summary.py) aggregates line and function execution counts by repository crate and FFI boundary so reviewers can immediately see how each architectural subsystem contributes to overall test coverage.
 
 Mechanically, the renderer parses each line of the `llvm-cov` summary table, classifies source files into canonical workspace subsystems, computes per-subsystem line and function coverage percentages, and evaluates the workspace total against a configurable minimum coverage floor defaulting to `55.0%`. When invoked for pull requests with a base-branch coverage report and a changed-files list, it also computes per-subsystem coverage deltas against `dev` and stamps the output with the sticky comment marker `<!-- solix-pr-coverage -->` so downstream workflow automation can update a single pull request comment in place.
 

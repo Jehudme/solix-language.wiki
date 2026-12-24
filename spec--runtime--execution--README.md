@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/runtime/execution/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # VM Execution & JIT Index
 
@@ -7,7 +7,7 @@
 | **Tier** | Category Overview |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode) |
+| **Source Scope** | [`crates/solix-runtime/src/vm/`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-runtime/src/vm), [`crates/solix-common/src/bytecode/`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-common/src/bytecode) |
 | **Last Verified** | `2026-12-23` |
 
 ## Summary
@@ -53,5 +53,5 @@ When host or standard-library functions are invoked via `CallSymbol` or `CallNat
 
 ### Used By / Referenced From
 - [Runtime Index](spec--runtime--README) — Parent runtime specification tree organizing all execution, memory, loader, and FFI subsystems.
-- [Loader Index](spec--runtime--loader--README) — Verifies bytecode containers and constructs `RuntimeContext` before execution begins.
+- [Loader Index](spec--runtime--loader--README) — Verifies bytecode containers and constructs `RuntimeContext` before execution begins (relocating `Function`, `Parameter`, and `Block` attribute entries by `func_offset`).
 - [Bytecode Emitter](spec--compilation--pipeline--emitter--bytecode_emitter) — Emits targeted 64-bit VM instructions conforming to the ISA.

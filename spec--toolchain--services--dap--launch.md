@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/services/dap/launch.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/toolchain/services/dap/launch.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Debuggee Compilation & Launch Pipeline
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/server.rs) |
+| **Source Scope** | [`crates/solix-dap/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-dap/src/server.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `solix-dap` launch pipeline transforms a user-specified debug target—a `.slx` source file, a `.slxb` compiled bytecode binary, or a `.slxp`/`.slxarc` package archive—into an initialized `VirtualMachine` ready for interactive debugging. Driven by `Command::Launch` and `setup_runtime_for_target` in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/server.rs), the pipeline ensures that source maps, local variable tables, and package dependencies are available before any user code executes.
+The `solix-dap` launch pipeline transforms a user-specified debug target—a `.slx` source file, a `.slxb` compiled bytecode binary, or a `.slxp`/`.slxarc` package archive—into an initialized `VirtualMachine` ready for interactive debugging. Driven by `Command::Launch` and `setup_runtime_for_target` in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-dap/src/server.rs), the pipeline ensures that source maps, local variable tables, and package dependencies are available before any user code executes.
 
 Because the Solix JIT compiler executes native machine code outside the interpreter's instruction-dispatch loop, `setup_runtime_for_target` unconditionally configures `RuntimeOptions` with `JitMode::Off` ([JIT Eligibility](spec--runtime--execution--jit--eligibility)). It also provisions a 32 MiB heap (`32 * 1024 * 1024`), a maximum call stack depth of `1024`, a `ClientModuleSolver` backed by `resolve_package_store_dir(None)`, and built-in console native bindings (`println`, `print`, `Console::println`, `Console::print`).
 

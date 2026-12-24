@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/parser.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/pipeline/parser.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Syntax Parsing & Recovery Phase (`ParserPhase`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/standard.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/parser/parser.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/parser/parser.rs), [`crates/solix-compilation/src/phases/standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/standard.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
@@ -21,7 +21,7 @@ To serve both strict batch builds and interactive IDE workflows from a single gr
 
 ## Parallel Execution, Determinism, and `extern import` Hook
 
-`ParserPhase::run` in [`standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/standard.rs) mirrors `LexerPhase` for deterministic parallel execution. It resizes `context.ast` to `context.sources.len()`, verifies each `source_index` fits in `u16` (emitting `ParsingError::SourceLimitExceeded`, `E0159`, otherwise), and collects `pending_indices` for slots where `context.ast[source_index]` is `None`. When `pending_indices.len() >= PARALLEL_FRONTEND_THRESHOLD` (`4`), `ParserPhase` parses pending files in parallel via `rayon::par_iter()`, sorts the resulting `(source_index, Result<ProgramAst, Vec<ParsingError>>)` pairs by `source_index`, and writes `context.ast[source_index]` and `accumulated_diagnostics` in ascending `source_index` order.
+`ParserPhase::run` in [`standard.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/standard.rs) mirrors `LexerPhase` for deterministic parallel execution. It resizes `context.ast` to `context.sources.len()`, verifies each `source_index` fits in `u16` (emitting `ParsingError::SourceLimitExceeded`, `E0159`, otherwise), and collects `pending_indices` for slots where `context.ast[source_index]` is `None`. When `pending_indices.len() >= PARALLEL_FRONTEND_THRESHOLD` (`4`), `ParserPhase` parses pending files in parallel via `rayon::par_iter()`, sorts the resulting `(source_index, Result<ProgramAst, Vec<ParsingError>>)` pairs by `source_index`, and writes `context.ast[source_index]` and `accumulated_diagnostics` in ascending `source_index` order.
 
 After all pending user files are parsed, `ParserPhase::run` iterates over `context.ast` with an index cursor (`while ast_cursor < context.ast.len()`) to discover `extern import` statements. For each newly encountered external package root name (tracked in `resolved_packages`), it calls `resolve_extern_import` in [`DependencyResolutionPhase`](spec--compilation--pipeline--dependency_resolution), which resolves the package via `ModuleSolver`, updates `visible_packages`, and mounts its external AST into `context.ast`.
 
@@ -68,7 +68,7 @@ Inside `ParserState`, three mechanisms prevent cascading false-positive diagnost
 - [AST Visitor](spec--compilation--pipeline--ast_visitor) — Provides immutable traversal over the `ProgramAst` produced by `ParserPhase`.
 - [Statements Index](spec--language--statements--README) — Specifies declaration and statement AST structures.
 - [Expressions Index](spec--language--expressions--README) — Specifies expression AST structures and operator precedence.
-- [Attribute Annotations](spec--language--attributes--README) — Documents `parse_attributes` and `AttributeAnnotation` (including optional generic `type_args` `<TypeArg, ...>`) / `AttributeArg` attachment across declarations, members, variants, and parameters.
+- [Attribute Annotations](spec--language--attributes--README) — Documents `parse_attributes` and `AttributeAnnotation` (including optional generic `type_args` `<TypeArg, ...>`) / `AttributeArg` attachment across declarations, members, variants, parameters, and `{ ... }` block statements (`BlockStatement::attributes`).
 - [Parser Errors](spec--compilation--diagnostics--parser_errors) — Documents `E0101`–`E0200` syntax error diagnostics.
 
 ### Used By / Referenced From

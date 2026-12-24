@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/publishing/dev_release_notes.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/cicd/publishing/dev_release_notes.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Dev Pre-Release Notes Assembler (`assemble_dev_release_notes.py`)
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/release/assemble_dev_release_notes.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/release/assemble_dev_release_notes.py) |
+| **Source Scope** | [`scripts/release/assemble_dev_release_notes.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/release/assemble_dev_release_notes.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

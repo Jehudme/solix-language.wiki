@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/toolchain/services/dap/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/toolchain/services/dap/protocol.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # DAP Server & Message Transport
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `toolchain` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-dap/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/server.rs) |
+| **Source Scope** | [`crates/solix-dap/src/server.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-dap/src/server.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `solix-dap` server implements the Debug Adapter Protocol (DAP) transport and request-dispatch loop in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-dap/src/server.rs), enabling IDE clients and terminal debuggers to control Solix program execution over standard input/output or a local TCP socket. Entry occurs through `run_dap_server_blocking`, which is invoked by the [DAP Command](spec--toolchain--commands--dap) and wraps the underlying byte streams in `dap::server::Server` for JSON-RPC `Content-Length` header framing.
+The `solix-dap` server implements the Debug Adapter Protocol (DAP) transport and request-dispatch loop in [`server.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-dap/src/server.rs), enabling IDE clients and terminal debuggers to control Solix program execution over standard input/output or a local TCP socket. Entry occurs through `run_dap_server_blocking`, which is invoked by the [DAP Command](spec--toolchain--commands--dap) and wraps the underlying byte streams in `dap::server::Server` for JSON-RPC `Content-Length` header framing.
 
 Once a client connects, `handle_client_session` initializes session-scoped state—including an `Arc<AtomicBool>` pause flag, a `DapController` ([breakpoints.md](spec--toolchain--services--dap--breakpoints)), a `VariableReferenceManager` ([state.md](spec--toolchain--services--dap--state)), and a synchronized console output buffer—and enters a blocking `server.poll_request()` loop. Each incoming DAP command is matched and answered with a structured `ResponseBody` or an error response, while asynchronous `Event` notifications (`Initialized`, `Stopped`, `Breakpoint`, `Output`, `Terminated`, and `Exited`) are emitted back to the client at lifecycle transitions.
 

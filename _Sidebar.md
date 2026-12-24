@@ -1,4 +1,4 @@
-## Solix v3.11.0
+## Solix v3.12.0
 
 * [Documentation Home](Home)
 * **Use `solix wiki` offline**

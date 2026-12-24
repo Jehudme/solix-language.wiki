@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/verification/ffi_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/cicd/verification/ffi_runner.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native FFI End-to-End Test Runner (`run_ffi_suite.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/tests/run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/tests/run_ffi_suite.py) |
+| **Source Scope** | [`scripts/tests/run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/tests/run_ffi_suite.py) |
 | **Last Verified** | `2026-12-14` |
 
 ## Summary
 
-The native FFI end-to-end test runner validates Solix's cross-language foreign function interface across C11 (`solix_ffi.h`), C++17, Rust (`solix-ffi`), and freshly scaffolded polyglot projects on Linux, macOS, and Windows. Because native plugins cross the boundary between managed ARC VM execution and unmanaged C/C++/Rust ABIs, [`run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/tests/run_ffi_suite.py) verifies both standalone host library builds (via CMake/CTest and `cargo test`) and full Solix plugin compilation and runtime execution.
+The native FFI end-to-end test runner validates Solix's cross-language foreign function interface across C11 (`solix_ffi.h`), C++17, Rust (`solix-ffi`), and freshly scaffolded polyglot projects on Linux, macOS, and Windows. Because native plugins cross the boundary between managed ARC VM execution and unmanaged C/C++/Rust ABIs, [`run_ffi_suite.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/tests/run_ffi_suite.py) verifies both standalone host library builds (via CMake/CTest and `cargo test`) and full Solix plugin compilation and runtime execution.
 
 > [!NOTE]
 > For the normative binary ABI, C SDK headers, and Rust `solix-ffi` macro contracts verified by this suite, see [ABI Contract](spec--runtime--ffi--abi_contract), [C SDK Specification](spec--runtime--ffi--c_sdk), and [Rust SDK Specification](spec--runtime--ffi--rust_sdk).

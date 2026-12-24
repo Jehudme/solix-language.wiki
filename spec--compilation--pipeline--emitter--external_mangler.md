@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/pipeline/emitter/external_mangler.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/pipeline/emitter/external_mangler.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Content-Addressed External Mangling (`external_mangler.rs`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-When a Solix module calls functions, instantiates classes, catches exceptions, or accesses static globals defined in external `.slxb` dependencies, symbolic names alone are insufficient in diamond dependency graphs where two incompatible versions of a package share the same namespace. [`external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) eliminates cross-version symbol collisions by qualifying every external operand with `<pkg>#<sha256_16>::<Symbol>`, embedding the exact 16-hex-character SHA-256 prefix of the target dependency binary directly into the emitted constant-pool string.
+When a Solix module calls functions, instantiates classes, catches exceptions, or accesses static globals defined in external `.slxb` dependencies, symbolic names alone are insufficient in diamond dependency graphs where two incompatible versions of a package share the same namespace. [`external_mangler.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter/external_mangler.rs) eliminates cross-version symbol collisions by qualifying every external operand with `<pkg>#<sha256_16>::<Symbol>`, embedding the exact 16-hex-character SHA-256 prefix of the target dependency binary directly into the emitted constant-pool string.
 
 `ExternalSymbolMangler` builds its resolution tables once from the loaded dependency `BinaryProgram` slices and the current module's `local_symbols` set. During bytecode emission, `OpCode::CallExtern`, `OpCode::AllocObjectExtern`, `OpCode::GetStaticGlobal`, `OpCode::SetStaticGlobal`, `ExceptionHandlerEntry::catch_type_symbol`, and parameter signatures inside external calls are routed through the mangler so downstream dynamic loaders and the [`StaticLinker`](spec--compilation--pipeline--emitter--static_linker) can resolve every external reference to an unambiguous content-addressed package identity.
 

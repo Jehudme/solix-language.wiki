@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/cicd/publishing/release_train.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/cicd/publishing/release_train.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Release Train Automator (`prepare_release_train.py`)
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `cicd` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`scripts/release/prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.11.0/scripts/release/prepare_release_train.py) |
+| **Source Scope** | [`scripts/release/prepare_release_train.py`](https://github.com/Jehudme/solix-language/blob/v3.12.0/scripts/release/prepare_release_train.py) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The Release Train Automator (`scripts/release/prepare_release_train.py`) computes synchronized release versions and changelogs for Solix's on-demand `dev -> master` release workflow ([`release.yml`](https://github.com/Jehudme/solix-language/blob/v3.11.0/.github/workflows/release.yml)). It inspects all non-merge Conventional Commits between a production base reference (`origin/master` by default) and the integration head (`--head-ref`, passed as `origin/dev` in `release.yml`), determines the next Semantic Version (`X.Y.Z`), and emits structured JSON metadata alongside a standalone release-notes changelog section (and an optional PR preview body when `--pr-body-out` is passed).
+The Release Train Automator (`scripts/release/prepare_release_train.py`) computes synchronized release versions and changelogs for Solix's on-demand `dev -> master` release workflow ([`release.yml`](https://github.com/Jehudme/solix-language/blob/v3.12.0/.github/workflows/release.yml)). It inspects all non-merge Conventional Commits between a production base reference (`origin/master` by default) and the integration head (`--head-ref`, passed as `origin/dev` in `release.yml`), determines the next Semantic Version (`X.Y.Z`), and emits structured JSON metadata alongside a standalone release-notes changelog section (and an optional PR preview body when `--pr-body-out` is passed).
 
 When invoked with `--write` and at least one queued commit, the script atomically synchronizes the computed version across every versioned artifact in the repository: the root Cargo workspace manifest, internal workspace crate dependencies, C and Rust FFI SDK headers and manifests, the VS Code extension manifests and packaged `.vsix` asset, `Cargo.lock`, and six Keep-a-Changelog files.
 

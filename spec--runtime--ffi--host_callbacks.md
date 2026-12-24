@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/runtime/ffi/host_callbacks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/runtime/ffi/host_callbacks.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Native-to-Solix & VM-to-Native Host Callbacks
 
@@ -7,7 +7,7 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `runtime` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/native/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/native/registry.rs), [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/vm/fast.rs), [`crates/solix-ffi/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-ffi/src/registry.rs) |
+| **Source Scope** | [`crates/solix-runtime/src/native/ffi.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-runtime/src/native/ffi.rs), [`crates/solix-runtime/src/native/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-runtime/src/native/registry.rs), [`crates/solix-runtime/src/vm/fast.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-runtime/src/vm/fast.rs), [`crates/solix-ffi/src/registry.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-ffi/src/registry.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary

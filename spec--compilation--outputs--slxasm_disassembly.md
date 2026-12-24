@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/compilation/outputs/slxasm_disassembly.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/compilation/outputs/slxasm_disassembly.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # `.slxasm` Bytecode Disassembly Format
 
@@ -7,12 +7,12 @@
 | **Tier** | Leaf Specification |
 | **Architecture** | `compilation` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/disassembler.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter/disassembler.rs) |
 | **Last Verified** | `2026-12-03` |
 
 ## Summary
 
-The `.slxasm` format is Solix's human-readable textual disassembly of a compiled `BinaryProgram`, implemented in [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/emitter/disassembler.rs). It renders container metadata, constant pools, class dispatch tables, function register allocations, exception handler ranges, and individual 8-byte VM instructions into a deterministic, annotated listing.
+The `.slxasm` format is Solix's human-readable textual disassembly of a compiled `BinaryProgram`, implemented in [`crates/solix-compilation/src/phases/emitter/disassembler.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/emitter/disassembler.rs). It renders container metadata, constant pools, class dispatch tables, function register allocations, exception handler ranges, and individual 8-byte VM instructions into a deterministic, annotated listing.
 
 Because `.slxb` files are compact binary containers optimized for loader speed, engineers and tools cannot inspect register assignments, superinstruction fusion, or exception PC ranges directly from raw bytes. The disassembler bridges this gap by resolving constant-pool indices (`$c0`, `$c1`), relative jump targets (`@0012 (+4)`), and instruction formats using the same `OpCode::from_u8` decoder as the runtime verifier, powering both `solix info --disasm` and compiler diagnostic dumps.
 

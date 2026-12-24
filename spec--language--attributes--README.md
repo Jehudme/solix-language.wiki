@@ -1,4 +1,4 @@
-> **Documentation Snapshot:** Published for **Solix v3.11.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.11.0/docs/spec/language/attributes/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
+> **Documentation Snapshot:** Published for **Solix v3.12.0** ([repository source](https://github.com/Jehudme/solix-language/blob/v3.12.0/docs/spec/language/attributes/README.md)). Pinned to an older version? Browse your exact release docs on GitHub at [`tree/<tag>/docs`](https://github.com/Jehudme/solix-language/tags) or run **`solix wiki`** locally to open the offline documentation bundled inside your installed toolchain.
 
 # Attribute Annotations
 
@@ -7,12 +7,12 @@
 | **Tier** | Category Overview |
 | **Architecture** | `language` |
 | **Status** | Normative Reference |
-| **Source Scope** | [`crates/solix-compilation/src/prelude.slx`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/prelude.slx), [`crates/solix-compilation/src/phases/binder/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/attributes.rs), [`crates/solix-compilation/src/phases/binder/conditional.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/conditional.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-common/src/bytecode/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-common/src/bytecode/attributes.rs), [`crates/solix-runtime/src/native/reflect_builtins.rs`](https://github.com/Jehudme/solix-language/blob/v3.11.0/crates/solix-runtime/src/native/reflect_builtins.rs) |
+| **Source Scope** | [`crates/solix-compilation/src/prelude.slx`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/prelude.slx), [`crates/solix-compilation/src/phases/binder/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/attributes.rs), [`crates/solix-compilation/src/phases/binder/conditional.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/conditional.rs), [`crates/solix-compilation/src/phases/binder/attr_diagnostics.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-compilation/src/phases/binder/attr_diagnostics.rs), [`crates/solix-common/src/bytecode/attributes.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-common/src/bytecode/attributes.rs), [`crates/solix-runtime/src/native/reflect_builtins.rs`](https://github.com/Jehudme/solix-language/blob/v3.12.0/crates/solix-runtime/src/native/reflect_builtins.rs) |
 | **Last Verified** | `2026-12-24` |
 
 ## Summary
 
-Solix supports declarative **attribute annotations** (`@AttributeName(...)`) modeled as `abstract` subclasses of the empty marker base class `solix.core.Attribute`. Attributes attach structured compile-time constant metadata—and optional generic type arguments—to classes, interfaces, enums, enum variants, fields, methods, free functions, constructors, destructors, operators, and formal parameters.
+Solix supports declarative **attribute annotations** (`@AttributeName(...)`) modeled as `abstract` subclasses of the empty marker base class `solix.core.Attribute`. Attributes attach structured compile-time constant metadata—and optional generic type arguments—to classes, interfaces, enums, enum variants, fields, methods, free functions, constructors, destructors, operators, formal parameters, and compound `{ ... }` block statements (`@Attr(...) { ... }`).
 
 Attribute classes cannot be instantiated with `new` because every subclass of `Attribute` must be declared `abstract` (`E0341`, `E0217`). Their instance fields carry compile-time constant values (`bool`, integer/unsigned primitives, `float32`/`float64`, `char`, `string`, enums, or 1D arrays of those types) and optional constant defaults.
 
@@ -77,7 +77,7 @@ public class Ticket {
 | :--- | :--- | :--- |
 | `Attribute` | `public abstract class` | Empty marker base class for all attributes. |
 | `RetentionPolicy` | `public enum` | `SOURCE = 0`, `CLASS = 1`, `RUNTIME = 2`. |
-| `AttributeTarget` | `public enum` | `ANY = 0`, `CLASS = 1`, `INTERFACE = 2`, `ENUM = 3`, `ENUM_VARIANT = 4`, `FIELD = 5`, `METHOD = 6`, `CONSTRUCTOR = 7`, `DESTRUCTOR = 8`, `OPERATOR = 9`, `PARAMETER = 10`. |
+| `AttributeTarget` | `public enum` | `ANY = 0`, `CLASS = 1`, `INTERFACE = 2`, `ENUM = 3`, `ENUM_VARIANT = 4`, `FIELD = 5`, `METHOD = 6`, `CONSTRUCTOR = 7`, `DESTRUCTOR = 8`, `OPERATOR = 9`, `PARAMETER = 10`, `BLOCK = 11`. |
 | `InlineMode` | `public enum` | `ON = 1`, `OFF = 2`. |
 | `JitMode` | `public enum` | `OFF = 0`, `TIERED = 1`, `EAGER = 2`. |
 | `PrimitiveNumber` | `public abstract class` | Generic bound matching any primitive numeric scalar. |
@@ -104,7 +104,7 @@ Attributes may be annotated with other attributes to compose behavior and enforc
 | `RetentionPolicy::CLASS` | Yes (Section 8 + `ExportManifest`) | No |
 | `RetentionPolicy::RUNTIME` | Yes (Section 8 + `ExportManifest`) | Yes |
 
-Attribute records (including `type_args`) are serialized in `.slxb` **v1.4** Section 8 (`AttributeMetadataTable`). Legacy v1.3 bytecode containers remain readable and decode with empty `type_args`.
+Attribute records (including `type_args` and `AttributeTargetKind::Block = 7` with exact post-optimization `start_pc..end_pc` bounds) are serialized in `.slxb` **v1.5** Section 8 (`AttributeMetadataTable`). Legacy v1.3/v1.4 bytecode containers remain readable.
 
 ## Runtime Reflection Builtins
 
@@ -148,8 +148,8 @@ Attempting `new MyAttr()` is rejected by the existing abstract-instantiation che
 ### Uses / Redirects To
 - [Built-in Attributes](spec--language--attributes--builtins) — Normative reference for every built-in meta-attribute, hint, conditional, and diagnostic attribute.
 - [Attributes User Guide](guide--attributes) — Practical tutorial covering built-ins, custom attributes, templates, `@Conditional`, and reflection.
-- [`.slxb` Bytecode Container Format](spec--compilation--outputs--slxb_format) — Defines Section 8 (`AttributeMetadataTable`) and `attr_flags` in `.slxb` v1.4.
-- [Backward Compatibility & Versioning Policy](spec--compatibility) — Tracks `.slxb` v1.4 backward acceptance of v1.3 containers.
+- [`.slxb` Bytecode Container Format](spec--compilation--outputs--slxb_format) — Defines Section 8 (`AttributeMetadataTable`) and `attr_flags` in `.slxb` v1.5.
+- [Backward Compatibility & Versioning Policy](spec--compatibility) — Tracks `.slxb` v1.5 backward acceptance of v1.0–v1.4 containers.
 - [Compiler Warning Diagnostics](spec--compilation--diagnostics--warning_codes) — Catalogs `W0500`–`W0503` emitted by built-in diagnostic attributes and narrowing.
 
 ### Used By / Referenced From
